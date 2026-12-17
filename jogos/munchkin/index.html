@@ -1,205 +1,480 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#3B1F0E">
-<title>Munchkin · Jogos de Festa</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Rápido de Munchkin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--papel:#F3E3C3;--papel2:#E8D2A6;--tinta:#3B1F0E;--tinta2:#6B4325;--verm:#B3261E;--verm2:#8E1B15;--verde:#2E7D32;--ouro:#C98A0B}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html,body{margin:0}
-body{background:var(--papel);background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.5),transparent 40%),radial-gradient(circle at 80% 90%,rgba(107,67,37,.12),transparent 50%);color:var(--tinta);font:17px/1.4 'DM Sans',system-ui,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
-h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;line-height:1.05}
-button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
-button:focus-visible,input:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
-.wrap{max-width:760px;margin:0 auto;padding:16px 16px 120px}
-.topo{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.topo a{color:var(--tinta2);text-decoration:none;font-size:15px}
-.logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:40px;color:var(--verm);letter-spacing:-.02em;text-shadow:2px 2px 0 var(--tinta)}
-.abas{display:flex;gap:8px;margin:16px 0}
-.aba{flex:1;padding:12px;border-radius:14px;border:2px solid var(--tinta);font-weight:700;background:var(--papel2)}
-.aba.on{background:var(--tinta);color:var(--papel)}
-.jog{background:#FBF2DD;border:2.5px solid var(--tinta);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:4px 4px 0 var(--tinta)}
-.jog.lider{border-color:var(--ouro);box-shadow:4px 4px 0 var(--ouro)}
-.jhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.jhead h3{font-size:24px;display:flex;gap:8px;align-items:center}
-.sexo{font-size:14px;border:1.5px solid var(--tinta2);border-radius:999px;padding:2px 10px;color:var(--tinta2)}
-.forca{text-align:right}
-.forca b{display:block;font-family:'Bricolage Grotesque';font-size:40px;color:var(--verm);line-height:1}
-.forca small{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--tinta2)}
-.linhas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.cont{display:flex;align-items:center;justify-content:space-between;background:var(--papel2);border-radius:14px;padding:6px}
-.cont span{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta2);padding-left:6px}
-.linhas .cont{flex-wrap:wrap}.linhas .cont span{width:100%;padding:2px 6px 6px}
-.cont b{font-family:'Bricolage Grotesque';font-size:28px;min-width:36px;text-align:center}
-.mm{width:44px;height:44px;border-radius:12px;background:var(--tinta);color:var(--papel);font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.mm.mais{background:var(--verm)}
-.acoes{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}
-.acoes button{font-size:14px;color:var(--tinta2);text-decoration:underline}
-.add{display:flex;gap:8px;margin-top:8px}
-input[type=text]{flex:1;background:#FBF2DD;border:2px solid var(--tinta);border-radius:14px;padding:12px 14px;font:inherit;color:var(--tinta)}
-.btn{background:var(--verm);color:#fff;font-weight:800;border-radius:14px;padding:12px 20px;border:2px solid var(--tinta);box-shadow:3px 3px 0 var(--tinta)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
-.btn.sec{background:var(--papel2);color:var(--tinta)}
-.erro{color:var(--verm);font-size:15px;min-height:1.2em;margin-top:6px}
-.vazio{text-align:center;color:var(--tinta2);padding:24px 8px}
-/* combate */
-.lados{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:520px){.lados{grid-template-columns:1fr}}
-.lado{background:#FBF2DD;border:2.5px solid var(--tinta);border-radius:18px;padding:14px;box-shadow:4px 4px 0 var(--tinta)}
-.lado h3{font-size:20px;margin-bottom:8px}
-.lado select{width:100%;padding:10px;border-radius:12px;border:2px solid var(--tinta);background:var(--papel2);font:inherit;color:var(--tinta);margin-bottom:8px}
-.total{font-family:'Bricolage Grotesque';font-size:56px;text-align:center;line-height:1;margin:6px 0}
-.lado.monstro{background:#3B1F0E;color:var(--papel)}
-.lado.monstro .cont{background:#5A3520}.lado.monstro .cont span{color:#E8D2A6}
-.lado.monstro .mm{background:var(--papel);color:var(--tinta)}.lado.monstro .mm.mais{background:var(--verm);color:#fff}
-.lado .cont{margin-bottom:8px}
-.placar{margin-top:16px;text-align:center;border-radius:18px;padding:16px;font-family:'Bricolage Grotesque';font-size:28px;border:2.5px solid var(--tinta)}
-.placar.ganha{background:#CDE8C4;color:#1B4D1F}
-.placar.perde{background:#F4C4BE;color:var(--verm2)}
-.placar small{display:block;font-family:'DM Sans';font-size:15px;font-weight:500;margin-top:4px}
-.chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px}
-.chk input{width:22px;height:22px;accent-color:var(--verm)}
-/* dado flutuante */
-.dadobtn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:76px;height:76px;border-radius:20px;background:#fff;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:40px;color:var(--verm);z-index:10}
-.dadobtn small{position:absolute;bottom:-22px;font-family:'DM Sans';font-size:12px;color:var(--tinta2);font-weight:700}
-@media (prefers-reduced-motion:no-preference){.dadobtn.rola{animation:rola .6s ease-out}@keyframes rola{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}}
-.vitoria{position:fixed;inset:0;background:rgba(59,31,14,.85);display:flex;align-items:center;justify-content:center;z-index:20;padding:24px}
-.vitoria div{background:var(--papel);border:3px solid var(--ouro);border-radius:24px;padding:28px;text-align:center;max-width:420px}
-.vitoria h2{font-size:44px;color:var(--verm);margin-bottom:8px}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="topo"><div class="logo">Munchkin</div><a href="/">← Jogos de Festa</a></header>
-  <div class="abas" role="tablist">
-    <button class="aba on" data-t="jogadores" role="tab" aria-selected="true">Jogadores</button>
-    <button class="aba" data-t="combate" role="tab" aria-selected="false">Combate</button>
+
+<!-- ============ ICON SPRITE (design system) ============ -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+  <symbol id="icon-sword" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="20.5"/><line x1="8" y1="14" x2="16" y2="14"/><circle cx="12" cy="21" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-dagger" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="13.5"/><line x1="9.3" y1="6" x2="14.7" y2="6"/><circle cx="12" cy="14.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z"/></symbol>
+  <symbol id="icon-potion" viewBox="0 0 24 24"><path d="M10 2 H14 V6.2 L18 15 C19 17.5 17 20 14.5 20 H9.5 C7 20 5 17.5 6 15 L10 6.2 Z"/><line x1="9.3" y1="2" x2="14.7" y2="2"/><circle cx="12" cy="15.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-skull" viewBox="0 0 24 24"><path d="M12 2 C7 2 4 5.5 4 10 C4 13 5.5 15 7 16.5 V19 C7 20 7.8 20.5 8.5 20.5 H9.5 V18.5 H10.5 V20.5 H13.5 V18.5 H14.5 V20.5 H15.5 C16.2 20.5 17 20 17 19 V16.5 C18.5 15 20 13 20 10 C20 5.5 17 2 12 2 Z"/><circle cx="9" cy="10" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.6" fill="currentColor" stroke="none"/><line x1="11" y1="13.2" x2="13" y2="13.2"/></symbol>
+  <symbol id="icon-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7 L13.1 10.3 L16.7 10.3 L13.9 12.4 L14.9 15.8 L12 13.8 L9.1 15.8 L10.1 12.4 L7.3 10.3 L10.9 10.3 Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-scroll" viewBox="0 0 24 24"><path d="M6 4 C6 2.9 6.9 2 8 2 H16 C17.1 2 18 2.9 18 4 V20 C18 21.1 17.1 22 16 22 H8 C6.9 22 6 21.1 6 20 Z"/><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><line x1="9.5" y1="8" x2="14.5" y2="8"/><line x1="9.5" y1="12" x2="14.5" y2="12"/><line x1="9.5" y1="16" x2="13" y2="16"/></symbol>
+  <symbol id="icon-boot" viewBox="0 0 24 24"><path d="M9 2 H13 V12 L18 15.2 C19.4 16 19.8 17.3 19.2 18.6 C18.7 19.7 17.6 20 16.5 20 H6 C5 20 4 19.2 4 18 V16 L9 12 Z"/></symbol>
+  <symbol id="icon-helmet" viewBox="0 0 24 24"><path d="M4 14 C4 7 7.5 3 12 3 C16.5 3 20 7 20 14 H16 V11 H8 V14 Z"/><line x1="4" y1="14" x2="20" y2="14"/></symbol>
+  <symbol id="icon-glove" viewBox="0 0 24 24"><path d="M8 22 V10 C8 8.9 8.9 8 10 8 H14 C15.1 8 16 8.9 16 10 V22 Z"/><path d="M14 8 V4.5 C14 3.7 14.7 3 15.5 3 C16.3 3 17 3.7 17 4.5 V11"/></symbol>
+  <symbol id="icon-axe" viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><path d="M12 3 C9 3 6 5 6 8 C6 9.5 7 10.5 8.5 10.5 C10 10.5 11 9.5 12 8 C13 9.5 14 10.5 15.5 10.5 C17 10.5 18 9.5 18 8 C18 5 15 3 12 3 Z"/></symbol>
+  <symbol id="icon-bow" viewBox="0 0 24 24"><path d="M7 3 C4 8 4 16 7 21"/><line x1="7" y1="3" x2="7" y2="21"/><line x1="3" y1="12" x2="15" y2="12"/><path d="M15 12 L11 9 M15 12 L11 15"/></symbol>
+  <symbol id="icon-wand" viewBox="0 0 24 24"><line x1="5" y1="20" x2="17" y2="8"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/><line x1="18" y1="2" x2="18" y2="4"/><line x1="18" y1="8" x2="18" y2="10"/><line x1="14" y1="6" x2="16" y2="6"/><line x1="20" y1="6" x2="22" y2="6"/></symbol>
+  <symbol id="icon-aura" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="7" y2="7"/><line x1="17" y1="17" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="7" y2="17"/><line x1="17" y1="7" x2="19.1" y2="4.9"/></symbol>
+  <symbol id="icon-ring" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M8.5 8 L10.5 3 H13.5 L15.5 8"/></symbol>
+  <symbol id="icon-door" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="15" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20 C12 20 3 14 3 8.5 C3 5.5 5.5 3 8.5 3 C10.5 3 12 4.5 12 4.5 C12 4.5 13.5 3 15.5 3 C18.5 3 21 5.5 21 8.5 C21 14 12 20 12 20 Z"/></symbol>
+  <symbol id="icon-hex" viewBox="0 0 24 24"><path d="M2 12 C2 12 6 5 12 5 C18 5 22 12 22 12 C22 12 18 19 12 19 C6 19 2 12 2 12 Z"/><circle cx="12" cy="12" r="3"/><path d="M12 9 C13.4 9.7 13.4 14.3 12 15"/></symbol>
+  <symbol id="icon-crown" viewBox="0 0 24 24"><path d="M4 18 H20 L18.5 9 L14.5 13 L12 7 L9.5 13 L5.5 9 Z"/><line x1="4" y1="20" x2="20" y2="20"/></symbol>
+  <symbol id="icon-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.5 C9.2 7.9 10.5 7 12 7 C13.6 7 14.8 8 14.8 9.3 C14.8 11.3 12 11 12 13.5"/><circle cx="12" cy="16.5" r="0.9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-swap" viewBox="0 0 24 24"><path d="M4 8 H16 M16 8 L12 4 M16 8 L12 12"/><path d="M20 16 H8 M8 16 L12 12 M8 16 L12 20"/></symbol>
+  <symbol id="icon-chest" viewBox="0 0 24 24"><path d="M4 10 H20 V19 C20 20.1 19.1 21 18 21 H6 C4.9 21 4 20.1 4 19 Z"/><path d="M4 10 C4 6 7 4 12 4 C17 4 20 6 20 10"/><line x1="4" y1="14" x2="20" y2="14"/><rect x="10" y="12" width="4" height="4" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="6"/><path d="M6 11 L12 5 L18 11"/></symbol>
+  <symbol id="icon-restart" viewBox="0 0 24 24"><path d="M4.5 9A8 8 0 1 1 4 14"/><path d="M4.5 9 L4.5 4.5 M4.5 9 L9 9"/></symbol>
+</defs>
+</svg>
+
+<nav class="sitenav"><a href="/">← Jogos</a>
+  <a href="index.html" class="active"><svg class="ic-nav"><use href="#icon-scroll"/></svg>Guia</a>
+  <a href="mesa.html"><svg class="ic-nav"><use href="#icon-crown"/></svg>Mesa: nível e combate</a>
+  <a href="duvidas.html"><svg class="ic-nav"><use href="#icon-question"/></svg>Dúvidas</a>
+</nav>
+
+<header class="hero">
+  <svg class="hero-deco" style="left:6%; top:18%; width:34px; transform:rotate(-14deg);"><use href="#icon-coin"/></svg>
+  <svg class="hero-deco" style="right:7%; top:14%; width:30px; transform:rotate(10deg);"><use href="#icon-potion"/></svg>
+  <svg class="hero-deco" style="left:10%; bottom:8%; width:32px; transform:rotate(8deg);"><use href="#icon-chest"/></svg>
+  <svg class="hero-deco" style="right:9%; bottom:10%; width:28px; transform:rotate(-8deg);"><use href="#icon-sword"/></svg>
+  <svg class="mascot" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mascote monstrinho da masmorra segurando um dado">
+    <ellipse cx="80" cy="146" rx="52" ry="10" fill="#c98a2c" opacity=".35"/>
+    <ellipse cx="55" cy="142" rx="16" ry="7" fill="#e9b85c"/>
+    <ellipse cx="80" cy="146" rx="18" ry="7" fill="#c98a2c"/>
+    <ellipse cx="105" cy="142" rx="16" ry="7" fill="#e9b85c"/>
+    <path d="M36 96 C24 100 18 112 24 122" fill="none" stroke="#1e4a3f" stroke-width="7" stroke-linecap="round"/>
+    <path d="M124 96 C136 100 142 112 136 122" fill="none" stroke="#1e4a3f" stroke-width="7" stroke-linecap="round"/>
+    <rect x="118" y="110" width="22" height="22" rx="5" fill="#eddfc0" stroke="#2c2013" stroke-width="2" transform="rotate(18 129 121)"/>
+    <ellipse cx="80" cy="92" rx="46" ry="42" fill="#2f6e5e" stroke="#1e4a3f" stroke-width="3"/>
+    <ellipse cx="80" cy="103" rx="27" ry="23" fill="#3f8a76"/>
+    <path d="M52 58 C48 44 56 36 64 40 C60 48 58 54 58 60 Z" fill="#e9b85c" stroke="#7a5416" stroke-width="2"/>
+    <path d="M108 58 C112 44 104 36 96 40 C100 48 102 54 102 60 Z" fill="#e9b85c" stroke="#7a5416" stroke-width="2"/>
+    <circle cx="80" cy="80" r="20" fill="#f7ecd6" stroke="#2c2013" stroke-width="2.5"/>
+    <circle cx="83" cy="80" r="9" fill="#2c2013"/>
+    <circle cx="87" cy="76" r="3" fill="#fff"/>
+    <path d="M56 108 C66 122 94 122 104 108 C98 116 88 118 80 118 C72 118 62 116 56 108 Z" fill="#a8291f" stroke="#7a1c15" stroke-width="2"/>
+    <path d="M64 108 L68 100 L72 108 Z" fill="#f7ecd6"/>
+    <path d="M88 108 L92 100 L96 108 Z" fill="#f7ecd6"/>
+  </svg>
+  <div class="eyebrow-wrap"><span class="eyebrow">guia não-oficial para a mesa</span></div>
+  <h1>Munchkin</h1>
+  <p class="tag">Mate os monstros, roube tesouros, apunhale seus amigos — e não trave o jogo por causa das dúvidas de sempre.</p>
+  <div class="meta">
+    <span class="chip">3 a 6 jogadores</span>
+    <span class="chip">Jogo base + Sets 4, 8, 9 e 10</span>
+    <span class="chip">Regras oficiais resumidas</span>
   </div>
+</header>
 
-  <section id="t-jogadores">
-    <div id="lista"></div>
-    <form class="add" id="formAdd"><input type="text" id="novoNome" placeholder="Nome de quem joga" aria-label="Nome do jogador"><button class="btn" type="submit">Adicionar</button></form>
-    <div class="erro" id="erroAdd" role="alert"></div>
-    <div style="display:flex;gap:8px;justify-content:center;margin-top:18px"><button class="btn sec" id="novaPartida" type="button">Nova partida (zera níveis)</button></div>
+<nav class="tabs" id="navTabs">
+  <button data-section="objetivo"><svg class="ic-nav"><use href="#icon-crown"/></svg>Objetivo</button>
+  <button data-section="preparo"><svg class="ic-nav"><use href="#icon-scroll"/></svg>Preparo</button>
+  <button data-section="turno"><svg class="ic-nav"><use href="#icon-door"/></svg>O turno</button>
+  <button data-section="combate"><svg class="ic-nav"><use href="#icon-sword"/></svg>Combate</button>
+  <button data-section="fuga-morte"><svg class="ic-nav"><use href="#icon-skull"/></svg>Fuga e morte</button>
+  <button data-section="raca-classe"><svg class="ic-nav"><use href="#icon-shield"/></svg>Raça e classe</button>
+  <button data-section="itens"><svg class="ic-nav"><use href="#icon-coin"/></svg>Itens</button>
+  <button data-section="equipamento"><svg class="ic-nav"><use href="#icon-helmet"/></svg>Equipando</button>
+  <button data-section="maldicoes"><svg class="ic-nav"><use href="#icon-hex"/></svg>Maldições</button>
+  <button data-section="ajuda"><svg class="ic-nav"><use href="#icon-glove"/></svg>Pedir ajuda</button>
+  <button data-section="calculadora"><svg class="ic-nav"><use href="#icon-dice"/></svg>Calculadora</button>
+</nav>
+
+<main>
+
+  <section id="objetivo">
+    <div class="section-head"><span class="seal gold"><svg class="ic"><use href="#icon-crown"/></svg></span><span class="num">01</span><h2>Objetivo do jogo</h2><span class="bar"></span></div>
+    <div class="card">
+      <p>O primeiro jogador a chegar ao <strong>Nível 10</strong> vence — mas só vale chegar lá <strong>matando um monstro</strong>. Se uma carta te der Nível 10 de outra forma (venda de item, por exemplo), você fica parado no 9 até derrotar algo.</p>
+      <p>No caminho: abra portas, brigue com monstros, roube tesouros, use e troque itens, e sinta-se à vontade para atrapalhar a vida dos seus amigos. É a graça do jogo.</p>
+    </div>
+    <div class="golden-rules" style="margin-top:1rem;">
+      <h3><svg class="ic"><use href="#icon-scroll"/></svg>Regras de ouro (nada quebra isso)</h3>
+      <ol>
+        <li><strong>Nível mínimo é 1.</strong> Sua Força de Combate pode ficar negativa, mas seu Nível nunca desce abaixo de 1.</li>
+        <li><strong>Só sobe de Nível matando um monstro</strong> — a não ser que uma carta específica diga o contrário.</li>
+        <li><strong>Sem recompensa no meio do combate.</strong> Espere o combate acabar de verdade pra só então subir de Nível e comprar Tesouro.</li>
+        <li><strong>Nível 10 exige matar um monstro.</strong> Venda de item ou carta "Suba de Nível" nunca leva sozinha até lá.</li>
+      </ol>
+      <small>Se uma carta contradisser qualquer outra regra do livreto, vale o que a carta diz — menos essas 4 aqui, que só podem ser quebradas se a própria carta disser isso explicitamente.</small>
+    </div>
   </section>
 
-  <section id="t-combate" hidden>
-    <div class="lados">
-      <div class="lado">
-        <h3>Jogadores</h3>
-        <label class="sr" for="lutador" style="font-size:13px;color:var(--tinta2)">Quem luta</label>
-        <select id="lutador"></select>
-        <label for="ajudante" style="font-size:13px;color:var(--tinta2)">Quem ajuda</label>
-        <select id="ajudante"></select>
-        <div class="cont"><span>Bônus</span><button class="mm" data-c="bj" data-d="-1" aria-label="Menos bônus dos jogadores">−</button><b id="bj">0</b><button class="mm mais" data-c="bj" data-d="1" aria-label="Mais bônus dos jogadores">+</button></div>
-        <div class="total" id="totJ">0</div>
-        <label class="chk"><input type="checkbox" id="empate"> Empate é vitória (Guerreiro)</label>
+  <section id="preparo">
+    <div class="section-head"><span class="seal gold"><svg class="ic"><use href="#icon-scroll"/></svg></span><span class="num">02</span><h2>Preparo da mesa</h2><span class="bar"></span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3><svg class="ic"><use href="#icon-scroll"/></svg>Decks</h3>
+        <p>Separe as cartas em dois baralhos: <span class="badge gold">Dungeon</span> (verso com porta) e <span class="badge teal">Tesouro</span> (verso com tesouro). Embaralhe cada um separadamente.</p>
       </div>
-      <div class="lado monstro">
-        <h3>Monstro</h3>
-        <div class="cont"><span>Nível</span><button class="mm" data-c="nm" data-d="-1" aria-label="Diminuir nível do monstro">−</button><b id="nm">1</b><button class="mm mais" data-c="nm" data-d="1" aria-label="Aumentar nível do monstro">+</button></div>
-        <div class="cont"><span>Bônus</span><button class="mm" data-c="bm" data-d="-1" aria-label="Menos bônus do monstro">−</button><b id="bm">0</b><button class="mm mais" data-c="bm" data-d="1" aria-label="Mais bônus do monstro">+</button></div>
-        <div class="total" id="totM">1</div>
+      <div class="card">
+        <h3><svg class="ic"><use href="#icon-glove"/></svg>Mão inicial</h3>
+        <p>Cada jogador recebe 4 cartas de Dungeon + 4 de Tesouro. Todos começam como <strong>Humano Nível 1, sem classe</strong>.</p>
       </div>
-    </div>
-    <div class="placar" id="placar" aria-live="polite"></div>
-    <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap">
-      <button class="btn" id="venceu" type="button">Venceu: +1 nível</button>
-      <button class="btn sec" id="limpar" type="button">Novo combate</button>
+      <div class="card">
+        <h3><svg class="ic"><use href="#icon-shield"/></svg>Colocando cartas em jogo</h3>
+        <p>Se você tiver Raça, Classe ou Item jogável na mão inicial, pode colocá-los "em jogo" já de cara. É opcional.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="ic"><use href="#icon-coin"/></svg>Pilhas de descarte</h3>
+        <p>Cada deck tem sua pilha de descarte, virada para cima. Não é permitido vasculhar o descarte, a não ser que uma carta diga o contrário. Deck vazio? Embaralhe o descarte e vire pilha de compra nova.</p>
+      </div>
     </div>
   </section>
-</div>
 
-<button class="dadobtn" id="dado" type="button" aria-label="Rolar o dado">🎲<small>dado</small></button>
-<div class="vitoria" id="vitoria" hidden><div><h2 id="vitTxt"></h2><p>Chegou ao nível 10 e venceu a partida!</p><button class="btn" id="fecharVit" type="button">Fechar</button></div></div>
+  <section id="turno">
+    <div class="section-head"><span class="seal red"><svg class="ic"><use href="#icon-door"/></svg></span><span class="num">03</span><h2>As 4 fases do turno</h2><span class="bar"></span></div>
+    <p>Antes da Fase 1 você pode arrumar sua mesa: jogar cartas, trocar itens, decidir o que está "em uso", vender itens para subir de nível. Depois disso, siga em ordem:</p>
+    <div class="flow">
+      <div class="step">
+        <h3><svg class="ic"><use href="#icon-door"/></svg>Abrir a porta</h3>
+        <p>Compre 1 carta do deck de Dungeon e revele. Monstro? Combate obrigatório. Maldição? Aplica na hora. Outra coisa? Vai pra mão ou "em jogo", você escolhe.</p>
+      </div>
+      <div class="step">
+        <h3><svg class="ic"><use href="#icon-sword"/></svg>Procurar encrenca</h3>
+        <p>Só se você <strong>não</strong> comprou monstro na fase 1: pode jogar um monstro da sua própria mão contra você mesmo, se quiser arriscar por mais tesouro.</p>
+      </div>
+      <div class="step">
+        <h3><svg class="ic"><use href="#icon-scroll"/></svg>Saquear a sala</h3>
+        <p>Só se não apareceu monstro e você não procurou encrenca: compre mais 1 carta de Dungeon, sem mostrar a ninguém, direto pra mão.</p>
+      </div>
+      <div class="step">
+        <h3><svg class="ic"><use href="#icon-heart"/></svg>Caridade</h3>
+        <p>Mão com mais de 5 cartas? Jogue o excedente "em jogo" ou doe para quem tem o menor nível. Se você é o menor nível, é só descartar o excedente.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="combate">
+    <div class="section-head"><span class="seal red"><svg class="ic"><use href="#icon-sword"/></svg></span><span class="num">04</span><h2>Combate</h2><span class="bar"></span></div>
+    <div class="card">
+      <h3><svg class="ic"><use href="#icon-shield"/></svg>Força de Combate</h3>
+      <p>É o seu <strong>Nível + todos os bônus/penalidades</strong> de itens e cartas em jogo naquele combate. Compare com a Força de Combate do monstro (some todos os monstros, se houver mais de um).</p>
+      <ul>
+        <li><strong>Sua Força &gt; do monstro:</strong> você vence, sobe +1 Nível (+2 se a carta indicar) e compra os tesouros indicados.</li>
+        <li><strong>Empate ou sua Força &lt; do monstro:</strong> você perde e precisa Fugir — a não ser que uma habilidade diga que você vence no empate (ex: Guerreiro).</li>
+      </ul>
+      <p><strong>Cartas que se somam ou se anulam:</strong> não existe "ordem" que muda a matemática — é tudo soma simples de bônus e penalidades, não importa quem jogou primeiro. A ordem só importa porque cada jogador pode continuar respondendo com novas cartas até todo mundo parar de mexer; só depois disso o resultado final é somado e vale.</p>
+    </div>
+    <div class="card">
+      <h3><svg class="ic"><use href="#icon-dice"/></svg>A regra dos 2 segundos: quando o combate termina de verdade?</h3>
+      <p>Vencer na conta não te dá o direito de sair correndo com os tesouros. O dono do turno precisa dar um tempo razoável (a regra sugere ~2,6 segundos) pra qualquer um se manifestar — jogar um Monstro Errante, uma Maldição, um ampliador. Só depois desse respiro é que a vitória está garantida de verdade.</p>
+    </div>
+    <div class="card">
+      <h3><svg class="ic"><use href="#icon-scroll"/></svg>Regras que não mudam nunca</h3>
+      <ul>
+        <li>Ninguém desce abaixo do Nível 1 (a Força de Combate pode ficar negativa, o Nível não).</li>
+        <li>Você só sobe de Nível matando (ou eliminando) um monstro — nunca no meio do combate, só depois de resolvido tudo.</li>
+        <li>Para chegar ao Nível 10 é <strong>obrigatório</strong> matar um monstro.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><svg class="ic"><use href="#icon-coin"/></svg>Durante o combate você não pode</h3>
+      <p>Vender, roubar, equipar, desequipar ou trocar itens. A única exceção são <span class="badge red">Itens de Uso Único</span>, que podem sair da mão a qualquer momento.</p>
+    </div>
+    <div class="card">
+      <h3><svg class="ic"><use href="#icon-dagger"/></svg>Interferindo no combate dos outros</h3>
+      <ul>
+        <li>Jogando um Item de Uso Único a favor ou contra alguém.</li>
+        <li>Ampliando o monstro (deixando-o mais forte e com mais tesouro).</li>
+        <li>Jogando um Monstro Errante para somar outro bicho à briga.</li>
+        <li>Apunhalando pelas costas, se você for Ladrão.</li>
+        <li>Jogando uma Maldição na hora exata em que doeria mais.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="fuga-morte">
+    <div class="section-head"><span class="seal purple"><svg class="ic"><use href="#icon-skull"/></svg></span><span class="num">05</span><h2>Fuga e morte</h2><span class="bar"></span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3><svg class="ic"><use href="#icon-dice"/></svg>Fugindo</h3>
+        <p>Perdeu o combate? Role o dado. <strong>5 ou 6 você escapa</strong>, sem Nível e sem tesouro. Se não escapar, o monstro faz a "Coisa Ruim" descrita na carta dele.</p>
+        <p>Mais de um monstro na briga? Role um dado para cada um, na ordem que quiser.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="ic"><use href="#icon-skull"/></svg>Morte</h3>
+        <p>Você perde <strong>todos os itens e cartas em jogo</strong>. Mantém Nível, Raça, Classe e Maldições ativas.</p>
+        <p>Pilhagem do cadáver: do maior Nível para o menor, cada jogador escolhe uma carta das que ficaram expostas. Empate de Nível resolve no dado.</p>
+        <p>No seu próximo turno, compre 4 cartas de cada deck e recomece como se fosse o início do jogo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="raca-classe">
+    <div class="section-head"><span class="seal teal"><svg class="ic"><use href="#icon-shield"/></svg></span><span class="num">06</span><h2>Raça e classe</h2><span class="bar"></span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3><span class="badge teal">Raça</span> Humano, Elfo, Anão ou Halfling</h3>
+        <p>Sem carta de Raça em jogo = Humano, sem habilidade especial. Você só pode ter 1 Raça por vez (a não ser que jogue <strong>Mestiço</strong>). Pode descartar sua Raça a qualquer momento, até em combate.</p>
+      </div>
+      <div class="card">
+        <h3><span class="badge purple">Classe</span> Guerreiro, Mago, Ladrão ou Clérigo</h3>
+        <p>Sem carta de Classe = sem classe. Só 1 Classe por vez (a não ser que jogue <strong>Super Munchkin</strong>). Ladrão não pode assaltar ninguém durante um combate, nem o seu nem o de outro.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1rem;">
+      <p>Habilidades de Raça e Classe valem enquanto a carta estiver em jogo. Muitas delas ficam mais fortes se você descartar outras cartas — isso vale tanto para cartas na mão quanto "em jogo".</p>
+    </div>
+
+    <div class="class-grid" style="margin-top:1.2rem;">
+      <div class="class-card">
+        <span class="icon-badge gold"><svg class="ic"><use href="#icon-crown"/></svg></span>
+        <h4>Humano</h4>
+        <p>Raça padrão. Sem carta de Raça em jogo, você é Humano — sem poder especial.</p>
+      </div>
+      <div class="class-card">
+        <span class="icon-badge teal"><svg class="ic"><use href="#icon-bow"/></svg></span>
+        <h4>Elfo</h4>
+        <p>Única Raça que sobe +1 Nível quando ajuda outro jogador a vencer um combate.</p>
+      </div>
+      <div class="class-card">
+        <span class="icon-badge teal"><svg class="ic"><use href="#icon-axe"/></svg></span>
+        <h4>Anão</h4>
+        <p>Pode carregar mais de 1 Item Grande em jogo ao mesmo tempo.</p>
+      </div>
+      <div class="class-card">
+        <span class="icon-badge teal"><svg class="ic"><use href="#icon-ring"/></svg></span>
+        <h4>Halfling</h4>
+        <p>Poder específico varia de carta pra carta — confira o texto da que você tem em mãos.</p>
+      </div>
+      <div class="class-card">
+        <span class="icon-badge purple"><svg class="ic"><use href="#icon-sword"/></svg></span>
+        <h4>Guerreiro</h4>
+        <p>Vence combates em caso de empate. Fúria Berserker: descarta cartas, cada uma dá +1 na Força de Combate (uma vez por combate).</p>
+      </div>
+      <div class="class-card">
+        <span class="icon-badge purple"><svg class="ic"><use href="#icon-wand"/></svg></span>
+        <h4>Mago</h4>
+        <p>Poder específico varia de carta pra carta — confira o texto da que você tem em mãos.</p>
+      </div>
+      <div class="class-card">
+        <span class="icon-badge purple"><svg class="ic"><use href="#icon-dagger"/></svg></span>
+        <h4>Ladrão</h4>
+        <p>Pode "apunhalar pelas costas" no combate alheio. Nunca rouba de quem está em combate — nem o dele, nem o próprio.</p>
+      </div>
+      <div class="class-card">
+        <span class="icon-badge purple"><svg class="ic"><use href="#icon-aura"/></svg></span>
+        <h4>Clérigo</h4>
+        <p>Pode "afastar" (eliminar automaticamente) certos monstros do tipo Morto-vivo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="itens">
+    <div class="section-head"><span class="seal gold"><svg class="ic"><use href="#icon-coin"/></svg></span><span class="num">07</span><h2>Itens</h2><span class="bar"></span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3><svg class="ic"><use href="#icon-boot"/></svg>Pequenos x Grandes</h3>
+        <p>Itens Pequenos: sem limite. Itens Grandes: <strong>apenas 1 em jogo por vez</strong>, salvo carta que libere mais (ex: Anão). Não dá pra simplesmente descartar um Item Grande porque quer — precisa vender, trocar, perder pra Maldição/Coisa Ruim, ou descartar pra ativar uma habilidade.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="ic"><use href="#icon-helmet"/></svg>Equipagem em uso</h3>
+        <p>Você usa no máximo: 1 elmo, 1 armadura, 1 par de calçados, e 2 itens "1 mão" ou 1 item "2 mãos". Itens extras ficam "carregados" (viradas de lado) mas não ajudam até entrarem em uso. Veja o esquema completo mais abaixo.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="ic"><use href="#icon-coin"/></svg>Vender para subir de nível — quando pode?</h3>
+        <p>A qualquer momento do <strong>seu turno</strong>, não só antes de abrir a porta — pode ser antes ou depois de abrir a porta, contanto que você não esteja em combate. Descarte itens somando 1.000 Peças de Ouro ou mais e suba +1 Nível (sem troco). 2.000 = +2 Níveis. É acumulativo, mas <strong>nunca</strong> leva ao Nível 10.</p>
+        <p><strong>Durante um combate isso trava:</strong> mesmo que faltem só alguns pontos pra vencer, você não pode vender itens no meio da briga pra forçar a virada. Vende antes ou depois, nunca durante.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="ic"><use href="#icon-swap"/></svg>Troca de itens</h3>
+        <p>Só troca item por item, só entre itens "em jogo", nunca em combate. Item recebido em troca precisa ir direto pra mesa — só pode vender no seu próximo turno.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipamento">
+    <div class="section-head"><span class="seal red"><svg class="ic"><use href="#icon-helmet"/></svg></span><span class="num">08</span><h2>Equipando seu munchkin</h2><span class="bar"></span></div>
+    <p>Cartas "em jogo" que não estão sendo usadas não somem — elas ficam <strong>viradas de lado</strong> na mesa, "carregadas" mas fora de uso. Nunca precisa descartar um item só porque ele não está equipado no momento.</p>
+    <div class="equip-wrap">
+      <div class="equip-figure">
+        <svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Silhueta de personagem com os encaixes de equipamento marcados">
+          <circle cx="100" cy="55" r="34" fill="none" stroke="#a8291f" stroke-width="3" stroke-dasharray="6 5"/>
+          <ellipse cx="100" cy="150" rx="42" ry="62" fill="none" stroke="#c98a2c" stroke-width="3" stroke-dasharray="6 5"/>
+          <rect x="18" y="120" width="34" height="70" rx="12" fill="none" stroke="#2f6e5e" stroke-width="3" stroke-dasharray="6 5"/>
+          <rect x="148" y="120" width="34" height="70" rx="12" fill="none" stroke="#2f6e5e" stroke-width="3" stroke-dasharray="6 5"/>
+          <rect x="66" y="245" width="30" height="55" rx="10" fill="none" stroke="#5b3a6e" stroke-width="3" stroke-dasharray="6 5"/>
+          <rect x="104" y="245" width="30" height="55" rx="10" fill="none" stroke="#5b3a6e" stroke-width="3" stroke-dasharray="6 5"/>
+          <text x="100" y="20" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="12" font-weight="700" fill="#a8291f">cabeça</text>
+          <text x="100" y="240" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="12" font-weight="700" fill="#c98a2c">armadura</text>
+          <text x="35" y="112" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="12" font-weight="700" fill="#2f6e5e">mão</text>
+          <text x="165" y="112" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="12" font-weight="700" fill="#2f6e5e">mão</text>
+          <text x="100" y="315" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="12" font-weight="700" fill="#5b3a6e">calçados</text>
+        </svg>
+      </div>
+      <div class="slot-list">
+        <div class="slot-item"><span class="icon-badge sm red"><svg class="ic"><use href="#icon-helmet"/></svg></span><div><strong>1 acessório de cabeça</strong><p>Capacete, chapéu, coroa... só um "em uso" por vez.</p></div></div>
+        <div class="slot-item"><span class="icon-badge sm gold"><svg class="ic"><use href="#icon-shield"/></svg></span><div><strong>1 armadura</strong><p>Peitoral, capa, veste mágica — o slot do torso.</p></div></div>
+        <div class="slot-item"><span class="icon-badge sm teal"><svg class="ic"><use href="#icon-glove"/></svg></span><div><strong>Duas mãos</strong><p>2 itens de "1 mão" (ex: espada + escudo) OU 1 item de "2 mãos" (ex: machadão).</p></div></div>
+        <div class="slot-item"><span class="icon-badge sm purple"><svg class="ic"><use href="#icon-boot"/></svg></span><div><strong>1 par de calçados</strong><p>Botas, sapatos — o slot dos pés.</p></div></div>
+      </div>
+    </div>
+    <div class="combo-examples">
+      <div class="combo"><span class="ok">Pode:</span> Joelheiras + Armadura (slots diferentes)</div>
+      <div class="combo"><span class="ok">Pode:</span> Capa (armadura) + Capacete (cabeça)</div>
+      <div class="combo"><span class="ok">Pode:</span> Espada de 1 mão + Escudo de 1 mão</div>
+      <div class="combo"><span class="no">Não pode:</span> 2 capacetes em uso ao mesmo tempo — o segundo fica virado de lado</div>
+    </div>
+    <div class="card" style="margin-top:1rem;">
+      <h3><svg class="ic"><use href="#icon-shield"/></svg>Repetiu o mesmo tipo de item?</h3>
+      <p>Se você tem duas Armaduras em jogo, por exemplo, escolha uma para ficar "em uso" (na vertical) e vire a outra de lado — ela continua sua, só não conta pra Força de Combate até você trocar.</p>
+    </div>
+    <div class="card">
+      <h3><svg class="ic"><use href="#icon-crown"/></svg>Restrição de Raça ou Classe</h3>
+      <p>Item "só para Elfos"? Se você é Elfo, usa normal. Se você perder essa Raça no meio do jogo, <strong>não perde o item</strong> — ele só vira de lado (desequipado) até você voltar a ser Elfo ou conseguir outra forma de usá-lo.</p>
+    </div>
+    <div class="card">
+      <h3><svg class="ic"><use href="#icon-dice"/></svg>Quando posso equipar ou desequipar?</h3>
+      <p>A qualquer momento do <strong>seu próprio turno</strong>, fora de combate — inclusive assim que você recebe o item (mesmo no turno de outro jogador). Uma vez que o combate começa, você luta com o que já estava equipado; não dá pra desequipar uma coisa e equipar outra só porque o monstro apareceu.</p>
+    </div>
+    <div class="card">
+      <h3><svg class="ic"><use href="#icon-hex"/></svg>Maldição que faz perder um item</h3>
+      <p>Vale tanto para itens "em uso" quanto para os que estão só carregados (virados de lado) — não é só o que está equipado. Se você tiver mais de um item do tipo pedido, você escolhe qual descarta.</p>
+    </div>
+    <div class="card">
+      <h3><svg class="ic"><use href="#icon-scroll"/></svg>A carta Trapaça (Cheat!)</h3>
+      <p>Serve só para equipar e usar um item que você normalmente não poderia (por Raça, Classe, gênero, limite de mãos ou de Itens Grandes) — não serve pra roubar nem fazer qualquer outra coisa. Se o item ligado à Trapaça for descartado ou perdido, a Trapaça vai junto pro descarte.</p>
+    </div>
+  </section>
+
+  <section id="maldicoes">
+    <div class="section-head"><span class="seal purple"><svg class="ic"><use href="#icon-hex"/></svg></span><span class="num">09</span><h2>Maldições</h2><span class="bar"></span></div>
+    <div class="card">
+      <p>Comprada e revelada na fase de Abrir a Porta: afeta você na hora. Comprada de outro jeito, sem revelar: pode ser jogada em <strong>qualquer jogador, a qualquer momento</strong> — inclusive no meio do combate alheio.</p>
+      <p>Se a Maldição pede algo que a vítima não tem, simplesmente não acontece nada e ela é descartada.</p>
+    </div>
+  </section>
+
+  <section id="ajuda">
+    <div class="section-head"><span class="seal teal"><svg class="ic"><use href="#icon-glove"/></svg></span><span class="num">10</span><h2>Pedindo e dando ajuda</h2><span class="bar"></span></div>
+    <div class="card">
+      <p>Perdendo um combate, você pode pedir ajuda a qualquer jogador (um de cada vez, até alguém topar). Somam-se as Forças de Combate dos dois. Combine o suborno antes: item(ns) que você carrega ou parte do tesouro do monstro.</p>
+      <p>O ajudante <strong>não sobe de Nível</strong> — a não ser que seja Elfo. Habilidades e fraquezas do monstro valem para os dois.</p>
+      <p>Negociar faz parte da graça: você pode oferecer tesouro, itens ou até favores futuros. E sim, é permitido sabotar o combate de alguém de propósito (jogando um monstro ou ampliador) só para forçá-lo a aceitar sua ajuda logo depois.</p>
+    </div>
+  </section>
+
+  <section id="calculadora">
+    <div class="section-head"><span class="seal red"><svg class="ic"><use href="#icon-dice"/></svg></span><span class="num">11</span><h2>Calculadora de combate</h2><span class="bar"></span></div>
+    <div class="calc">
+      <div class="row">
+        <div class="field">
+          <label>Seu nível</label>
+          <input type="number" id="myLevel" value="1" min="1">
+        </div>
+        <div class="field">
+          <label>Seus bônus/penalidades</label>
+          <input type="number" id="myMods" value="0">
+        </div>
+        <div class="field">
+          <label>Bônus de ajudante</label>
+          <input type="number" id="helper" value="0">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Nível do monstro</label>
+          <input type="number" id="mLevel" value="1" min="1">
+        </div>
+        <div class="field">
+          <label>Bônus/penalidades do monstro</label>
+          <input type="number" id="mMods" value="0">
+        </div>
+      </div>
+      <div id="calcResult" class="result tie">Preencha os números aí em cima</div>
+      <small>Empate normalmente = monstro vence, exceto se sua Raça/Classe disser o contrário (ex: Guerreiro vence no empate). "Bônus de ajudante" já soma a Força de Combate de quem topou te ajudar.</small>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Resumo não-oficial baseado nas regras oficiais de Munchkin (Steve Jackson Games / Galápagos Jogos), feito pra facilitar a mesa. Sets 4, 8, 9 e 10 só acrescentam cartas novas — as regras acima continuam valendo do mesmo jeito.</p>
+  <p>Dúvida que não está aqui? Veja a página de <a href="duvidas.html">Dúvidas</a> ou <a href="https://www.galapagosjogos.com.br/munchkin" target="_blank" rel="noopener">galapagosjogos.com.br/munchkin</a></p>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Voltar ao topo"><svg class="ic"><use href="#icon-up"/></svg></button>
 
 <script>
-const $=s=>document.querySelector(s);
-const KEY='munchkin-estado';
-let E={jog:[],c:{l:null,a:'',bj:0,nm:1,bm:0,emp:false}};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.jog)E=s}catch(e){}
-const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(E))}catch(e){}};
-const forca=j=>j.nivel+j.equip;
-
-document.querySelectorAll('.aba').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.aba').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
-  $('#t-jogadores').hidden=b.dataset.t!=='jogadores';$('#t-combate').hidden=b.dataset.t!=='combate';
-  if(b.dataset.t==='combate')combate();
-});
-
-function lista(){
-  const box=$('#lista');box.innerHTML='';
-  if(!E.jog.length){box.innerHTML='<p class="vazio">Adicione quem vai jogar.</p>';return}
-  const max=Math.max(...E.jog.map(j=>j.nivel));
-  E.jog.forEach((j,i)=>{
-    const d=document.createElement('div');d.className='jog'+(j.nivel===max&&max>1?' lider':'');
-    d.innerHTML=`<div class="jhead"><h3><span class="nome"></span><button class="sexo" type="button">${j.sexo}</button></h3><div class="forca"><b>${forca(j)}</b><small>força</small></div></div>
-    <div class="linhas">
-      <div class="cont"><span>Nível</span><button class="mm" data-k="nivel" data-d="-1" type="button" aria-label="Diminuir nível">−</button><b>${j.nivel}</b><button class="mm mais" data-k="nivel" data-d="1" type="button" aria-label="Aumentar nível">+</button></div>
-      <div class="cont"><span>Equip.</span><button class="mm" data-k="equip" data-d="-1" type="button" aria-label="Menos equipamento">−</button><b>${j.equip}</b><button class="mm mais" data-k="equip" data-d="1" type="button" aria-label="Mais equipamento">+</button></div>
-    </div>
-    <div class="acoes"><button type="button" class="morreu">Morreu (tira equipamentos)</button><button type="button" class="tirar">Remover</button></div>`;
-    d.querySelector('.nome').textContent=j.nome;
-    d.querySelector('.sexo').onclick=()=>{j.sexo=j.sexo==='♀'?'♂':'♀';mudou()};
-    d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
-      const k=b.dataset.k,v=j[k]+parseInt(b.dataset.d,10);
-      if(k==='nivel'){if(v<1||v>10)return}j[k]=v;mudou();if(k==='nivel'&&v===10)vitoria(j);
+  function scrollToSection(id){
+    var el = document.getElementById(id);
+    if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); }
+  }
+  var navButtons = document.querySelectorAll('#navTabs button');
+  navButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      scrollToSection(btn.getAttribute('data-section'));
     });
-    d.querySelector('.morreu').onclick=()=>{if(confirmar(`${j.nome} morreu? O equipamento volta a 0, o nível fica.`)){j.equip=0;mudou()}};
-    d.querySelector('.tirar').onclick=()=>{if(confirmar(`Remover ${j.nome}?`)){E.jog.splice(i,1);mudou()}};
-    box.append(d);
   });
-}
-// confirmação sem diálogo do navegador: segundo toque confirma
-let pend=null;function confirmar(msg){if(pend===msg){pend=null;return true}pend=msg;$('#erroAdd').textContent=msg+' Toque de novo para confirmar.';setTimeout(()=>{if(pend===msg){pend=null;$('#erroAdd').textContent=''}},4000);return false}
+  var sections = document.querySelectorAll('main section[id]');
+  if('IntersectionObserver' in window){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var id = entry.target.id;
+          navButtons.forEach(function(btn){
+            btn.classList.toggle('active', btn.getAttribute('data-section') === id);
+          });
+        }
+      });
+    }, {rootMargin:'-30% 0px -60% 0px', threshold:0});
+    sections.forEach(function(s){ observer.observe(s); });
+  }
 
-function mudou(){salvar();lista();if(!$('#t-combate').hidden)combate()}
-
-$('#formAdd').onsubmit=e=>{e.preventDefault();const n=$('#novoNome').value.trim();
-  if(!n){$('#erroAdd').textContent='Escreva um nome.';return}
-  if(E.jog.some(j=>j.nome.toLowerCase()===n.toLowerCase())){$('#erroAdd').textContent='Já tem alguém com esse nome.';return}
-  E.jog.push({nome:n,nivel:1,equip:0,sexo:'♀'});$('#novoNome').value='';$('#erroAdd').textContent='';mudou()};
-$('#novoNome').oninput=()=>$('#erroAdd').textContent='';
-$('#novaPartida').onclick=()=>{if(confirmar('Começar nova partida? Todos voltam ao nível 1 e sem equipamento.')){E.jog.forEach(j=>{j.nivel=1;j.equip=0});E.c={l:null,a:'',bj:0,nm:1,bm:0,emp:false};mudou()}};
-
-function combate(){
-  const opts=E.jog.map(j=>j.nome);
-  if(!E.c.l||!opts.includes(E.c.l))E.c.l=opts[0]||null;
-  const sl=$('#lutador'),sa=$('#ajudante');
-  sl.innerHTML='';sa.innerHTML='<option value="">Ninguém</option>';
-  opts.forEach(n=>{sl.add(new Option(n,n,false,n===E.c.l));if(n!==E.c.l)sa.add(new Option(n,n,false,n===E.c.a))});
-  if(E.c.a===E.c.l)E.c.a='';
-  const L=E.jog.find(j=>j.nome===E.c.l),A=E.jog.find(j=>j.nome===E.c.a);
-  const tj=(L?forca(L):0)+(A?forca(A):0)+E.c.bj,tm=E.c.nm+E.c.bm;
-  $('#bj').textContent=E.c.bj;$('#nm').textContent=E.c.nm;$('#bm').textContent=E.c.bm;
-  $('#totJ').textContent=tj;$('#totM').textContent=tm;$('#empate').checked=E.c.emp;
-  const ganha=tj>tm||(E.c.emp&&tj===tm);const p=$('#placar');
-  if(!L){p.className='placar';p.textContent='Adicione jogadores primeiro.';return}
-  p.className='placar '+(ganha?'ganha':'perde');
-  const dif=ganha?'':` Faltam ${tm-tj+(E.c.emp?0:1)} de força.`;
-  p.innerHTML=(ganha?'Os jogadores vencem!':'O monstro vence!')+`<small>${tj} contra ${tm}.${dif}${ganha?'':' Peça ajuda ou fuja: role o dado, 5 ou 6 escapa.'}</small>`;
-}
-$('#lutador').onchange=e=>{E.c.l=e.target.value;salvar();combate()};
-$('#ajudante').onchange=e=>{E.c.a=e.target.value;salvar();combate()};
-$('#empate').onchange=e=>{E.c.emp=e.target.checked;salvar();combate()};
-document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;let v=E.c[k]+parseInt(b.dataset.d,10);if(k==='nm'&&v<1)v=1;E.c[k]=v;salvar();combate()});
-$('#limpar').onclick=()=>{E.c={...E.c,a:'',bj:0,nm:1,bm:0};salvar();combate()};
-$('#venceu').onclick=()=>{const L=E.jog.find(j=>j.nome===E.c.l);if(!L)return;if(L.nivel<10)L.nivel++;E.c={...E.c,a:'',bj:0,nm:1,bm:0};mudou();combate();
-  $('#placar').className='placar ganha';$('#placar').innerHTML=`${L.nome} subiu para o nível ${L.nivel}!<small>Pegue os tesouros do monstro.</small>`;if(L.nivel===10)vitoria(L)};
-
-// dado
-$('#dado').onclick=()=>{const b=$('#dado');b.classList.remove('rola');void b.offsetWidth;b.classList.add('rola');
-  let n=0;const t=setInterval(()=>{b.firstChild.textContent=1+Math.floor(Math.random()*6);if(++n>8){clearInterval(t);const r=1+Math.floor(Math.random()*6);b.firstChild.textContent=r;b.setAttribute('aria-label','Dado: saiu '+r+'. Toque para rolar de novo')}},60)};
-
-function vitoria(j){$('#vitTxt').textContent=`${j.nome} venceu!`;$('#vitoria').hidden=false;$('#fecharVit').focus()}
-$('#fecharVit').onclick=()=>$('#vitoria').hidden=true;
-
-lista();
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 400);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
 </script>
+
+<script>
+  function calc(){
+    var myLevel = parseFloat(document.getElementById('myLevel').value) || 0;
+    var myMods = parseFloat(document.getElementById('myMods').value) || 0;
+    var helper = parseFloat(document.getElementById('helper').value) || 0;
+    var mLevel = parseFloat(document.getElementById('mLevel').value) || 0;
+    var mMods = parseFloat(document.getElementById('mMods').value) || 0;
+
+    var myForce = myLevel + myMods + helper;
+    var monsterForce = mLevel + mMods;
+    var el = document.getElementById('calcResult');
+
+    if(myForce > monsterForce){
+      el.className = 'result win';
+      el.textContent = 'Você vence! ' + myForce + ' x ' + monsterForce + ' — suba de Nível e compre os tesouros.';
+    } else if(myForce === monsterForce){
+      el.className = 'result tie';
+      el.textContent = 'Empate: ' + myForce + ' x ' + monsterForce + ' — normalmente você perde e precisa Fugir (salvo habilidade que vença no empate).';
+    } else {
+      el.className = 'result lose';
+      el.textContent = 'Você perde: ' + myForce + ' x ' + monsterForce + ' — hora de Fugir (dado 5 ou 6 escapa).';
+    }
+  }
+  ['myLevel','myMods','helper','mLevel','mMods'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calc);
+  });
+  calc();
+</script>
+
 </body>
 </html>

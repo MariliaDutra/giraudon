@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dúvidas rápidas — Munchkin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+  <symbol id="icon-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.5 C9.2 7.9 10.5 7 12 7 C13.6 7 14.8 8 14.8 9.3 C14.8 11.3 12 11 12 13.5"/><circle cx="12" cy="16.5" r="0.9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-scroll" viewBox="0 0 24 24"><path d="M6 4 C6 2.9 6.9 2 8 2 H16 C17.1 2 18 2.9 18 4 V20 C18 21.1 17.1 22 16 22 H8 C6.9 22 6 21.1 6 20 Z"/><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><line x1="9.5" y1="8" x2="14.5" y2="8"/><line x1="9.5" y1="12" x2="14.5" y2="12"/><line x1="9.5" y1="16" x2="13" y2="16"/></symbol>
+  <symbol id="icon-crown" viewBox="0 0 24 24"><path d="M4 18 H20 L18.5 9 L14.5 13 L12 7 L9.5 13 L5.5 9 Z"/><line x1="4" y1="20" x2="20" y2="20"/></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.2" y2="16.2"/></symbol>
+  <symbol id="icon-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="6"/><path d="M6 11 L12 5 L18 11"/></symbol>
+</defs>
+</svg>
+
+<nav class="sitenav"><a href="/">← Jogos</a>
+  <a href="index.html"><svg class="ic-nav"><use href="#icon-scroll"/></svg>Guia</a>
+  <a href="mesa.html"><svg class="ic-nav"><use href="#icon-crown"/></svg>Mesa: nível e combate</a>
+  <a href="duvidas.html" class="active"><svg class="ic-nav"><use href="#icon-question"/></svg>Dúvidas</a>
+</nav>
+
+<header class="page-hero">
+  <span class="seal gold" style="margin-bottom:.6rem;"><svg class="ic"><use href="#icon-question"/></svg></span>
+  <h1>Dúvidas rápidas de mesa</h1>
+  <p>As perguntas que sempre travam o jogo — busque por uma palavra ou role a lista.</p>
+</header>
+
+<main style="max-width:760px;">
+  <div class="search-box">
+    <svg class="ic"><use href="#icon-search"/></svg>
+    <input type="text" id="faqSearch" placeholder="Buscar dúvida... (ex: caridade, trapaça, empate)">
+  </div>
+
+  <div id="faqList">
+
+    <details class="faq">
+      <summary>Posso ter mais de um item grande em jogo?</summary>
+      <div class="a"><p>Não, só um por vez — a não ser que uma carta de Raça ou Classe libere mais (o Anão, por exemplo). Se sobrar item grande demais, você precisa vender (se somar 1.000 PO+), trocar, ou dar pro jogador de menor Nível que possa carregá-lo.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>O que acontece quando eu morro?</summary>
+      <div class="a"><p>Perde todos os itens e cartas em jogo. Mantém Nível, Raça, Classe e Maldições ativas. Sua mão e o que estava em jogo ficam expostos para a "pilhagem do cadáver": do maior Nível pro menor, cada um pega uma carta.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Posso vasculhar a pilha de descarte?</summary>
+      <div class="a"><p>Não, a não ser que uma carta específica permita isso.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Posso trocar ou vender itens no meio de um combate?</summary>
+      <div class="a"><p>Não. A única coisa que pode sair da mão durante o combate é um Item de Uso Único.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>O que é "Saquear a Sala" e quando posso fazer isso?</summary>
+      <div class="a"><p>É comprar uma segunda carta de Dungeon, direto para a mão, sem mostrar a ninguém. Só vale se você não encontrou monstro nessa fase de Abrir a Porta e decidiu não Procurar Encrenca.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Posso pedir ajuda pra mais de uma pessoa no mesmo combate?</summary>
+      <div class="a"><p>Não, só um ajudante por combate. Se ele recusar, você pode perguntar a outro, até alguém topar ou todos recusarem.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Meu ajudante sobe de Nível se a gente vencer?</summary>
+      <div class="a"><p>Não, a menos que ele seja Elfo — Elfos sobem +1 Nível por monstro eliminado, mesmo ajudando.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Minha mão tem mais de 5 cartas, e agora?</summary>
+      <div class="a"><p>Fase de Caridade: jogue o excedente "em jogo" ou doe pra quem tem o menor Nível (dividindo igualmente se houver empate). Se você já é o de menor Nível, é só descartar o que sobrar.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Empatei a Força de Combate com o monstro. Eu venço?</summary>
+      <div class="a"><p>Não — empate normalmente é derrota, você precisa Fugir. Exceção: algumas Classes (como Guerreiro) têm habilidade que vence no empate.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Vender itens pode me deixar no Nível 10?</summary>
+      <div class="a"><p>Não. Venda de itens nunca leva ao Nível 10 — esse Nível só é alcançado matando um monstro.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Quando posso jogar uma Maldição em alguém?</summary>
+      <div class="a"><p>Se você comprou a Maldição em qualquer momento que não seja Abrir a Porta (ou seja, ela não foi revelada e aplicada na hora), pode jogá-la em qualquer jogador, a qualquer momento — inclusive no meio do combate dele, bem na hora que ele achava que tinha vencido.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Posso usar dois elmos ao mesmo tempo?</summary>
+      <div class="a"><p>Pode carregar os dois, mas só o que estiver marcado "em uso" conta pra Força de Combate. O mesmo vale para armadura, calçados e itens de 1/2 mãos.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Em vez de descartar, posso só virar a carta de lado pra mostrar que não está equipada?</summary>
+      <div class="a"><p>Sim, é exatamente assim que funciona. Item "em jogo" mas fora de uso fica virado de lado (horizontal) na mesa — ele continua seu, só não te dá bônus até você trocá-lo pelo que está em uso.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Uma Maldição de "perca seu item X" só pega o que está equipado?</summary>
+      <div class="a"><p>Não, vale para qualquer cópia daquele tipo de item que você tenha em jogo, esteja ela equipada ou só carregada (virada de lado). Se você tiver mais de uma, você escolhe qual descarta.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>A carta Trapaça (Cheat!) serve pra qualquer coisa, tipo roubar?</summary>
+      <div class="a"><p>Não. Ela só permite equipar e usar um item que normalmente você não poderia usar (por Raça, Classe, gênero, limite de mãos ou de Itens Grandes). Se aquele item sair de jogo, a Trapaça vai junto pro descarte.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Posso pedir tesouro ou item em troca de ajuda? E posso sabotar alguém só pra depois "ajudar" e cobrar?</summary>
+      <div class="a"><p>Sim para as duas. Negociar é parte do jogo — pode pedir cartas, tesouro do combate ou favores futuros. E sim, é válido atrapalhar a luta de alguém de propósito (jogando um monstro ou ampliador) só para forçá-lo a aceitar sua ajuda paga em seguida.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>O Ladrão pode roubar de alguém que está em combate?</summary>
+      <div class="a"><p>Não. Nem de quem está lutando, nem se o próprio Ladrão estiver em combate — itens de quem está na briga ficam protegidos contra roubo até a luta terminar.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Um monstro diz "não ataca Elfos" (ou Magos, etc). Eu ganho o combate de graça?</summary>
+      <div class="a"><p>Não — ele te ignora, não é uma vitória. Você pode simplesmente ir embora sem sofrer a Coisa Ruim, mas também não ganha Nível nem Tesouro, porque não houve combate de verdade. Se quiser, pode optar por atacar mesmo assim, e aí a luta acontece normalmente.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Se eu não comprei monstro ao abrir a porta, o que posso fazer?</summary>
+      <div class="a"><p>Duas opções: Procurar Encrenca (jogar um monstro da sua própria mão contra você mesmo) ou Saquear a Sala (comprar mais uma carta de Dungeon direto pra mão, sem mostrar a ninguém). Só pode escolher uma das duas.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Posso guardar quantas cartas eu quiser na mão durante o jogo?</summary>
+      <div class="a"><p>Durante o turno de qualquer um (inclusive o seu, antes de terminar), sim. O limite de 5 só é conferido no <strong>final do seu turno</strong>, na fase de Caridade.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Minha vez começa: só posso vender itens antes de abrir a porta?</summary>
+      <div class="a"><p>Não, você pode vender a qualquer momento do seu turno — antes ou depois de abrir a porta — desde que não esteja em combate. O único momento proibido é durante a luta.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Se eu sou o jogador de menor nível, descarto as cartas excedentes da Caridade?</summary>
+      <div class="a"><p>Sim. Na fase de Caridade, quem está acima do limite de 5 cartas dá o excedente pro jogador de menor Nível. Se você já é o de menor Nível (mesmo empatado), não recebe nada — simplesmente descarta o que sobrar da sua própria mão.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Na pilhagem/combate, importa a ordem em que as cartas entram se elas se anulam?</summary>
+      <div class="a"><p>Não pra matemática — Força de Combate é sempre soma simples de todos os bônus e penalidades em jogo, não importa a ordem. A ordem só importa pra saber até quando alguém ainda pode responder com novas cartas; depois que todos param de jogar cartas, soma-se tudo de uma vez e vale o resultado final.</p></div>
+    </details>
+
+  </div>
+
+  <div id="faqEmpty" class="search-empty" style="display:none;">Nenhuma dúvida encontrada com esse termo.</div>
+</main>
+
+<footer>
+  <p>Não achou sua dúvida aqui? Volte pro <a href="index.html">Guia</a> ou consulte <a href="https://www.galapagosjogos.com.br/munchkin" target="_blank" rel="noopener">galapagosjogos.com.br/munchkin</a>.</p>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Voltar ao topo"><svg class="ic"><use href="#icon-up"/></svg></button>
+
+<script>
+  var search = document.getElementById('faqSearch');
+  var items = Array.prototype.slice.call(document.querySelectorAll('#faqList .faq'));
+  var empty = document.getElementById('faqEmpty');
+  search.addEventListener('input', function(){
+    var term = search.value.trim().toLowerCase();
+    var visible = 0;
+    items.forEach(function(item){
+      var text = item.textContent.toLowerCase();
+      var match = term === '' || text.indexOf(term) !== -1;
+      item.classList.toggle('hidden', !match);
+      if(match) visible++;
+    });
+    empty.style.display = visible === 0 ? 'block' : 'none';
+  });
+
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 400);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+
+</body>
+</html>

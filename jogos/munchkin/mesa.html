@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3B1F0E">
+<title>Mesa · Munchkin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#F3E3C3;--papel2:#E8D2A6;--tinta:#3B1F0E;--tinta2:#6B4325;--verm:#B3261E;--verm2:#8E1B15;--verde:#2E7D32;--ouro:#C98A0B}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--papel);background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.5),transparent 40%),radial-gradient(circle at 80% 90%,rgba(107,67,37,.12),transparent 50%);color:var(--tinta);font:17px/1.4 'DM Sans',system-ui,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;line-height:1.05}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 120px}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topo a{color:var(--tinta2);text-decoration:underline;font-size:15px}
+.logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:40px;color:var(--verm);letter-spacing:-.02em;text-shadow:2px 2px 0 var(--tinta)}
+.abas{display:flex;gap:8px;margin:16px 0}
+.aba{flex:1;padding:12px;border-radius:14px;border:2px solid var(--tinta);font-weight:700;background:var(--papel2)}
+.aba.on{background:var(--tinta);color:var(--papel)}
+.jog{background:#FBF2DD;border:2.5px solid var(--tinta);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:4px 4px 0 var(--tinta)}
+.jog.lider{border-color:var(--ouro);box-shadow:4px 4px 0 var(--ouro)}
+.jhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.jhead h3{font-size:24px;display:flex;gap:8px;align-items:center}
+.sexo{font-size:14px;border:1.5px solid var(--tinta2);border-radius:999px;padding:2px 10px;color:var(--tinta2)}
+.forca{text-align:right}
+.forca b{display:block;font-family:'Bricolage Grotesque';font-size:40px;color:var(--verm);line-height:1}
+.forca small{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--tinta2)}
+.linhas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cont{display:flex;align-items:center;justify-content:space-between;background:var(--papel2);border-radius:14px;padding:6px}
+.cont span{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta2);padding-left:6px}
+.linhas .cont{flex-wrap:wrap}.linhas .cont span{width:100%;padding:2px 6px 6px}
+.cont b{font-family:'Bricolage Grotesque';font-size:28px;min-width:36px;text-align:center}
+.mm{width:44px;height:44px;border-radius:12px;background:var(--tinta);color:var(--papel);font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.mm.mais{background:var(--verm)}
+.acoes{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}
+.acoes button{font-size:14px;color:var(--tinta2);text-decoration:underline}
+.add{display:flex;gap:8px;margin-top:8px}
+input[type=text]{flex:1;background:#FBF2DD;border:2px solid var(--tinta);border-radius:14px;padding:12px 14px;font:inherit;color:var(--tinta)}
+.btn{background:var(--verm);color:#fff;font-weight:800;border-radius:14px;padding:12px 20px;border:2px solid var(--tinta);box-shadow:3px 3px 0 var(--tinta)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
+.btn.sec{background:var(--papel2);color:var(--tinta)}
+.erro{color:var(--verm);font-size:15px;min-height:1.2em;margin-top:6px}
+.vazio{text-align:center;color:var(--tinta2);padding:24px 8px}
+/* combate */
+.lados{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.lados{grid-template-columns:1fr}}
+.lado{background:#FBF2DD;border:2.5px solid var(--tinta);border-radius:18px;padding:14px;box-shadow:4px 4px 0 var(--tinta)}
+.lado h3{font-size:20px;margin-bottom:8px}
+.lado select{width:100%;padding:10px;border-radius:12px;border:2px solid var(--tinta);background:var(--papel2);font:inherit;color:var(--tinta);margin-bottom:8px}
+.total{font-family:'Bricolage Grotesque';font-size:56px;text-align:center;line-height:1;margin:6px 0}
+.lado.monstro{background:#3B1F0E;color:var(--papel)}
+.lado.monstro .cont{background:#5A3520}.lado.monstro .cont span{color:#E8D2A6}
+.lado.monstro .mm{background:var(--papel);color:var(--tinta)}.lado.monstro .mm.mais{background:var(--verm);color:#fff}
+.lado .cont{margin-bottom:8px}
+.placar{margin-top:16px;text-align:center;border-radius:18px;padding:16px;font-family:'Bricolage Grotesque';font-size:28px;border:2.5px solid var(--tinta)}
+.placar.ganha{background:#CDE8C4;color:#1B4D1F}
+.placar.perde{background:#F4C4BE;color:var(--verm2)}
+.placar small{display:block;font-family:'DM Sans';font-size:15px;font-weight:500;margin-top:4px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--verm)}
+/* dado flutuante */
+.dadobtn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:76px;height:76px;border-radius:20px;background:#fff;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:40px;color:var(--verm);z-index:10}
+.dadobtn small{position:absolute;bottom:-22px;font-family:'DM Sans';font-size:12px;color:var(--tinta2);font-weight:700}
+@media (prefers-reduced-motion:no-preference){.dadobtn.rola{animation:rola .6s ease-out}@keyframes rola{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}}
+.vitoria{position:fixed;inset:0;background:rgba(59,31,14,.85);display:flex;align-items:center;justify-content:center;z-index:20;padding:24px}
+.vitoria div{background:var(--papel);border:3px solid var(--ouro);border-radius:24px;padding:28px;text-align:center;max-width:420px}
+.vitoria h2{font-size:44px;color:var(--verm);margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo"><div class="logo">Munchkin</div><nav style="display:flex;gap:14px;font-size:15px"><a href="index.html">Guia</a><a href="duvidas.html">Dúvidas</a><a href="/">Jogos</a></nav></header>
+  <div class="abas" role="tablist">
+    <button class="aba on" data-t="jogadores" role="tab" aria-selected="true">Jogadores</button>
+    <button class="aba" data-t="combate" role="tab" aria-selected="false">Combate</button>
+  </div>
+
+  <section id="t-jogadores">
+    <div id="lista"></div>
+    <form class="add" id="formAdd"><input type="text" id="novoNome" placeholder="Nome de quem joga" aria-label="Nome do jogador"><button class="btn" type="submit">Adicionar</button></form>
+    <div class="erro" id="erroAdd" role="alert"></div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:18px"><button class="btn sec" id="novaPartida" type="button">Nova partida (zera níveis)</button></div>
+  </section>
+
+  <section id="t-combate" hidden>
+    <div class="lados">
+      <div class="lado">
+        <h3>Jogadores</h3>
+        <label class="sr" for="lutador" style="font-size:13px;color:var(--tinta2)">Quem luta</label>
+        <select id="lutador"></select>
+        <label for="ajudante" style="font-size:13px;color:var(--tinta2)">Quem ajuda</label>
+        <select id="ajudante"></select>
+        <div class="cont"><span>Bônus</span><button class="mm" data-c="bj" data-d="-1" aria-label="Menos bônus dos jogadores">−</button><b id="bj">0</b><button class="mm mais" data-c="bj" data-d="1" aria-label="Mais bônus dos jogadores">+</button></div>
+        <div class="total" id="totJ">0</div>
+        <label class="chk"><input type="checkbox" id="empate"> Empate é vitória (Guerreiro)</label>
+      </div>
+      <div class="lado monstro">
+        <h3>Monstro</h3>
+        <div class="cont"><span>Nível</span><button class="mm" data-c="nm" data-d="-1" aria-label="Diminuir nível do monstro">−</button><b id="nm">1</b><button class="mm mais" data-c="nm" data-d="1" aria-label="Aumentar nível do monstro">+</button></div>
+        <div class="cont"><span>Bônus</span><button class="mm" data-c="bm" data-d="-1" aria-label="Menos bônus do monstro">−</button><b id="bm">0</b><button class="mm mais" data-c="bm" data-d="1" aria-label="Mais bônus do monstro">+</button></div>
+        <div class="total" id="totM">1</div>
+      </div>
+    </div>
+    <div class="placar" id="placar" aria-live="polite"></div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+      <button class="btn" id="venceu" type="button">Venceu: +1 nível</button>
+      <button class="btn sec" id="limpar" type="button">Novo combate</button>
+    </div>
+  </section>
+</div>
+
+<button class="dadobtn" id="dado" type="button" aria-label="Rolar o dado">🎲<small>dado</small></button>
+<div class="vitoria" id="vitoria" hidden><div><h2 id="vitTxt"></h2><p>Chegou ao nível 10 e venceu a partida!</p><button class="btn" id="fecharVit" type="button">Fechar</button></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY='munchkin-estado';
+let E={jog:[],c:{l:null,a:'',bj:0,nm:1,bm:0,emp:false}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.jog)E=s}catch(e){}
+const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(E))}catch(e){}};
+const forca=j=>j.nivel+j.equip;
+
+document.querySelectorAll('.aba').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.aba').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+  $('#t-jogadores').hidden=b.dataset.t!=='jogadores';$('#t-combate').hidden=b.dataset.t!=='combate';
+  if(b.dataset.t==='combate')combate();
+});
+
+function lista(){
+  const box=$('#lista');box.innerHTML='';
+  if(!E.jog.length){box.innerHTML='<p class="vazio">Adicione quem vai jogar.</p>';return}
+  const max=Math.max(...E.jog.map(j=>j.nivel));
+  E.jog.forEach((j,i)=>{
+    const d=document.createElement('div');d.className='jog'+(j.nivel===max&&max>1?' lider':'');
+    d.innerHTML=`<div class="jhead"><h3><span class="nome"></span><button class="sexo" type="button">${j.sexo}</button></h3><div class="forca"><b>${forca(j)}</b><small>força</small></div></div>
+    <div class="linhas">
+      <div class="cont"><span>Nível</span><button class="mm" data-k="nivel" data-d="-1" type="button" aria-label="Diminuir nível">−</button><b>${j.nivel}</b><button class="mm mais" data-k="nivel" data-d="1" type="button" aria-label="Aumentar nível">+</button></div>
+      <div class="cont"><span>Equip.</span><button class="mm" data-k="equip" data-d="-1" type="button" aria-label="Menos equipamento">−</button><b>${j.equip}</b><button class="mm mais" data-k="equip" data-d="1" type="button" aria-label="Mais equipamento">+</button></div>
+    </div>
+    <div class="acoes"><button type="button" class="morreu">Morreu (tira equipamentos)</button><button type="button" class="tirar">Remover</button></div>`;
+    d.querySelector('.nome').textContent=j.nome;
+    d.querySelector('.sexo').onclick=()=>{j.sexo=j.sexo==='♀'?'♂':'♀';mudou()};
+    d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+      const k=b.dataset.k,v=j[k]+parseInt(b.dataset.d,10);
+      if(k==='nivel'){if(v<1||v>10)return}j[k]=v;mudou();if(k==='nivel'&&v===10)vitoria(j);
+    });
+    d.querySelector('.morreu').onclick=()=>{if(confirmar(`${j.nome} morreu? O equipamento volta a 0, o nível fica.`)){j.equip=0;mudou()}};
+    d.querySelector('.tirar').onclick=()=>{if(confirmar(`Remover ${j.nome}?`)){E.jog.splice(i,1);mudou()}};
+    box.append(d);
+  });
+}
+// confirmação sem diálogo do navegador: segundo toque confirma
+let pend=null;function confirmar(msg){if(pend===msg){pend=null;return true}pend=msg;$('#erroAdd').textContent=msg+' Toque de novo para confirmar.';setTimeout(()=>{if(pend===msg){pend=null;$('#erroAdd').textContent=''}},4000);return false}
+
+function mudou(){salvar();lista();if(!$('#t-combate').hidden)combate()}
+
+$('#formAdd').onsubmit=e=>{e.preventDefault();const n=$('#novoNome').value.trim();
+  if(!n){$('#erroAdd').textContent='Escreva um nome.';return}
+  if(E.jog.some(j=>j.nome.toLowerCase()===n.toLowerCase())){$('#erroAdd').textContent='Já tem alguém com esse nome.';return}
+  E.jog.push({nome:n,nivel:1,equip:0,sexo:'♀'});$('#novoNome').value='';$('#erroAdd').textContent='';mudou()};
+$('#novoNome').oninput=()=>$('#erroAdd').textContent='';
+$('#novaPartida').onclick=()=>{if(confirmar('Começar nova partida? Todos voltam ao nível 1 e sem equipamento.')){E.jog.forEach(j=>{j.nivel=1;j.equip=0});E.c={l:null,a:'',bj:0,nm:1,bm:0,emp:false};mudou()}};
+
+function combate(){
+  const opts=E.jog.map(j=>j.nome);
+  if(!E.c.l||!opts.includes(E.c.l))E.c.l=opts[0]||null;
+  const sl=$('#lutador'),sa=$('#ajudante');
+  sl.innerHTML='';sa.innerHTML='<option value="">Ninguém</option>';
+  opts.forEach(n=>{sl.add(new Option(n,n,false,n===E.c.l));if(n!==E.c.l)sa.add(new Option(n,n,false,n===E.c.a))});
+  if(E.c.a===E.c.l)E.c.a='';
+  const L=E.jog.find(j=>j.nome===E.c.l),A=E.jog.find(j=>j.nome===E.c.a);
+  const tj=(L?forca(L):0)+(A?forca(A):0)+E.c.bj,tm=E.c.nm+E.c.bm;
+  $('#bj').textContent=E.c.bj;$('#nm').textContent=E.c.nm;$('#bm').textContent=E.c.bm;
+  $('#totJ').textContent=tj;$('#totM').textContent=tm;$('#empate').checked=E.c.emp;
+  const ganha=tj>tm||(E.c.emp&&tj===tm);const p=$('#placar');
+  if(!L){p.className='placar';p.textContent='Adicione jogadores primeiro.';return}
+  p.className='placar '+(ganha?'ganha':'perde');
+  const dif=ganha?'':` Faltam ${tm-tj+(E.c.emp?0:1)} de força.`;
+  p.innerHTML=(ganha?'Os jogadores vencem!':'O monstro vence!')+`<small>${tj} contra ${tm}.${dif}${ganha?'':' Peça ajuda ou fuja: role o dado, 5 ou 6 escapa.'}</small>`;
+}
+$('#lutador').onchange=e=>{E.c.l=e.target.value;salvar();combate()};
+$('#ajudante').onchange=e=>{E.c.a=e.target.value;salvar();combate()};
+$('#empate').onchange=e=>{E.c.emp=e.target.checked;salvar();combate()};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;let v=E.c[k]+parseInt(b.dataset.d,10);if(k==='nm'&&v<1)v=1;E.c[k]=v;salvar();combate()});
+$('#limpar').onclick=()=>{E.c={...E.c,a:'',bj:0,nm:1,bm:0};salvar();combate()};
+$('#venceu').onclick=()=>{const L=E.jog.find(j=>j.nome===E.c.l);if(!L)return;if(L.nivel<10)L.nivel++;E.c={...E.c,a:'',bj:0,nm:1,bm:0};mudou();combate();
+  $('#placar').className='placar ganha';$('#placar').innerHTML=`${L.nome} subiu para o nível ${L.nivel}!<small>Pegue os tesouros do monstro.</small>`;if(L.nivel===10)vitoria(L)};
+
+// dado
+$('#dado').onclick=()=>{const b=$('#dado');b.classList.remove('rola');void b.offsetWidth;b.classList.add('rola');
+  let n=0;const t=setInterval(()=>{b.firstChild.textContent=1+Math.floor(Math.random()*6);if(++n>8){clearInterval(t);const r=1+Math.floor(Math.random()*6);b.firstChild.textContent=r;b.setAttribute('aria-label','Dado: saiu '+r+'. Toque para rolar de novo')}},60)};
+
+function vitoria(j){$('#vitTxt').textContent=`${j.nome} venceu!`;$('#vitoria').hidden=false;$('#fecharVit').focus()}
+$('#fecharVit').onclick=()=>$('#vitoria').hidden=true;
+
+lista();
+</script>
+</body>
+</html>
