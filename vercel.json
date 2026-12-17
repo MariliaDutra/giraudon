@@ -1,5 +1,6 @@
 {
   "routes": [
-    { "src": "/(.*)", "has": [{ "type": "host", "value": "apresentacoes.giraudon.com.br" }], "dest": "/apresentacoes/$1" }
+    { "src": "/(.*)", "has": [{ "type": "host", "value": "apresentacoes.giraudon.com.br" }], "dest": "/apresentacoes/$1" },
+    { "src": "/(.*)", "has": [{ "type": "host", "value": "jogos.giraudon.com.br" }], "dest": "/jogos/$1" }
   ]
 }

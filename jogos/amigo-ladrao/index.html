@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo Ladrão das Cores</title>
+<meta name="claude:search" content="Jogo de amigo ladrão (amigo secreto com roubo) para festa de Natal em família, comandado pela TV ou celular. Cada pessoa tem uma fita colorida; uma roleta sorteia ordens de troca e roubo por cor; prendedores travam os presentes até o roubo final. Página verde natalina com regras explicadas e o jogo pronto para jogar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d3b2c;--deep:#072a1e;--ink:#fbf7ee;--mute:#b9d3c6;--gold:#f5c518;--r:#e23b3b;--b:#2f7de1;--g:#2fb36b;--y:#f5c518}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pill{display:inline-block;padding:0 .35em;border-radius:.3em;font-weight:800;text-transform:uppercase;color:#111}
+.pill.b{color:#fff}
+body{background-image:radial-gradient(#ffffff12 1.2px,transparent 1.6px);background-size:30px 30px}
+.xmas{font-family:"Mountains of Christmas",cursive;font-weight:700}
+.ic{width:1em;height:1em;vertical-align:-.12em;fill:currentColor}
+h2 .ic{color:var(--gold);margin-right:.25em}
+.cane{height:14px;background:repeating-linear-gradient(-45deg,#e23b3b 0 14px,#fbf7ee 14px 28px)}
+.garland{display:block;width:100%;height:56px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.fl{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,108vh)}}
+.holly{position:relative}
+.holly::after{content:"";position:absolute;right:12px;top:10px;width:44px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 30'%3E%3Cpath d='M22 17C14 4 4 6 1 10c7 0 7 6 3 8 8 3 14 3 18-1z' fill='%232fb36b'/%3E%3Cpath d='M22 17C30 4 40 6 43 10c-7 0-7 6-3 8-8 3-14 3-18-1z' fill='%23218a50'/%3E%3Ccircle cx='18' cy='18' r='4' fill='%23e23b3b'/%3E%3Ccircle cx='26' cy='18' r='4' fill='%23e23b3b'/%3E%3Ccircle cx='22' cy='12' r='4' fill='%23ff5a5a'/%3E%3C/svg%3E") no-repeat;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14l-5.3-5 7.2-.9z"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 9h18v4H3zM4.5 13h6.5v9H4.5zM13 13h6.5v9H13zM11 9h2v13h-2zM12 9C10 4 5 4 6.5 7.2 7.5 9 12 9 12 9zm0 0c2-5 7-5 5.5-1.8C16.5 9 12 9 12 9z"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 1l4 6h-2.5l4.5 6h-3l5 7H4l5-7H6l4.5-6H8zM10.5 20h3v3.5h-3z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 10V7a6 6 0 0 1 12 0v3h1.5v13h-15V10zm3 0h6V7a3 3 0 0 0-6 0z"/></symbol>
+</svg>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<style>
+.hero{padding:0 0 40px;background:radial-gradient(circle at 80% 30%,#155a42,var(--bg) 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(46px,8vw,84px);line-height:1;color:#fff;text-shadow:0 4px 0 #072a1e}
+.hero .wrap{padding-top:18px}
+.scene svg{width:100%;height:auto;max-height:440px;display:block}
+.hero p{font-size:19px;color:var(--mute);max-width:34em;margin:16px 0 24px}
+.cta{background:var(--gold);color:#1a1300;border:0;border-radius:14px;padding:14px 26px;font-weight:800;font-size:18px;min-height:48px}
+.fitas{display:flex;justify-content:center;gap:clamp(10px,3vw,26px);height:clamp(220px,38vw,360px)}
+.fita{width:clamp(44px,9vw,78px);border-radius:10px 10px 4px 4px;position:relative;box-shadow:0 10px 30px #0006;clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);display:flex;align-items:flex-start;justify-content:center;padding-top:14px;font-weight:800;font-size:13px;writing-mode:vertical-rl;text-transform:uppercase;letter-spacing:1px}
+.fita:nth-child(1){background:var(--r);transform:rotate(-6deg);height:82%;color:#fff}
+.fita:nth-child(2){background:var(--b);transform:rotate(3deg);height:100%;color:#fff}
+.fita:nth-child(3){background:var(--g);transform:rotate(-2deg);height:90%;color:#08261a}
+.fita:nth-child(4){background:var(--y);transform:rotate(7deg);height:76%;color:#2a2000}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.scene{order:-1;max-width:300px;margin:0 auto}}
+</style>
+<header class="hero">
+<svg class="garland" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="gp" width="240" height="56" patternUnits="userSpaceOnUse"><path d="M0 6 Q60 26 120 6 T240 6" fill="none" stroke="#f5c518" stroke-width="2.5"/><path d="M14 12 L46 17 L30 46Z" fill="#e23b3b"/><path d="M74 17 L106 12 L90 44Z" fill="#fbf7ee"/><path d="M134 12 L166 17 L150 46Z" fill="#2fb36b"/><path d="M194 17 L226 12 L210 44Z" fill="#2f7de1"/></pattern></defs><rect width="100%" height="56" fill="url(#gp)"/></svg>
+  <div class="wrap">
+    <div>
+      <h1 class="xmas">Amigo Ladrão das Cores</h1>
+      <p>Cada um pega uma fita colorida e já começa com um presente na mão. A TV gira a roleta e dita o ritmo da brincadeira, sorteando as ordens da rodada. Juntou 2 prendedores no presente? Ele trava e ninguém rouba mais. Ninguém precisa apresentar o jogo: é só dar play e se divertir até o Roubo final.</p>
+      <button class="cta" id="goPlay">Montar o jogo</button>
+    </div>
+    <div class="scene" aria-hidden="true"><svg viewBox="0 0 400 440">
+<ellipse cx="200" cy="420" rx="190" ry="22" fill="#fbf7ee" opacity=".9"/>
+<path d="M200 62 120 172h160zM200 118 88 252h224zM200 186 58 342h284z" fill="#1f8a5b"/>
+<path d="M200 118 88 252h112zM200 186 58 342h142z" fill="#18764d"/>
+<rect x="182" y="340" width="36" height="34" fill="#7a4b2a"/>
+<path d="M140 150 Q200 182 262 146M112 230 Q200 270 292 222M84 318 Q200 360 322 308" fill="none" stroke="#f5c518" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+<g><circle cx="170" cy="158" r="9" fill="#e23b3b"/><circle cx="238" cy="150" r="9" fill="#2f7de1"/><circle cx="130" cy="236" r="10" fill="#f5c518"/><circle cx="200" cy="250" r="10" fill="#e23b3b"/><circle cx="272" cy="230" r="10" fill="#fbf7ee"/><circle cx="104" cy="320" r="11" fill="#2f7de1"/><circle cx="168" cy="334" r="11" fill="#f5c518"/><circle cx="240" cy="332" r="11" fill="#2fb36b" stroke="#fbf7ee" stroke-width="2"/><circle cx="304" cy="312" r="11" fill="#e23b3b"/></g>
+<path d="M200 14l8.6 18.2 20 2.5-14.7 13.8 3.8 19.8L200 58.6l-17.7 9.7 3.8-19.8-14.7-13.8 20-2.5z" fill="#f5c518"/>
+<g><rect x="40" y="356" width="92" height="62" rx="4" fill="#e23b3b"/><rect x="80" y="356" width="12" height="62" fill="#f5c518"/><rect x="36" y="344" width="100" height="16" rx="3" fill="#c42f2f"/><rect x="80" y="344" width="12" height="16" fill="#f5c518"/><path d="M86 344c-14-18-32-10-20 0zM86 344c14-18 32-10 20 0z" fill="#f5c518"/>
+<rect x="48" y="326" width="8" height="26" rx="2" fill="#d9b483" stroke="#8a6a3d" transform="rotate(-10 52 339)"/><rect x="116" y="326" width="8" height="26" rx="2" fill="#d9b483" stroke="#8a6a3d" transform="rotate(10 120 339)"/></g>
+<g><rect x="268" y="362" width="84" height="56" rx="4" fill="#2f7de1"/><rect x="304" y="362" width="12" height="56" fill="#fbf7ee"/><rect x="264" y="350" width="92" height="15" rx="3" fill="#2569c2"/><path d="M310 350c-12-16-28-9-18 0zM310 350c12-16 28-9 18 0z" fill="#fbf7ee"/></g>
+<g><rect x="150" y="384" width="56" height="36" rx="4" fill="#f5c518"/><rect x="173" y="384" width="10" height="36" fill="#e23b3b"/><path d="M178 384c-10-12-22-6-14 0zM178 384c10-12 22-6 14 0z" fill="#e23b3b"/></g>
+<g><rect x="214" y="392" width="44" height="28" rx="3" fill="#2fb36b"/><rect x="232" y="392" width="8" height="28" fill="#fbf7ee"/></g>
+</svg></div>
+  </div>
+</header>
+<div class="cane"></div>
+<style>
+.tabs{border-top:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px 16px;background:var(--deep);position:sticky;top:0;z-index:5;border-bottom:1px solid #1f5a46}
+.tabs button{border:2px solid #2a6b55;background:#0f4433;color:var(--ink);border-radius:12px;padding:10px 18px;min-height:46px;font-weight:800}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1a1300}
+.tut{padding:36px 0 52px}
+.tut h2{font-size:clamp(30px,4.5vw,42px);margin-bottom:6px}
+.tut .lead{color:var(--mute);margin:0 0 20px}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;background:#0f4433;border-radius:20px;padding:18px clamp(14px,3vw,28px) 22px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:720px){.slide{grid-template-columns:1fr}}
+.slide svg{width:100%;height:auto;display:block;background:var(--deep);border-radius:14px}
+.slide .k{color:var(--gold);font-weight:800}
+.slide h3{font-size:clamp(24px,3.4vw,32px);margin:4px 0 8px}
+.slide p{margin:0;font-size:18px}
+.ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
+.ctl button{border:0;background:var(--gold);color:#1a1300;border-radius:12px;min-height:48px;padding:0 20px;font-weight:800}
+.ctl button:disabled{opacity:.35}
+.ctl span{font-weight:800;min-width:70px;text-align:center}
+svg .t{fill:#fbf7ee;font:700 13px Nunito,sans-serif}
+svg .h{fill:#f5c518;font:800 18px "Baloo 2",Nunito,sans-serif}
+</style>
+<nav class="tabs" aria-label="Abas">
+  <button data-tab="tutorial" aria-selected="true">Tutorial desenhado</button>
+  <button data-tab="como" aria-selected="false">Manual</button>
+  <button data-tab="jogar" aria-selected="false">Jogar</button>
+</nav>
+<section class="tut tabp" id="tutorial">
+  <div class="wrap">
+    <h2><svg class="ic"><use href="#i-star"/></svg>Tutorial desenhado</h2>
+    <p class="lead">Veja como funciona uma partida, passo a passo. Arraste para o lado ou use os botões.</p>
+    <div class="car" id="car" tabindex="0" aria-label="Passos do tutorial"></div>
+    <div class="ctl"><button id="prev">Anterior</button><span id="cnt">1 / 8</span><button id="nxt">Próximo</button></div>
+  </div>
+</section>
+
+<style>
+.how{padding:48px 0;background:var(--deep) radial-gradient(#ffffff10 1.2px,transparent 1.6px) 0 0/30px 30px}
+.how h2{font-size:clamp(32px,5vw,46px);margin-bottom:6px}
+.how .lead{color:var(--mute);margin:0 0 28px;max-width:40em}
+.book{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.sec{background:#0f4433;border-radius:18px;padding:22px}
+.sec h3{font-size:24px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sec h3 b{display:inline-grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8 0 4px,transparent 6px),var(--bc,var(--r));color:#fff;font-size:18px;position:relative;margin-top:8px}
+.sec h3 b::before{content:"";position:absolute;top:-7px;left:50%;width:12px;height:8px;margin-left:-6px;background:#d9b483;border-radius:2px}
+.sec:nth-child(4n+2) h3 b{--bc:var(--b)}.sec:nth-child(4n+3) h3 b{--bc:var(--g)}.sec:nth-child(4n) h3 b{--bc:#c99a00}
+.sec{padding-right:62px}
+.sec p{margin:0 0 10px}
+.sec ul,.sec ol{margin:0;padding-left:22px}
+.sec li{margin-bottom:6px}
+.wide{grid-column:1/-1}
+.pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 6px}
+.pin{text-align:center}
+.gift{width:84px;height:70px;margin:22px auto 10px;background:var(--r);border-radius:8px;position:relative}
+.gift::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:12px;margin-left:-6px;background:var(--y)}
+.gift i{position:absolute;top:-20px;width:10px;height:32px;background:#d9b483;border-radius:3px;border:2px solid #8a6a3d}
+.gift i:nth-child(1){left:14px;transform:rotate(-8deg)}.gift i:nth-child(2){right:14px;transform:rotate(8deg)}
+.pin strong{display:block;font-size:18px}
+.pin span{color:var(--mute);font-size:15px}
+.pin.lockd strong{color:var(--gold)}
+.faq dt{font-weight:800;margin-top:12px}
+.faq dd{margin:2px 0 0;color:var(--mute)}
+.ex{display:grid;gap:10px;margin-top:6px}
+.ex p{margin:0;background:var(--deep);border-radius:12px;padding:12px 16px;font-weight:700}
+</style>
+<section class="how tabp" id="como" hidden>
+  <div class="wrap">
+    <h2><svg class="ic"><use href="#i-tree"/></svg>Manual do jogo</h2>
+    <p class="lead">De 8 a 40 jogadores, a partir de 6 anos. Partidas de 15 a 40 minutos. O objetivo é simples: chegar ao fim do jogo segurando o presente que você mais quer.</p>
+    <div class="book">
+
+      <div class="holly sec"><h3><b>1</b>Componentes</h3>
+        <ul>
+          <li>1 presente embrulhado por jogador</li>
+          <li>Fitas, pulseiras ou adesivos em 4 cores: vermelho, azul, verde e amarelo (1 por jogador)</li>
+          <li>Prendedores de roupa (cerca de 2 por jogador) e alguns laços adesivos para usar em presentes delicados ou difíceis de prender</li>
+          <li>Esta página aberta na TV ou no celular</li>
+        </ul>
+      </div>
+
+      <div class="holly sec"><h3><b>2</b>Preparação</h3>
+        <ol>
+          <li>Separe as fitas (na aba Jogar, o sistema calcula a quantidade exata de cada cor).</li>
+          <li>Cada jogador sorteia uma fita, coloca no pulso e escolhe um presente fechado.</li>
+          <li>Todo mundo senta em roda, de preferência intercalando as cores.</li>
+          <li>Deixe os prendedores em um pote no centro da roda, ao alcance de todos.</li>
+          <li>Aperte em <b>Começar o jogo</b>.</li>
+        </ol>
+      </div>
+
+      <div class="holly sec"><h3><b>3</b>Como é uma rodada</h3>
+        <ol>
+          <li>A roleta gira na tela.</li>
+          <li>Surge uma <b>ordem</b> para uma cor específica ou para todo mundo.</li>
+          <li>Os jogadores têm até o cronômetro zerar para cumprir. Tempo esgotado, ordem encerrada.</li>
+          <li>A próxima rodada começa automaticamente.</li>
+        </ol>
+        <div class="ex">
+          <p>Cada <span class="pill b" style="background:var(--r)">vermelho</span> rouba o presente de um <span class="pill" style="background:var(--g)">verde</span></p>
+        </div>
+      </div>
+
+      <div class="holly sec"><h3><b>4</b>Fase 1: Embaralhar</h3>
+        <p>Os presentes ainda estão <b>fechados</b>. As ordens servem apenas para passar e trocar os pacotes, até ninguém saber mais o que é de quem.</p>
+        <p><b>Presente fechado não ganha prendedor</b> e ninguém trava nessa fase.</p>
+        <p>Quando a fase acaba, a TV avisa e <b>todo mundo rasga o embrulho ao mesmo tempo</b>.</p>
+      </div>
+
+      <div class="holly sec"><h3><b>5</b>Fase 2: Vale roubar</h3>
+        <p>Com os presentes abertos, começam os <b>roubos</b> e as <b>trocas</b>.</p>
+        <p><b>Como funciona o roubo:</b> você vai até a pessoa escolhida, pega o presente dela e deixa o seu. Ninguém fica sem presente.</p>
+        <p>Exemplo: saiu "Cada VERMELHO rouba de um VERDE". Cada vermelho escolhe um verde que ainda esteja jogando e faz a troca. Cada verde só pode ser alvo uma vez por rodada; se faltarem verdes disponíveis, os vermelhos que sobrarem perdem a vez.</p>
+        <p>Como os dois presentes mudaram de dono, <b>ambos ganham 1 prendedor</b> (veja a regra abaixo).</p>
+      </div>
+
+      <div class="holly sec"><h3><b>6</b>Fim do jogo</h3>
+        <p>A Fase 2 tem um <b>número fixo de rodadas</b>, e a TV mostra a contagem no topo.</p>
+        <p>Na última rodada vem o <b>Roubo final</b>: 60 segundos para quem quiser fazer uma última troca com um presente que ainda não travou. Depois disso, fim: cada participante fica com o presente que estiver segurando.</p>
+        <p>O ritmo é garantido: a TV controla o número de rodadas para o jogo não se arrastar.</p>
+      </div>
+
+      <div class="holly sec wide"><h3><b>7</b>Prendedores: bloqueio do presente</h3>
+        <p>Na Fase 2, toda vez que um presente <b>muda de mão</b> (por roubo, troca ou passe), quem o recebe coloca <b>1 prendedor</b> nele. Os prendedores acompanham o presente por onde ele for.</p>
+        <p><b>Não dá para prender?</b> Se o item for frágil ou não tiver borda, cole ou amarre um <b>laço</b> no lugar: 1 laço equivale a 1 prendedor.</p>
+        <div class="pins">
+          <div class="pin"><div class="gift"></div><strong>Nenhum prendedor</strong><span>Livre e pronto para circular.</span></div>
+          <div class="pin"><div class="gift"><i></i></div><strong>1 prendedor</strong><span>Ainda está em jogo, mas aguenta só mais uma troca ou roubo.</span></div>
+          <div class="pin lockd"><div class="gift"><i></i><i></i></div><strong>2 prendedores: TRAVADO</strong><span>Bloqueado! Ninguém rouba, troca ou passa. Quem está com ele garantiu o prêmio e sai da rodada.</span></div>
+        </div>
+      </div>
+
+      <div class="holly sec"><h3><b>8</b>Chuva de prendedores</h3>
+        <p>No meio da Fase 2, a TV anuncia a <b>Chuva de prendedores</b>: todo mundo coloca <b>+1 prendedor</b> no presente que está segurando.</p>
+        <p>Quem já tinha 1 chega a 2 e trava. Quem tinha 0 fica com 1 e ainda pode ser roubado uma vez. A partir daí, cada roubo pesa mais.</p>
+      </div>
+
+      <div class="holly sec"><h3><b>9</b>Quem já terminou</h3>
+        <p>Você <b>sai da disputa</b> assim que o presente na sua mão atingir <b>2 prendedores</b>, seja por roubo, troca, passe ou pela Chuva de prendedores.</p>
+        <p>A partir daí, é só relaxar e torcer: <b>seu presente está salvo</b> e nenhuma ordem vale mais para você. Se mandarem passar os presentes na roda, o fluxo pula você.</p>
+        <p>Dúvidas na prática? O <b>Tutorial desenhado</b> ilustra tudo isso passo a passo.</p>
+      </div>
+
+      <div class="holly sec wide faq"><h3><b>?</b>Dúvidas comuns</h3>
+        <dl>
+          <dt>Presente fechado ganha prendedor?</dt><dd>Não. Os prendedores só entram na Fase 2, depois que os pacotes forem abertos.</dd>
+          <dt>Na Chuva de prendedores, meu presente estava com 0.</dt><dd>Fica com 1 e ainda pode ser roubado mais uma vez.</dd>
+          <dt>Quem foi roubado fica sem nada?</dt><dd>Nunca. Quem rouba sempre entrega o próprio presente em troca.</dd>
+          <dt>Saiu ordem de roubo, mas todos os alvos já travaram.</dt><dd>A ordem passa em branco e o jogo segue.</dd>
+          <dt>Na troca, um dos dois presentes já tem 2 prendedores.</dt><dd>Troca proibida. Escolha outro alvo que ainda esteja no jogo ou perca a vez.</dd>
+          <dt>A ordem manda "trocar de PULSEIRA".</dt><dd>Os dois jogadores trocam de fita e mudam de time. Os presentes e os prendedores continuam com quem já estava segurando.</dd>
+          <dt>"Passa para a direita" com gente já travada na roda.</dt><dd>O presente pula quem já terminou e vai para o próximo jogador ativo.</dd>
+          <dt>A ordem diz "PODE trocar".</dt><dd>É opcional. Quem quiser, troca, e os presentes ganham prendedor normalmente.</dd>
+          <dt>Par ou ímpar.</dt><dd>Vale uma única disputa na mão, sem melhor de três.</dd>
+          <dt>O tempo acabou no meio da ação.</dt><dd>Ordem encerrada. Sem choro nem vela: ordem é ordem.</dd>
+        </dl>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.setup{padding:44px 0 60px}
+.setup h2{font-size:clamp(30px,4.5vw,42px);margin-bottom:8px}
+.setup .sub{color:var(--mute);margin:0 0 24px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;background:#0f4433;border-radius:20px;padding:24px}
+@media(max-width:760px){.panel{grid-template-columns:1fr}}
+.field{margin-bottom:22px}
+.field>label,.field>span{display:block;font-weight:800;margin-bottom:8px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:48px;height:48px;border-radius:12px;border:0;background:var(--deep);color:var(--ink);font-size:24px;font-weight:800}
+.stepper input{width:90px;height:48px;text-align:center;font:800 24px Nunito,sans-serif;border-radius:12px;border:2px solid #2a6b55;background:var(--deep);color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:2px solid #2a6b55;background:var(--deep);color:var(--ink);border-radius:12px;padding:10px 16px;min-height:46px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1300}
+textarea{width:100%;min-height:120px;font:16px/1.5 Nunito,sans-serif;border-radius:12px;border:2px solid #2a6b55;background:var(--deep);color:var(--ink);padding:12px}
+.hint{font-size:14px;color:var(--mute);margin-top:6px}
+.dist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.dist div{border-radius:12px;padding:12px 8px;text-align:center;font-weight:800}
+.dist b{display:block;font-size:34px;line-height:1}
+.est{font-size:18px;margin:0 0 18px}
+.est b{color:var(--gold);font-size:28px}
+.big{width:100%;font-size:22px;min-height:60px}
+</style>
+<section class="setup tabp" id="jogar" hidden>
+  <div class="wrap">
+    <h2><svg class="ic"><use href="#i-gift"/></svg>Montar o jogo</h2>
+    <p class="sub">Informe o número de participantes e dê o play. A TV cuida do resto.</p>
+    <div class="panel holly">
+      <div>
+        <div class="field"><label for="np">Quantas pessoas vão jogar?</label>
+          <div class="stepper"><button id="minus" aria-label="Menos uma pessoa">−</button><input id="np" type="number" inputmode="numeric" min="8" max="40" value="22"><button id="plus" aria-label="Mais uma pessoa">+</button></div>
+        </div>
+        <div class="field"><span>Duração</span>
+          <div class="seg" id="dur"><button data-d="curta" aria-pressed="false">Curta</button><button data-d="normal" aria-pressed="true">Normal</button><button data-d="longa" aria-pressed="false">Longa</button></div>
+        </div>
+        <div class="field"><label for="extra">Ordens extras da família (opcional)</label>
+          <textarea id="extra" placeholder="Escreva uma por linha. Ex.: Quem já esqueceu a chave do carro este ano rouba de alguém"></textarea>
+          <div class="hint">Elas entram no sorteio substituindo algumas ordens da Fase 2, sem aumentar o tempo da partida, e aparecem exatamente como você digitou. Limite de <b id="cap"></b>; o que passar disso não entra no jogo.</div>
+        </div>
+      </div>
+      <div>
+        <span style="font-weight:800;display:block;margin-bottom:8px">Fitas para separar</span>
+        <div class="dist" id="dist"></div>
+        <p class="est">Tempo estimado: <b id="est"></b></p>
+        <button class="cta big" id="start">Começar o jogo</button>
+        <div class="hint">Deixe o volume alto para ouvir a roleta e o apito do cronômetro. Você pode pausar a partida a qualquer momento.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#game{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 20%,#145a41,var(--deep) 70%);display:none;flex-direction:column;padding:16px clamp(16px,4vw,40px)}
+#game.on{display:flex}
+.gtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.gph b{display:block;font:800 clamp(22px,3vw,32px)/1.1 "Baloo 2",sans-serif;color:var(--ink)}
+.gph small{color:var(--mute);font-weight:700;font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:4px 12px;border-radius:99px;font-weight:800;font-size:14px;text-transform:uppercase}
+.chip.off{opacity:.35;text-decoration:line-through}
+.gmid{flex:1;display:grid;place-items:center;text-align:center}
+.gmid>div{max-width:1000px;width:100%}
+.tip{list-style:none;padding:12px 18px;margin:0 auto 18px;display:inline-grid;gap:4px;text-align:left;background:#072a1e;border-radius:14px;font-size:clamp(16px,1.8vw,20px);color:var(--mute)}
+.tip b{color:var(--ink)}
+.wheel{width:clamp(150px,26vw,240px);margin:10px auto 6px;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.paused .wheel{animation-play-state:paused}
+.bigic{width:clamp(56px,9vw,90px);height:clamp(56px,9vw,90px);fill:var(--gold);display:block;margin:0 auto 8px}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(20px,3vw,30px);color:var(--gold);letter-spacing:.5px}
+.cmd{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(34px,6.2vw,76px);line-height:1.1;margin:12px 0 18px}
+.cmd .pill{padding:0 .25em}
+.lock .lbl{color:#fff;background:var(--r);display:inline-block;padding:4px 18px;border-radius:12px}
+.ring{width:clamp(90px,14vw,130px);height:clamp(90px,14vw,130px);margin:0 auto;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(30px,5vw,44px) "Baloo 2",sans-serif}
+.eq{display:flex;gap:10px;justify-content:center;align-items:flex-end;height:120px;margin:10px 0 20px}
+.eq i{width:22px;border-radius:6px;animation:eq .5s ease-in-out infinite alternate}
+.eq i:nth-child(1){background:var(--r);animation-delay:-.2s}.eq i:nth-child(2){background:var(--b);animation-delay:-.4s}.eq i:nth-child(3){background:var(--g);animation-delay:-.1s}.eq i:nth-child(4){background:var(--y);animation-delay:-.3s}.eq i:nth-child(5){background:var(--r);animation-delay:-.5s}
+@keyframes eq{from{height:18%}to{height:100%}}
+.paused .eq i{animation-play-state:paused}
+.gbot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.gbot button{border:2px solid #2a6b55;background:#0f4433;color:var(--ink);border-radius:12px;padding:10px 18px;min-height:48px;font-weight:800}
+.gbot .go{background:var(--gold);border-color:var(--gold);color:#1a1300}
+</style>
+<div id="game" role="dialog" aria-label="Jogo em andamento">
+<svg class="garland" style="margin:-16px -40px 6px;width:calc(100% + 80px)" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="gp2" width="240" height="56" patternUnits="userSpaceOnUse"><path d="M0 6 Q60 26 120 6 T240 6" fill="none" stroke="#f5c518" stroke-width="2.5"/><path d="M14 12 L46 17 L30 46Z" fill="#e23b3b"/><path d="M74 17 L106 12 L90 44Z" fill="#fbf7ee"/><path d="M134 12 L166 17 L150 46Z" fill="#2fb36b"/><path d="M194 17 L226 12 L210 44Z" fill="#2f7de1"/></pattern></defs><rect width="100%" height="56" fill="url(#gp2)"/></svg>
+  <div class="gtop"><div class="gph" id="gph"></div><div class="chips" id="chips"></div></div>
+  <div class="gmid"><div id="view"></div></div>
+  <div class="gbot"><button id="pause">Pausar</button><button class="go" id="skip">Pronto, próxima</button><button id="quit">Sair</button></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const C=[
+ {k:'r',s:'vermelho',p:'vermelhos',f:'vermelhas',c:'#e23b3b',w:1},
+ {k:'b',s:'azul',p:'azuis',f:'azuis',c:'#2f7de1',w:1},
+ {k:'g',s:'verde',p:'verdes',f:'verdes',c:'#2fb36b',w:0},
+ {k:'y',s:'amarelo',p:'amarelos',f:'amarelas',c:'#f5c518',w:0}];
+const DUR={curta:{p1:5,n2:10,m:[10,16]},normal:{p1:8,n2:16,m:[12,22]},longa:{p1:12,n2:22,m:[14,26]}};
+const T_CMD=25,T_OPEN=40,T_LOCK=15;
+let dur='normal',som='roleta';
+const SPIN=4;
+
+const P1=[
+ ['Todo mundo passa o presente {pD}'],
+ ['Todo mundo passa o presente {pE}'],
+ ['{A} trocam de presente entre si'],
+ ['Cada {a} troca de presente com um {b}',1],
+ ['{A}: passem o presente para o {b} mais próximo',1],
+ ['Um {a} e um {b} trocam de PULSEIRA',1],
+ ['{A}: troquem de presente com quem está à sua frente'],
+ ['{A} e {B}: cada um troca com alguém da outra cor',1]];
+const P2=[
+ ['Cada {a} rouba o presente de um {b}',1],
+ ['O {a} mais velho rouba de quem quiser (apenas de quem ainda joga)'],
+ ['O {a} mais novo rouba de quem quiser (apenas de quem ainda joga)'],
+ ['{A} trocam de presente entre si'],
+ ['Cada {a} PODE trocar com um {b}, se quiser',1],
+ ['Quem ainda está jogando passa o presente 1 para a direita (quem já travou é pulado)'],
+ ['Par ou ímpar: um {a} desafia um {b}. Quem vencer escolhe se troca',1],
+ ['Um {a} e um {b} trocam de PULSEIRA',1],
+ ['{A}: cada um pode roubar de alguém de outra cor que ainda esteja jogando',1]];
+const SOLO=[
+ ['{A} trocam de presente entre si'],
+ ['O {a} mais velho rouba de outro {a}'],
+ ['O {a} mais novo rouba de outro {a}'],
+ ['Par ou ímpar entre dois {A}: quem vencer escolhe se troca']];
+
+const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pill=(c,w)=>`<span class="pill${c.w?' b':''}" style="background:${c.c}">${w}</span>`;
+
+function plan(n){
+  const d=DUR[dur],steps=[];
+  for(let i=0;i<d.p1;i++)steps.push('c1');
+  steps.push('open');
+  const k=d.n2-2;
+  for(let i=0;i<k;i++){if(i===Math.floor(k/2))steps.push('rain');steps.push('c2')}
+  steps.push('final');
+  return steps;
+}
+function renderSetup(){
+  let n=Math.max(8,Math.min(40,parseInt($('np').value)||22));
+  const base=Math.floor(n/4),rem=n%4;
+  $('dist').innerHTML=C.map((c,i)=>`<div style="background:${c.c};color:${c.w?'#fff':'#1a1a1a'}"><b>${base+(i<rem?1:0)}</b>${c.f}</div>`).join('');
+  const d=DUR[dur],m=som==='roleta'?SPIN:(d.m[0]+d.m[1])/2,s=plan(n);
+  let sec=0;for(const t of s)sec+=(t==='open'?0:m)+(t==='open'?T_OPEN:t==='final'?60:T_CMD);
+  $('est').textContent=`cerca de ${Math.round(sec/60)} min`;
+  $('cap').textContent=s.filter(t=>t==='c2').length+' ordens';
+}
+$('minus').onclick=()=>{$('np').value=Math.max(8,(parseInt($('np').value)||22)-1);renderSetup()};
+$('plus').onclick=()=>{$('np').value=Math.min(40,(parseInt($('np').value)||22)+1);renderSetup()};
+$('np').oninput=renderSetup;
+$('dur').onclick=e=>{const b=e.target.closest('button');if(!b)return;dur=b.dataset.d;for(const x of $('dur').children)x.setAttribute('aria-pressed',x===b);renderSetup()};
+renderSetup();
+
+/* ---------- audio ---------- */
+let ctx=null,mGain=null,schedT=null,nt=0,mi=0,pos=0;
+const NF={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99};
+const MEL='E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2 E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1 F1 F1 E1 E1 E.5 E.5 G1 G1 F1 D1 C4'.split(' ').map(t=>[t[0],parseFloat(t.slice(1))]);
+const BEAT=0.26;
+function tone(f,t,d,type,v,dest){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g).connect(dest||ctx.destination);o.start(t);o.stop(t+d+0.05)}
+function musicOn(){
+  if(!ctx)return;musicOff(true);
+  mGain=ctx.createGain();mGain.gain.value=1;mGain.connect(ctx.destination);
+  nt=ctx.currentTime+0.05;mi=Math.floor(Math.random()*4)*13%MEL.length;pos=0;
+  schedT=setInterval(()=>{while(nt<ctx.currentTime+0.2){const[n,b]=MEL[mi];tone(NF[n],nt,b*BEAT*0.9,'square',0.05,mGain);tone(NF[n]*2,nt,0.08,'triangle',0.02,mGain);
+    if(Number.isInteger(pos)){tone(pos%2?98:130.81,nt,BEAT*0.8,'triangle',0.16,mGain);tone(4000+Math.random()*2000,nt+BEAT/2,0.03,'square',0.006,mGain)}
+    pos+=b;nt+=b*BEAT;mi=(mi+1)%MEL.length}},30);
+}
+function musicOff(quiet){
+  if(schedT){clearInterval(schedT);schedT=null}
+  if(mGain){try{mGain.gain.setValueAtTime(0,ctx.currentTime);mGain.disconnect()}catch(e){}mGain=null;
+    if(!quiet){const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='sawtooth';o.frequency.setValueAtTime(700,t);o.frequency.exponentialRampToValueAtTime(60,t+0.4);g.gain.setValueAtTime(0.12,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.45);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+0.5)}}
+}
+const beep=f=>{if(ctx)tone(f,ctx.currentTime,0.18,'sine',0.25)};
+const bells=()=>{if(!ctx)return;const t=ctx.currentTime;[784,988,1175,1568].forEach((f,i)=>tone(f,t+i*0.12,0.9,'sine',0.18))};
+
+/* ---------- game ---------- */
+let S=null,tick=null;
+function active(){return C.filter(c=>!S.locked.has(c.k))}
+function chips(){
+  $('chips').innerHTML=C.map(c=>`<span class="chip${S.locked.has(c.k)?' off':''}" style="background:${c.c};color:${c.w?'#fff':'#1a1a1a'}">${c.s}${S.locked.has(c.k)?' · travado':''}</span>`).join('');
+  const n1=S.openAt-1,n2=S.steps.length-S.openAt;
+  $('gph').innerHTML=S.i<S.openAt?`<b>FASE 1 · Rodada ${S.i}/${n1}</b><small>presentes fechados</small>`
+    :S.i===S.openAt?'<b>FASE 2 · Abram os presentes!</b><small>a seguir: rodadas de roubo</small>'
+    :`<b>FASE 2 · Rodada ${S.i-S.openAt}/${n2}</b><small>vale roubar · no fim tem Roubo final</small>`;
+}
+function fill(tpl){
+  const act=active(),A=rnd(act),rest=act.filter(c=>c!==A),B=rest.length?rnd(rest):A;
+  const pass=d=>rnd([`para o vizinho da ${d}`,`2 pessoas para a ${d}<br><small style="font-size:.5em">(pula o vizinho e entrega para o seguinte)</small>`,`3 pessoas para a ${d}<br><small style="font-size:.5em">(pula 2 pessoas)</small>`]);
+  return esc(tpl).replace('{pD}',pass('DIREITA')).replace('{pE}',pass('ESQUERDA'))
+   .replace(/\{A\}/g,pill(A,A.p)).replace(/\{a\}/g,pill(A,A.s))
+   .replace(/\{B\}/g,pill(B,B.p)).replace(/\{b\}/g,pill(B,B.s));
+}
+function pick(list){
+  const ok=list.filter(t=>(!t[1]||active().length>1)&&t[0]!==S.last);
+  const t=rnd(ok);S.last=t[0];return fill(t[0]);
+}
+function card(){
+  const st=S.steps[S.i-1];let lbl='Ordem!',html,secs=T_CMD,cls='';
+  if(st==='c1')html=pick(P1);
+  else if(st==='open'){lbl='Atenção, pessoal!';html='<span class="xmas" style="font-size:1.5em;color:var(--gold)">FASE 2</span><br>Abram os presentes!<br><small style="font-size:.45em">Todo mundo ao mesmo tempo. A partir de agora, vale roubar!</small>';secs=T_OPEN}
+  else if(st==='x'){html=esc(S.extras.shift()||'Ninguém troca! Segura firme o que tem')}
+  else if(st==='c2')html=pick(active().length>1?P2:SOLO);
+  else if(st==='rain'){bells();lbl='Chuva de prendedores!';html='Todo mundo coloca <b style="color:var(--gold)">+1 prendedor</b> no presente que está segurando<br><small style="font-size:.45em">Quem já tinha 1 chegou a 2 e travou. A partir de agora, cada roubo pesa mais!</small>'}
+  else if(st==='final'){bells();lbl='Roubo final!';html='Quem quiser pode fazer <b style="color:var(--gold)">UMA</b> última troca com um presente que ainda não travou<br><small style="font-size:.45em">Acabou o tempo, acabou o jogo.</small>';secs=60}
+  else if(st==='last'){const A=active()[0];lbl='Última chance!';html=`${pill(A,A.p)}: cada um pode fazer UMA troca com outro ${pill(A,A.s)}`;secs=30}
+  else if(st==='lock'){
+    const k=S.order[S.locks++],c=C.find(x=>x.k===k);S.locked.add(k);bells();cls='lock';secs=T_LOCK;lbl='Cadeado!';
+    const fim=S.locked.size===4;
+    html=`Todos os ${pill(c,c.p)} TRAVAM o presente que estão segurando.<br><small style="font-size:.5em">${fim?'Todo mundo travou. Fim de jogo!':'Podem comemorar: o presente é de vocês e vocês saíram do jogo.'}</small>`;
+  }
+  chips();
+  S.mode='card';S.total=secs*1000;S.left=S.total;
+  const tip=(st==='c2'||st==='x'||st==='final')?'<ul class="tip"><li><b>Roubar</b> = pegar o presente de alguém e entregar o seu no lugar.</li><li>Presente que mudou de mão ganha <b>1 prendedor</b>.</li><li>Presente com <b>2 prendedores</b> está travado e não pode mais ser roubado.</li></ul>':'';
+  $('view').innerHTML=`<div class="${cls}">${cls?'<svg class="bigic"><use href="#i-lock"/></svg>':st==='open'?'<svg class="bigic"><use href="#i-gift"/></svg>':''}<div class="lbl">${lbl}</div><div class="cmd">${html}</div>${tip}<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="#ffffff22"/><circle id="arc" cx="50" cy="50" r="44" stroke="#f5c518" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><span id="sec">${secs}</span></div></div>`;
+  $('skip').textContent='Pronto, próxima';
+}
+function music(){
+  if(S.som==='roleta'){
+    S.mode='spin';S.left=SPIN*1000;S.sp=0;chips();
+    $('view').innerHTML=`<div><div class="lbl">Girando a roleta…</div><svg class="wheel" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50V2A48 48 0 0 1 98 50z" fill="#e23b3b"/><path d="M50 50h48A48 48 0 0 1 50 98z" fill="#2f7de1"/><path d="M50 50v48A48 48 0 0 1 2 50z" fill="#2fb36b"/><path d="M50 50H2A48 48 0 0 1 50 2z" fill="#f5c518"/><circle cx="50" cy="50" r="48" fill="none" stroke="#fbf7ee" stroke-width="3"/><circle cx="50" cy="50" r="12" fill="#fbf7ee"/><path d="M50 41l2.6 5.5 6 .7-4.4 4.1 1.1 5.9L50 54.3l-5.3 2.9 1.1-5.9-4.4-4.1 6-.7z" fill="#e23b3b"/></svg><div class="cmd" id="spinc" style="font-size:clamp(40px,8vw,96px);margin-top:4px"></div></div>`;
+    $('skip').textContent='Parar a roleta';spinStep();return;
+  }
+  const d=DUR[S.dur];S.mode='music';S.left=(d.m[0]+Math.random()*(d.m[1]-d.m[0]))*1000;
+  chips();
+  $('view').innerHTML=`<div><div class="lbl">Música!</div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="cmd" style="font-size:clamp(24px,4vw,40px)">Dança aí. Quando parar, vem a ordem.</div></div>`;
+  $('skip').textContent='Parar a música';
+  if(!S.paused)musicOn();
+}
+function spinStep(){
+  const c=C[S.sp++%4],el=$('spinc');
+  if(el)el.innerHTML=pill(c,S.sp%3===0?'todo mundo':c.p);
+  if(ctx)tone(1200,ctx.currentTime,0.04,'square',0.08);
+}
+function next(){
+  if(S.i>=S.steps.length)return end();
+  S.i++;if(S.steps[S.i-1]==='open'){bells();card()}else music();
+}
+function end(){
+  musicOff(true);S.mode='end';bells();
+  $('gph').textContent='Fim de jogo';
+  $('view').innerHTML=`<div><svg class="bigic" style="width:120px;height:120px"><use href="#i-tree"/></svg><div class="lbl">Fim de jogo</div><div class="cmd"><span class="xmas" style="font-size:1.3em">Feliz Natal!</span><br>Cada um leva o presente que está segurando.</div></div>`;
+  $('skip').textContent='Fechar';
+}
+function loop(){
+  if(!S||S.paused||S.mode==='end')return;
+  S.left-=100;
+  if(S.mode==='card'){
+    const s=Math.ceil(S.left/1000),el=$('sec'),arc=$('arc');
+    if(el)el.textContent=Math.max(0,s);
+    if(arc)arc.setAttribute('stroke-dashoffset',276.5*(1-Math.max(0,S.left)/S.total));
+    if(S.left>0&&S.left<=3000&&S.left%1000===0)beep(880);
+    if(S.left<=0){beep(440);if(S.locked.size===4)end();else next()}
+  }else if(S.mode==='spin'){
+    const el=SPIN*1000-S.left,gap=el<1800?100:el<3000?200:400;
+    if(el%gap===0)spinStep();
+    if(S.left<=0)card();
+  }else if(S.left<=0){musicOff();card()}
+}
+$('start').onclick=()=>{
+  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){ctx=null}
+  const n=parseInt($('np').value)||22,steps=plan(n);
+  const extras=shuf($('extra').value.split('\n').map(s=>s.trim()).filter(Boolean));
+  const c2=steps.map((t,i)=>t==='c2'?i:-1).filter(i=>i>=0);
+  shuf(c2).slice(0,extras.length).forEach(i=>steps[i]='x');
+  S={steps,i:0,openAt:steps.indexOf('open')+1,order:shuf(C.map(c=>c.k)),locks:0,locked:new Set(),extras,dur,som,paused:false,mode:'',last:''};
+  $('game').classList.add('on');$('pause').textContent='Pausar';$('game').classList.remove('paused');
+  try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}
+  clearInterval(tick);tick=setInterval(loop,100);
+  next();
+};
+$('pause').onclick=()=>{
+  if(!S||S.mode==='end')return;S.paused=!S.paused;
+  $('pause').textContent=S.paused?'Continuar':'Pausar';$('game').classList.toggle('paused',S.paused);
+  if(S.mode==='music'){S.paused?musicOff(true):musicOn()}
+};
+$('skip').onclick=()=>{
+  if(!S)return;
+  if(S.mode==='end')return quit();
+  if(S.mode==='music'){musicOff();card()}
+  else if(S.mode==='spin')card();
+  else{if(S.locked.size===4)end();else next()}
+};
+function quit(){musicOff(true);clearInterval(tick);S=null;$('game').classList.remove('on');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+$('quit').onclick=quit;
+document.addEventListener('keydown',e=>{if(!S)return;if(e.key===' '){e.preventDefault();$('pause').click()}else if(e.key==='Enter'||e.key==='ArrowRight')$('skip').click();else if(e.key==='Escape')quit()});
+/* ---------- tabs ---------- */
+const TABS=['tutorial','como','jogar'];
+function showTab(id){
+  if(!TABS.includes(id))id='tutorial';
+  for(const t of TABS)$(t).hidden=t!==id;
+  for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.tab===id);
+  try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}catch(e){}
+}
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){showTab(b.dataset.tab);document.querySelector('.tabs').scrollIntoView({behavior:'smooth'})}};
+$('goPlay').onclick=()=>{showTab('jogar');$('jogar').scrollIntoView({behavior:'smooth'})};
+window.addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
+let h0='';try{h0=location.hash.slice(1)}catch(e){}
+showTab(h0);
+
+/* ---------- tutorial drawings ---------- */
+const CO={r:'#e23b3b',b:'#2f7de1',g:'#2fb36b',y:'#f5c518'};
+const P=(x,c,o={})=>`<g${o.out?' opacity=".4"':''}><circle cx="${x}" cy="138" r="14" fill="#f2d2b6"/><path d="M${x-20} 200 V170 A20 20 0 0 1 ${x+20} 170 V200Z" fill="${CO[c]}"/>${o.l?`<text x="${x}" y="218" text-anchor="middle" class="t">${o.l}</text>`:''}</g>`;
+const LK=(x,y)=>`<g><path d="M${x-5} ${y} v-5 a5 5 0 0 1 10 0 v5" fill="none" stroke="#f5c518" stroke-width="3"/><rect x="${x-8}" y="${y}" width="16" height="12" rx="2" fill="#f5c518"/></g>`;
+const G=(x,pins,o={})=>{let s=`<g><rect x="${x-17}" y="166" width="34" height="28" rx="3" fill="#fbf7ee"/><rect x="${x-3}" y="166" width="6" height="28" fill="#e23b3b"/>`;
+  if(o.q)s+=`<text x="${x+10}" y="186" class="t" style="fill:#072a1e">?</text>`;
+  if(pins>0)s+=`<rect x="${x-14}" y="156" width="6" height="16" rx="2" fill="#d9b483" stroke="#8a6a3d"/>`;
+  if(pins>1)s+=`<rect x="${x+8}" y="156" width="6" height="16" rx="2" fill="#d9b483" stroke="#8a6a3d"/>`;
+  if(o.lock)s+=LK(x+28,160);
+  if(o.hl)s+=`<rect x="${x-24}" y="150" width="48" height="50" rx="8" fill="none" stroke="#f5c518" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+  return s+'</g>'};
+const AR=(d,o={})=>`<path d="${d}" fill="none" stroke="${o.c||'#f5c518'}" stroke-width="3"${o.dash?' stroke-dasharray="7 6"':''} marker-end="url(#ah)"/>`;
+const TX=(x,y,s,cls='h')=>`<text x="${x}" y="${y}" text-anchor="middle" class="${cls}">${s}</text>`;
+const DEF=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f5c518"/></marker></defs>`;
+const SL=[
+ ['Começo','Todo mundo de fita e presente','Cada jogador sorteia uma fita colorida, que será o seu time, e pega um presente embrulhado.',
+  ()=>TX(200,40,'Cada um: 1 fita + 1 presente fechado')+['r','b','g','y'].map((c,i)=>P(60+i*93,c)+G(60+i*93,0,{q:1})).join('')],
+ ['Rodada','A roleta dita a ordem','A TV gira a roleta e lança um desafio. Quem for da cor sorteada precisa cumprir antes de o tempo acabar.',
+  ()=>`<rect x="50" y="34" width="300" height="150" rx="16" fill="#0f4433" stroke="#f5c518" stroke-width="2"/>`+TX(200,70,'ORDEM!')+`<text x="200" y="112" text-anchor="middle" style="font:800 21px Nunito,sans-serif;fill:#fbf7ee">Cada <tspan fill="#ff6b6b">VERMELHO</tspan> rouba</text><text x="200" y="140" text-anchor="middle" style="font:800 21px Nunito,sans-serif;fill:#fbf7ee">de um <tspan fill="#4fd38a">VERDE</tspan></text><circle cx="200" cy="200" r="18" fill="none" stroke="#f5c518" stroke-width="4"/>`+TX(200,206,'25','t')],
+ ['Fase 2','Roubar é trocar na marra','Na Fase 2, saiu "vermelho rouba de um verde". O vermelho pega o presente do verde e entrega o seu no lugar. Ninguém fica de mãos vazias, e os dois presentes ganham 1 prendedor.',
+  ()=>DEF+P(110,'r',{l:'vermelho'})+G(110,1,{hl:1})+P(290,'g',{l:'verde'})+G(290,1,{hl:1})+AR('M268 150 Q200 80 140 146')+AR('M140 120 Q200 40 262 118')+TX(200,30,'+1 prendedor em cada')],
+ ['Fase 2','2 prendedores = TRAVOU','Na rodada seguinte, o azul roubou esse mesmo presente do vermelho e deu o dele em troca. O presente roubado chegou a 2 prendedores e travou: agora é do azul para sempre.',
+  ()=>DEF+P(110,'r',{l:'vermelho'})+G(110,1)+P(290,'b',{l:'azul'})+G(290,2,{lock:1,hl:1})+AR('M132 146 Q200 80 262 146')+TX(200,50,'2 prendedores = TRAVOU')],
+ ['Terminou','Quem travou vira plateia','Garantiu um presente travado? Você já fechou o jogo. Ninguém pode mais roubar de você e as ordens não te afetam mais.',
+  ()=>DEF+P(90,'r')+P(190,'g')+P(320,'b',{l:'terminou'})+G(320,2,{lock:1})+AR('M105 128 Q200 60 290 124',{dash:1})+`<path d="M186 76 l24 24 M210 76 l-24 24" stroke="#ff4d4d" stroke-width="6" stroke-linecap="round"/>`+TX(200,40,'Não pode roubar!')],
+ ['Chuva','Chuva de prendedores','No meio da Fase 2, a TV manda todo mundo colocar +1 prendedor no presente. Quem tinha 1 chega a 2 e trava; quem tinha 0 fica com 1 e ainda pode ser roubado uma vez.',
+  ()=>TX(200,40,'+1 prendedor para todo mundo!')+P(90,'y',{l:'tinha 0'})+G(90,1,{hl:1})+P(200,'r',{l:'tinha 1: travou'})+G(200,2,{lock:1,hl:1})+P(310,'b',{l:'tinha 0'})+G(310,1,{hl:1})],
+ ['Passar','O presente pula quem já saiu','Quando a ordem mandar passar o presente para o lado, ele pula quem já terminou o jogo e vai direto para o próximo participante ativo.',
+  ()=>DEF+P(45,'r')+G(45,1)+P(125,'b',{out:1,l:'terminou'})+P(205,'g')+P(285,'y',{out:1,l:'terminou'})+P(365,'r')+AR('M60 140 Q125 60 188 134')+TX(125,72,'pula!','t')],
+ ['Fim','Roubo final e fim','Na última rodada vem o Roubo final: quem quiser faz uma última troca com um presente que ainda não travou. Depois disso, cada um vai para casa com o presente que está segurando.',
+  ()=>TX(200,44,'ROUBO FINAL e... Feliz Natal!')+['r','b','g','y'].map((c,i)=>P(60+i*93,c)+G(60+i*93,i%3,{lock:i%3===2})).join('')]];
+$('car').innerHTML=SL.map((s,i)=>`<article class="slide" aria-label="Passo ${i+1} de ${SL.length}"><svg viewBox="0 0 400 230" role="img" aria-label="${s[1]}">${s[3]()}</svg><div><div class="k">Passo ${i+1} · ${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div></article>`).join('');
+const car=$('car'),idx=()=>Math.round(car.scrollLeft/car.clientWidth);
+const go=i=>{i=Math.max(0,Math.min(SL.length-1,i));car.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+const upd=()=>{const i=idx();$('cnt').textContent=`${i+1} / ${SL.length}`;$('prev').disabled=i===0;$('nxt').disabled=i===SL.length-1};
+car.addEventListener('scroll',upd,{passive:true});upd();
+$('prev').onclick=()=>go(idx()-1);$('nxt').onclick=()=>go(idx()+1);
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});
+/* snow */
+$('snow').innerHTML=Array.from({length:46},()=>{const z=2+Math.random()*5;return `<i class="fl" style="left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${.35+Math.random()*.5};animation-duration:${7+Math.random()*10}s;animation-delay:-${Math.random()*15}s"></i>`}).join('');
+}
+</script>
+</body>
+</html>
