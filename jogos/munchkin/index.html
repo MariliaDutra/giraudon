@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style>main section[id]{display:none}main section[id].on{display:block}nav.tabs{position:sticky;top:0;z-index:5}</style>
 </head>
 <body>
 
@@ -42,11 +43,7 @@
 </defs>
 </svg>
 
-<nav class="sitenav"><a href="/">← Jogos</a>
-  <a href="index.html" class="active"><svg class="ic-nav"><use href="#icon-scroll"/></svg>Guia</a>
-  <a href="mesa.html"><svg class="ic-nav"><use href="#icon-crown"/></svg>Mesa: nível e combate</a>
-  <a href="duvidas.html"><svg class="ic-nav"><use href="#icon-question"/></svg>Dúvidas</a>
-</nav>
+<nav class="sitenav"><a href="/">← Jogos</a><a href="index.html" class="active"><svg class="ic-nav"><use href="#icon-scroll"/></svg>Regras</a><a href="mesa.html"><svg class="ic-nav"><use href="#icon-dice"/></svg>Partida</a><a href="duvidas.html"><svg class="ic-nav"><use href="#icon-question"/></svg>Dúvidas</a></nav>
 
 <header class="hero">
   <svg class="hero-deco" style="left:6%; top:18%; width:34px; transform:rotate(-14deg);"><use href="#icon-coin"/></svg>
@@ -93,7 +90,6 @@
   <button data-section="equipamento"><svg class="ic-nav"><use href="#icon-helmet"/></svg>Equipando</button>
   <button data-section="maldicoes"><svg class="ic-nav"><use href="#icon-hex"/></svg>Maldições</button>
   <button data-section="ajuda"><svg class="ic-nav"><use href="#icon-glove"/></svg>Pedir ajuda</button>
-  <button data-section="calculadora"><svg class="ic-nav"><use href="#icon-dice"/></svg>Calculadora</button>
 </nav>
 
 <main>
@@ -371,38 +367,6 @@
     </div>
   </section>
 
-  <section id="calculadora">
-    <div class="section-head"><span class="seal red"><svg class="ic"><use href="#icon-dice"/></svg></span><span class="num">11</span><h2>Calculadora de combate</h2><span class="bar"></span></div>
-    <div class="calc">
-      <div class="row">
-        <div class="field">
-          <label>Seu nível</label>
-          <input type="number" id="myLevel" value="1" min="1">
-        </div>
-        <div class="field">
-          <label>Seus bônus/penalidades</label>
-          <input type="number" id="myMods" value="0">
-        </div>
-        <div class="field">
-          <label>Bônus de ajudante</label>
-          <input type="number" id="helper" value="0">
-        </div>
-      </div>
-      <div class="row">
-        <div class="field">
-          <label>Nível do monstro</label>
-          <input type="number" id="mLevel" value="1" min="1">
-        </div>
-        <div class="field">
-          <label>Bônus/penalidades do monstro</label>
-          <input type="number" id="mMods" value="0">
-        </div>
-      </div>
-      <div id="calcResult" class="result tie">Preencha os números aí em cima</div>
-      <small>Empate normalmente = monstro vence, exceto se sua Raça/Classe disser o contrário (ex: Guerreiro vence no empate). "Bônus de ajudante" já soma a Força de Combate de quem topou te ajudar.</small>
-    </div>
-  </section>
-
 </main>
 
 <footer>
@@ -413,68 +377,20 @@
 <button class="to-top" id="toTop" aria-label="Voltar ao topo"><svg class="ic"><use href="#icon-up"/></svg></button>
 
 <script>
-  function scrollToSection(id){
-    var el = document.getElementById(id);
-    if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); }
-  }
-  var navButtons = document.querySelectorAll('#navTabs button');
-  navButtons.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      scrollToSection(btn.getAttribute('data-section'));
-    });
-  });
-  var sections = document.querySelectorAll('main section[id]');
-  if('IntersectionObserver' in window){
-    var observer = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          var id = entry.target.id;
-          navButtons.forEach(function(btn){
-            btn.classList.toggle('active', btn.getAttribute('data-section') === id);
-          });
-        }
-      });
-    }, {rootMargin:'-30% 0px -60% 0px', threshold:0});
-    sections.forEach(function(s){ observer.observe(s); });
-  }
-
-  var toTop = document.getElementById('toTop');
-  window.addEventListener('scroll', function(){
-    toTop.classList.toggle('show', window.scrollY > 400);
-  });
-  toTop.addEventListener('click', function(){
-    window.scrollTo({top:0, behavior:'smooth'});
-  });
+(function(){
+  function topo(){var s=document.querySelector('nav.sitenav');return s&&getComputedStyle(s).position==='sticky'?s.offsetHeight:0}
+  function fixa(){document.getElementById('navTabs').style.top=topo()+'px'}fixa();window.addEventListener('resize',fixa);
+  var btns=document.querySelectorAll('#navTabs button'),secs=document.querySelectorAll('main section[id]');
+  function abrir(id,rolar){secs.forEach(function(x){x.classList.toggle('on',x.id===id)});btns.forEach(function(b){var on=b.getAttribute('data-section')===id;b.classList.toggle('active',on);b.setAttribute('aria-selected',on)});
+    try{history.replaceState(null,'','#'+id)}catch(e){}
+    if(rolar){var n=document.getElementById('navTabs');window.scrollTo({top:n.offsetTop-topo(),behavior:'smooth'})}}
+  btns.forEach(function(b){b.setAttribute('role','tab');b.addEventListener('click',function(){abrir(b.getAttribute('data-section'),true)})});
+  var h=location.hash.slice(1);abrir(document.getElementById(h)?h:'objetivo',false);
+})();
 </script>
+<script>var toTop=document.getElementById('toTop');window.addEventListener('scroll',function(){toTop.classList.toggle('show',window.scrollY>400)});toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});</script>
 
-<script>
-  function calc(){
-    var myLevel = parseFloat(document.getElementById('myLevel').value) || 0;
-    var myMods = parseFloat(document.getElementById('myMods').value) || 0;
-    var helper = parseFloat(document.getElementById('helper').value) || 0;
-    var mLevel = parseFloat(document.getElementById('mLevel').value) || 0;
-    var mMods = parseFloat(document.getElementById('mMods').value) || 0;
 
-    var myForce = myLevel + myMods + helper;
-    var monsterForce = mLevel + mMods;
-    var el = document.getElementById('calcResult');
-
-    if(myForce > monsterForce){
-      el.className = 'result win';
-      el.textContent = 'Você vence! ' + myForce + ' x ' + monsterForce + ' — suba de Nível e compre os tesouros.';
-    } else if(myForce === monsterForce){
-      el.className = 'result tie';
-      el.textContent = 'Empate: ' + myForce + ' x ' + monsterForce + ' — normalmente você perde e precisa Fugir (salvo habilidade que vença no empate).';
-    } else {
-      el.className = 'result lose';
-      el.textContent = 'Você perde: ' + myForce + ' x ' + monsterForce + ' — hora de Fugir (dado 5 ou 6 escapa).';
-    }
-  }
-  ['myLevel','myMods','helper','mLevel','mMods'].forEach(function(id){
-    document.getElementById(id).addEventListener('input', calc);
-  });
-  calc();
-</script>
 
 </body>
 </html>

@@ -1,205 +1,196 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#3B1F0E">
-<title>Mesa · Munchkin</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Partida · Munchkin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <style>
-:root{--papel:#F3E3C3;--papel2:#E8D2A6;--tinta:#3B1F0E;--tinta2:#6B4325;--verm:#B3261E;--verm2:#8E1B15;--verde:#2E7D32;--ouro:#C98A0B}
-*{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{margin:0}
-body{background:var(--papel);background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.5),transparent 40%),radial-gradient(circle at 80% 90%,rgba(107,67,37,.12),transparent 50%);color:var(--tinta);font:17px/1.4 'DM Sans',system-ui,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
-h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;line-height:1.05}
-button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
-button:focus-visible,input:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
-.wrap{max-width:760px;margin:0 auto;padding:16px 16px 120px}
-.topo{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.topo a{color:var(--tinta2);text-decoration:underline;font-size:15px}
-.logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:40px;color:var(--verm);letter-spacing:-.02em;text-shadow:2px 2px 0 var(--tinta)}
-.abas{display:flex;gap:8px;margin:16px 0}
-.aba{flex:1;padding:12px;border-radius:14px;border:2px solid var(--tinta);font-weight:700;background:var(--papel2)}
-.aba.on{background:var(--tinta);color:var(--papel)}
-.jog{background:#FBF2DD;border:2.5px solid var(--tinta);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:4px 4px 0 var(--tinta)}
-.jog.lider{border-color:var(--ouro);box-shadow:4px 4px 0 var(--ouro)}
-.jhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.jhead h3{font-size:24px;display:flex;gap:8px;align-items:center}
-.sexo{font-size:14px;border:1.5px solid var(--tinta2);border-radius:999px;padding:2px 10px;color:var(--tinta2)}
-.forca{text-align:right}
-.forca b{display:block;font-family:'Bricolage Grotesque';font-size:40px;color:var(--verm);line-height:1}
-.forca small{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--tinta2)}
-.linhas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.cont{display:flex;align-items:center;justify-content:space-between;background:var(--papel2);border-radius:14px;padding:6px}
-.cont span{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta2);padding-left:6px}
-.linhas .cont{flex-wrap:wrap}.linhas .cont span{width:100%;padding:2px 6px 6px}
-.cont b{font-family:'Bricolage Grotesque';font-size:28px;min-width:36px;text-align:center}
-.mm{width:44px;height:44px;border-radius:12px;background:var(--tinta);color:var(--papel);font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.mm.mais{background:var(--verm)}
-.acoes{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}
-.acoes button{font-size:14px;color:var(--tinta2);text-decoration:underline}
-.add{display:flex;gap:8px;margin-top:8px}
-input[type=text]{flex:1;background:#FBF2DD;border:2px solid var(--tinta);border-radius:14px;padding:12px 14px;font:inherit;color:var(--tinta)}
-.btn{background:var(--verm);color:#fff;font-weight:800;border-radius:14px;padding:12px 20px;border:2px solid var(--tinta);box-shadow:3px 3px 0 var(--tinta)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
-.btn.sec{background:var(--papel2);color:var(--tinta)}
-.erro{color:var(--verm);font-size:15px;min-height:1.2em;margin-top:6px}
-.vazio{text-align:center;color:var(--tinta2);padding:24px 8px}
-/* combate */
-.lados{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:520px){.lados{grid-template-columns:1fr}}
-.lado{background:#FBF2DD;border:2.5px solid var(--tinta);border-radius:18px;padding:14px;box-shadow:4px 4px 0 var(--tinta)}
-.lado h3{font-size:20px;margin-bottom:8px}
-.lado select{width:100%;padding:10px;border-radius:12px;border:2px solid var(--tinta);background:var(--papel2);font:inherit;color:var(--tinta);margin-bottom:8px}
-.total{font-family:'Bricolage Grotesque';font-size:56px;text-align:center;line-height:1;margin:6px 0}
-.lado.monstro{background:#3B1F0E;color:var(--papel)}
-.lado.monstro .cont{background:#5A3520}.lado.monstro .cont span{color:#E8D2A6}
-.lado.monstro .mm{background:var(--papel);color:var(--tinta)}.lado.monstro .mm.mais{background:var(--verm);color:#fff}
-.lado .cont{margin-bottom:8px}
-.placar{margin-top:16px;text-align:center;border-radius:18px;padding:16px;font-family:'Bricolage Grotesque';font-size:28px;border:2.5px solid var(--tinta)}
-.placar.ganha{background:#CDE8C4;color:#1B4D1F}
-.placar.perde{background:#F4C4BE;color:var(--verm2)}
-.placar small{display:block;font-family:'DM Sans';font-size:15px;font-weight:500;margin-top:4px}
-.chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px}
-.chk input{width:22px;height:22px;accent-color:var(--verm)}
-/* dado flutuante */
-.dadobtn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:76px;height:76px;border-radius:20px;background:#fff;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:40px;color:var(--verm);z-index:10}
-.dadobtn small{position:absolute;bottom:-22px;font-family:'DM Sans';font-size:12px;color:var(--tinta2);font-weight:700}
-@media (prefers-reduced-motion:no-preference){.dadobtn.rola{animation:rola .6s ease-out}@keyframes rola{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}}
-.vitoria{position:fixed;inset:0;background:rgba(59,31,14,.85);display:flex;align-items:center;justify-content:center;z-index:20;padding:24px}
-.vitoria div{background:var(--papel);border:3px solid var(--ouro);border-radius:24px;padding:28px;text-align:center;max-width:420px}
-.vitoria h2{font-size:44px;color:var(--verm);margin-bottom:8px}
+.mesa{max-width:1100px;margin:0 auto;padding:1.25rem 1rem 7rem;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.25rem;align-items:start;position:relative;z-index:1}
+@media (max-width:760px){.mesa{grid-template-columns:1fr}.mon{position:static}}
+.col-h{display:flex;align-items:center;gap:.6rem;margin:0 0 .8rem;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.5rem;color:var(--gold-light)}
+.col-h .ic{width:24px;height:24px}
+.ic,.ic-nav{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pj{background:var(--parchment);color:var(--ink);border-radius:14px;padding:.9rem 1rem;margin-bottom:.8rem;border:2px solid var(--border-torn);box-shadow:var(--shadow);position:relative}
+.pj.luta{outline:3px solid var(--red);outline-offset:2px}
+.pj.ajuda{outline:3px solid var(--teal);outline-offset:2px}
+.pj-h{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.pj-h h3{margin:0;font-family:'Baloo 2';font-size:1.45rem;line-height:1.1;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.coroa{color:var(--gold);width:20px;height:20px}
+.sexo{font:700 .85rem 'Nunito';border:1.5px solid var(--ink-soft);border-radius:999px;padding:0 .55rem;color:var(--ink-soft);background:none;cursor:pointer}
+.forca{text-align:right;line-height:1}
+.forca b{display:block;font-family:'Baloo 2';font-size:2.3rem;color:var(--red)}
+.forca small{font:700 .7rem 'JetBrains Mono';letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.cts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
+.ct{background:var(--parchment-dark);border-radius:12px;padding:.35rem .4rem .45rem}
+.ct>span{display:block;font:700 .7rem 'JetBrains Mono';letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:0 .3rem .3rem}
+.ct div{display:flex;align-items:center;justify-content:space-between}
+.ct b{font-family:'Baloo 2';font-size:1.7rem;min-width:2.2rem;text-align:center}
+.mm{width:44px;height:44px;border-radius:10px;border:0;background:var(--ink);color:var(--parchment);font:800 1.4rem 'Nunito';cursor:pointer}
+.mm.mais{background:var(--red);color:#fff}
+.papel{display:flex;gap:.5rem;margin-top:.7rem;flex-wrap:wrap;align-items:center}
+.tg{border:2px solid var(--ink);background:none;border-radius:999px;padding:.35rem .9rem;font:700 .9rem 'Nunito';color:var(--ink);cursor:pointer}
+.tg.on.l{background:var(--red);border-color:var(--red);color:#fff}
+.tg.on.a{background:var(--teal);border-color:var(--teal);color:#fff}
+.mini{margin-left:auto;display:flex;gap:.8rem}
+.mini button{background:none;border:0;color:var(--ink-soft);text-decoration:underline;font:600 .85rem 'Nunito';cursor:pointer;padding:.3rem 0}
+.add{display:flex;gap:.5rem}
+.add input,.mon input{flex:1;background:var(--parchment);border:2px solid var(--border-torn);border-radius:12px;padding:.7rem .9rem;font:600 1rem 'Nunito';color:var(--ink)}
+.bt{background:var(--red);color:#fff;border:2px solid var(--red-dark);border-radius:12px;padding:.7rem 1.1rem;font:800 1rem 'Nunito';cursor:pointer}
+.bt.sec{background:transparent;color:var(--gold-light);border-color:var(--gold)}
+.bt.ok{background:var(--teal);border-color:var(--teal-dark)}
+.erro{color:#ffb4a8;font-size:.95rem;min-height:1.3em;margin:.35rem 0 0}
+.vazio{color:var(--parchment-dark);opacity:.8;text-align:center;padding:1rem}
+/* monstro */
+.mon{position:sticky;top:4.5rem;background:linear-gradient(180deg,#3a2418,#241a13);border:2px solid var(--gold);border-radius:16px;padding:1rem;box-shadow:var(--shadow);color:var(--parchment)}
+.mon .ct{background:rgba(237,223,192,.1)}.mon .ct>span{color:var(--gold-light)}.mon .ct b{color:var(--parchment)}
+.mon .mm{background:var(--parchment);color:var(--ink)}.mon .mm.mais{background:var(--red);color:#fff}
+.mon .cts{grid-template-columns:1fr}
+.duelo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:1rem 0 .6rem;text-align:center}
+.duelo b{display:block;font-family:'Baloo 2';font-size:3rem;line-height:1}
+.duelo small{font:700 .7rem 'JetBrains Mono';letter-spacing:.08em;text-transform:uppercase;color:var(--gold-light)}
+.duelo .x{font-family:'Baloo 2';font-size:1.4rem;color:var(--gold)}
+.res{border-radius:12px;padding:.8rem;text-align:center;font-family:'Baloo 2';font-weight:800;font-size:1.35rem;line-height:1.2}
+.res small{display:block;font:600 .9rem 'Nunito';margin-top:.2rem}
+.res.win{background:#cfe6c8;color:#1d4a22}.res.lose{background:#f2c6bd;color:var(--red-dark)}.res.nada{background:rgba(237,223,192,.12);color:var(--parchment-dark)}
+.chk{display:flex;align-items:center;justify-content:flex-start;gap:.5rem;margin-top:.7rem;font-size:.95rem}
+.chk input{flex:none;margin:0;width:20px;height:20px;accent-color:var(--red)}
+.mon .acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.mon .acts .bt{flex:1}
+.bonusj{margin-bottom:.8rem}
+.dado{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;width:72px;height:72px;border-radius:18px;background:var(--parchment);border:3px solid var(--gold);box-shadow:var(--shadow);font:800 2.2rem 'Baloo 2';color:var(--red);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dado .ic{width:34px;height:34px;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.dado.rola{animation:rola .6s ease-out}@keyframes rola{50%{transform:rotate(180deg) scale(1.2)}100%{transform:rotate(360deg)}}}
+.vit{position:fixed;inset:0;z-index:30;background:rgba(20,12,8,.85);display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.vit div{background:var(--parchment);color:var(--ink);border:3px solid var(--gold);border-radius:20px;padding:1.6rem;text-align:center;max-width:420px}
+.vit h2{font-family:'Baloo 2';font-size:2.4rem;color:var(--red);margin:0 0 .4rem}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="topo"><div class="logo">Munchkin</div><nav style="display:flex;gap:14px;font-size:15px"><a href="index.html">Guia</a><a href="duvidas.html">Dúvidas</a><a href="/">Jogos</a></nav></header>
-  <div class="abas" role="tablist">
-    <button class="aba on" data-t="jogadores" role="tab" aria-selected="true">Jogadores</button>
-    <button class="aba" data-t="combate" role="tab" aria-selected="false">Combate</button>
-  </div>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+  <symbol id="icon-sword" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="20.5"/><line x1="8" y1="14" x2="16" y2="14"/><circle cx="12" cy="21" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-dagger" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="13.5"/><line x1="9.3" y1="6" x2="14.7" y2="6"/><circle cx="12" cy="14.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z"/></symbol>
+  <symbol id="icon-potion" viewBox="0 0 24 24"><path d="M10 2 H14 V6.2 L18 15 C19 17.5 17 20 14.5 20 H9.5 C7 20 5 17.5 6 15 L10 6.2 Z"/><line x1="9.3" y1="2" x2="14.7" y2="2"/><circle cx="12" cy="15.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-skull" viewBox="0 0 24 24"><path d="M12 2 C7 2 4 5.5 4 10 C4 13 5.5 15 7 16.5 V19 C7 20 7.8 20.5 8.5 20.5 H9.5 V18.5 H10.5 V20.5 H13.5 V18.5 H14.5 V20.5 H15.5 C16.2 20.5 17 20 17 19 V16.5 C18.5 15 20 13 20 10 C20 5.5 17 2 12 2 Z"/><circle cx="9" cy="10" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.6" fill="currentColor" stroke="none"/><line x1="11" y1="13.2" x2="13" y2="13.2"/></symbol>
+  <symbol id="icon-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7 L13.1 10.3 L16.7 10.3 L13.9 12.4 L14.9 15.8 L12 13.8 L9.1 15.8 L10.1 12.4 L7.3 10.3 L10.9 10.3 Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-scroll" viewBox="0 0 24 24"><path d="M6 4 C6 2.9 6.9 2 8 2 H16 C17.1 2 18 2.9 18 4 V20 C18 21.1 17.1 22 16 22 H8 C6.9 22 6 21.1 6 20 Z"/><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><line x1="9.5" y1="8" x2="14.5" y2="8"/><line x1="9.5" y1="12" x2="14.5" y2="12"/><line x1="9.5" y1="16" x2="13" y2="16"/></symbol>
+  <symbol id="icon-boot" viewBox="0 0 24 24"><path d="M9 2 H13 V12 L18 15.2 C19.4 16 19.8 17.3 19.2 18.6 C18.7 19.7 17.6 20 16.5 20 H6 C5 20 4 19.2 4 18 V16 L9 12 Z"/></symbol>
+  <symbol id="icon-helmet" viewBox="0 0 24 24"><path d="M4 14 C4 7 7.5 3 12 3 C16.5 3 20 7 20 14 H16 V11 H8 V14 Z"/><line x1="4" y1="14" x2="20" y2="14"/></symbol>
+  <symbol id="icon-glove" viewBox="0 0 24 24"><path d="M8 22 V10 C8 8.9 8.9 8 10 8 H14 C15.1 8 16 8.9 16 10 V22 Z"/><path d="M14 8 V4.5 C14 3.7 14.7 3 15.5 3 C16.3 3 17 3.7 17 4.5 V11"/></symbol>
+  <symbol id="icon-axe" viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><path d="M12 3 C9 3 6 5 6 8 C6 9.5 7 10.5 8.5 10.5 C10 10.5 11 9.5 12 8 C13 9.5 14 10.5 15.5 10.5 C17 10.5 18 9.5 18 8 C18 5 15 3 12 3 Z"/></symbol>
+  <symbol id="icon-bow" viewBox="0 0 24 24"><path d="M7 3 C4 8 4 16 7 21"/><line x1="7" y1="3" x2="7" y2="21"/><line x1="3" y1="12" x2="15" y2="12"/><path d="M15 12 L11 9 M15 12 L11 15"/></symbol>
+  <symbol id="icon-wand" viewBox="0 0 24 24"><line x1="5" y1="20" x2="17" y2="8"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/><line x1="18" y1="2" x2="18" y2="4"/><line x1="18" y1="8" x2="18" y2="10"/><line x1="14" y1="6" x2="16" y2="6"/><line x1="20" y1="6" x2="22" y2="6"/></symbol>
+  <symbol id="icon-aura" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="7" y2="7"/><line x1="17" y1="17" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="7" y2="17"/><line x1="17" y1="7" x2="19.1" y2="4.9"/></symbol>
+  <symbol id="icon-ring" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M8.5 8 L10.5 3 H13.5 L15.5 8"/></symbol>
+  <symbol id="icon-door" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="15" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20 C12 20 3 14 3 8.5 C3 5.5 5.5 3 8.5 3 C10.5 3 12 4.5 12 4.5 C12 4.5 13.5 3 15.5 3 C18.5 3 21 5.5 21 8.5 C21 14 12 20 12 20 Z"/></symbol>
+  <symbol id="icon-hex" viewBox="0 0 24 24"><path d="M2 12 C2 12 6 5 12 5 C18 5 22 12 22 12 C22 12 18 19 12 19 C6 19 2 12 2 12 Z"/><circle cx="12" cy="12" r="3"/><path d="M12 9 C13.4 9.7 13.4 14.3 12 15"/></symbol>
+  <symbol id="icon-crown" viewBox="0 0 24 24"><path d="M4 18 H20 L18.5 9 L14.5 13 L12 7 L9.5 13 L5.5 9 Z"/><line x1="4" y1="20" x2="20" y2="20"/></symbol>
+  <symbol id="icon-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.5 C9.2 7.9 10.5 7 12 7 C13.6 7 14.8 8 14.8 9.3 C14.8 11.3 12 11 12 13.5"/><circle cx="12" cy="16.5" r="0.9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-swap" viewBox="0 0 24 24"><path d="M4 8 H16 M16 8 L12 4 M16 8 L12 12"/><path d="M20 16 H8 M8 16 L12 12 M8 16 L12 20"/></symbol>
+  <symbol id="icon-chest" viewBox="0 0 24 24"><path d="M4 10 H20 V19 C20 20.1 19.1 21 18 21 H6 C4.9 21 4 20.1 4 19 Z"/><path d="M4 10 C4 6 7 4 12 4 C17 4 20 6 20 10"/><line x1="4" y1="14" x2="20" y2="14"/><rect x="10" y="12" width="4" height="4" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="6"/><path d="M6 11 L12 5 L18 11"/></symbol>
+  <symbol id="icon-restart" viewBox="0 0 24 24"><path d="M4.5 9A8 8 0 1 1 4 14"/><path d="M4.5 9 L4.5 4.5 M4.5 9 L9 9"/></symbol>
+</defs>
+</svg>
 
-  <section id="t-jogadores">
+<nav class="sitenav"><a href="/">← Jogos</a><a href="index.html"><svg class="ic-nav"><use href="#icon-scroll"/></svg>Regras</a><a href="mesa.html" class="active"><svg class="ic-nav"><use href="#icon-dice"/></svg>Partida</a><a href="duvidas.html"><svg class="ic-nav"><use href="#icon-question"/></svg>Dúvidas</a></nav>
+
+<div class="mesa">
+  <section aria-labelledby="hJ">
+    <h2 class="col-h" id="hJ"><svg class="ic"><use href="#icon-crown"/></svg>Jogadores</h2>
     <div id="lista"></div>
-    <form class="add" id="formAdd"><input type="text" id="novoNome" placeholder="Nome de quem joga" aria-label="Nome do jogador"><button class="btn" type="submit">Adicionar</button></form>
-    <div class="erro" id="erroAdd" role="alert"></div>
-    <div style="display:flex;gap:8px;justify-content:center;margin-top:18px"><button class="btn sec" id="novaPartida" type="button">Nova partida (zera níveis)</button></div>
+    <form class="add" id="formAdd"><input type="text" id="novoNome" placeholder="Nome de quem joga" aria-label="Nome do jogador"><button class="bt" type="submit">Adicionar</button></form>
+    <p class="erro" id="erro" role="alert"></p>
+    <div style="text-align:center;margin-top:.6rem"><button class="bt sec" id="novaPartida" type="button">Nova partida</button></div>
   </section>
 
-  <section id="t-combate" hidden>
-    <div class="lados">
-      <div class="lado">
-        <h3>Jogadores</h3>
-        <label class="sr" for="lutador" style="font-size:13px;color:var(--tinta2)">Quem luta</label>
-        <select id="lutador"></select>
-        <label for="ajudante" style="font-size:13px;color:var(--tinta2)">Quem ajuda</label>
-        <select id="ajudante"></select>
-        <div class="cont"><span>Bônus</span><button class="mm" data-c="bj" data-d="-1" aria-label="Menos bônus dos jogadores">−</button><b id="bj">0</b><button class="mm mais" data-c="bj" data-d="1" aria-label="Mais bônus dos jogadores">+</button></div>
-        <div class="total" id="totJ">0</div>
-        <label class="chk"><input type="checkbox" id="empate"> Empate é vitória (Guerreiro)</label>
-      </div>
-      <div class="lado monstro">
-        <h3>Monstro</h3>
-        <div class="cont"><span>Nível</span><button class="mm" data-c="nm" data-d="-1" aria-label="Diminuir nível do monstro">−</button><b id="nm">1</b><button class="mm mais" data-c="nm" data-d="1" aria-label="Aumentar nível do monstro">+</button></div>
-        <div class="cont"><span>Bônus</span><button class="mm" data-c="bm" data-d="-1" aria-label="Menos bônus do monstro">−</button><b id="bm">0</b><button class="mm mais" data-c="bm" data-d="1" aria-label="Mais bônus do monstro">+</button></div>
-        <div class="total" id="totM">1</div>
-      </div>
+  <section class="mon" aria-labelledby="hM">
+    <h2 class="col-h" id="hM"><svg class="ic"><use href="#icon-skull"/></svg>Monstro</h2>
+    <div class="cts">
+      <div class="ct"><span>Nível do monstro</span><div><button class="mm" data-c="nm" data-d="-1" type="button" aria-label="Diminuir nível do monstro">−</button><b id="nm">1</b><button class="mm mais" data-c="nm" data-d="1" type="button" aria-label="Aumentar nível do monstro">+</button></div></div>
+      <div class="ct"><span>Bônus do monstro</span><div><button class="mm" data-c="bm" data-d="-1" type="button" aria-label="Menos bônus do monstro">−</button><b id="bm">0</b><button class="mm mais" data-c="bm" data-d="1" type="button" aria-label="Mais bônus do monstro">+</button></div></div>
+      <div class="ct"><span>Bônus dos jogadores neste combate</span><div><button class="mm" data-c="bj" data-d="-1" type="button" aria-label="Menos bônus dos jogadores">−</button><b id="bj">0</b><button class="mm mais" data-c="bj" data-d="1" type="button" aria-label="Mais bônus dos jogadores">+</button></div></div>
     </div>
-    <div class="placar" id="placar" aria-live="polite"></div>
-    <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap">
-      <button class="btn" id="venceu" type="button">Venceu: +1 nível</button>
-      <button class="btn sec" id="limpar" type="button">Novo combate</button>
-    </div>
+    <div class="duelo" aria-hidden="true"><div><b id="tj">0</b><small>Jogadores</small></div><span class="x">×</span><div><b id="tm">1</b><small>Monstro</small></div></div>
+    <div class="res nada" id="res" aria-live="polite"></div>
+    <label class="chk"><input type="checkbox" id="emp"> Empate é vitória (Guerreiro)</label>
+    <div class="acts"><button class="bt ok" id="venceu" type="button">Venceu: +1 nível</button><button class="bt sec" id="limpar" type="button">Novo combate</button></div>
   </section>
 </div>
 
-<button class="dadobtn" id="dado" type="button" aria-label="Rolar o dado">🎲<small>dado</small></button>
-<div class="vitoria" id="vitoria" hidden><div><h2 id="vitTxt"></h2><p>Chegou ao nível 10 e venceu a partida!</p><button class="btn" id="fecharVit" type="button">Fechar</button></div></div>
+<button class="dado" id="dado" type="button" aria-label="Rolar o dado"><svg class="ic"><use href="#icon-dice"/></svg></button>
+<div class="vit" id="vit" hidden><div><h2 id="vitTxt"></h2><p>Chegou ao nível 10 matando um monstro e venceu a partida!</p><button class="bt" id="fechaVit" type="button">Fechar</button></div></div>
 
 <script>
 const $=s=>document.querySelector(s);
-const KEY='munchkin-estado';
-let E={jog:[],c:{l:null,a:'',bj:0,nm:1,bm:0,emp:false}};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.jog)E=s}catch(e){}
+const KEY='munchkin-partida';
+let E={jog:[],luta:null,ajuda:null,bj:0,nm:1,bm:0,emp:false};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.jog))E=Object.assign(E,s)}catch(e){}
 const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(E))}catch(e){}};
 const forca=j=>j.nivel+j.equip;
+const acha=n=>E.jog.find(j=>j.nome===n);
 
-document.querySelectorAll('.aba').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.aba').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
-  $('#t-jogadores').hidden=b.dataset.t!=='jogadores';$('#t-combate').hidden=b.dataset.t!=='combate';
-  if(b.dataset.t==='combate')combate();
-});
-
-function lista(){
+function render(){
+  if(E.luta&&!acha(E.luta))E.luta=null;if(E.ajuda&&!acha(E.ajuda))E.ajuda=null;
+  if(!E.luta&&E.jog.length)E.luta=E.jog[0].nome;
   const box=$('#lista');box.innerHTML='';
-  if(!E.jog.length){box.innerHTML='<p class="vazio">Adicione quem vai jogar.</p>';return}
-  const max=Math.max(...E.jog.map(j=>j.nivel));
+  if(!E.jog.length){const p=document.createElement('p');p.className='vazio';p.textContent='Adicione quem vai jogar.';box.append(p)}
+  const max=Math.max(1,...E.jog.map(j=>j.nivel));
   E.jog.forEach((j,i)=>{
-    const d=document.createElement('div');d.className='jog'+(j.nivel===max&&max>1?' lider':'');
-    d.innerHTML=`<div class="jhead"><h3><span class="nome"></span><button class="sexo" type="button">${j.sexo}</button></h3><div class="forca"><b>${forca(j)}</b><small>força</small></div></div>
-    <div class="linhas">
-      <div class="cont"><span>Nível</span><button class="mm" data-k="nivel" data-d="-1" type="button" aria-label="Diminuir nível">−</button><b>${j.nivel}</b><button class="mm mais" data-k="nivel" data-d="1" type="button" aria-label="Aumentar nível">+</button></div>
-      <div class="cont"><span>Equip.</span><button class="mm" data-k="equip" data-d="-1" type="button" aria-label="Menos equipamento">−</button><b>${j.equip}</b><button class="mm mais" data-k="equip" data-d="1" type="button" aria-label="Mais equipamento">+</button></div>
+    const d=document.createElement('article');d.className='pj'+(E.luta===j.nome?' luta':E.ajuda===j.nome?' ajuda':'');
+    d.innerHTML=`<div class="pj-h"><h3>${j.nivel===max&&max>1?'<svg class="ic coroa" aria-label="na frente"><use href="#icon-crown"/></svg>':''}<span class="nm"></span><button class="sexo" type="button" aria-label="Trocar sexo">${j.sexo}</button></h3><div class="forca"><b>${forca(j)}</b><small>força</small></div></div>
+    <div class="cts">
+      <div class="ct"><span>Nível</span><div><button class="mm" data-k="nivel" data-d="-1" type="button" aria-label="Diminuir nível">−</button><b>${j.nivel}</b><button class="mm mais" data-k="nivel" data-d="1" type="button" aria-label="Aumentar nível">+</button></div></div>
+      <div class="ct"><span>Equipamentos</span><div><button class="mm" data-k="equip" data-d="-1" type="button" aria-label="Menos equipamento">−</button><b>${j.equip}</b><button class="mm mais" data-k="equip" data-d="1" type="button" aria-label="Mais equipamento">+</button></div></div>
     </div>
-    <div class="acoes"><button type="button" class="morreu">Morreu (tira equipamentos)</button><button type="button" class="tirar">Remover</button></div>`;
-    d.querySelector('.nome').textContent=j.nome;
+    <div class="papel"><button class="tg l${E.luta===j.nome?' on':''}" type="button" aria-pressed="${E.luta===j.nome}">Luta</button><button class="tg a${E.ajuda===j.nome?' on':''}" type="button" aria-pressed="${E.ajuda===j.nome}">Ajuda</button>
+    <span class="mini"><button type="button" class="morreu">Morreu</button><button type="button" class="tirar">Remover</button></span></div>`;
+    d.querySelector('.nm').textContent=j.nome;
     d.querySelector('.sexo').onclick=()=>{j.sexo=j.sexo==='♀'?'♂':'♀';mudou()};
-    d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
-      const k=b.dataset.k,v=j[k]+parseInt(b.dataset.d,10);
-      if(k==='nivel'){if(v<1||v>10)return}j[k]=v;mudou();if(k==='nivel'&&v===10)vitoria(j);
-    });
-    d.querySelector('.morreu').onclick=()=>{if(confirmar(`${j.nome} morreu? O equipamento volta a 0, o nível fica.`)){j.equip=0;mudou()}};
-    d.querySelector('.tirar').onclick=()=>{if(confirmar(`Remover ${j.nome}?`)){E.jog.splice(i,1);mudou()}};
+    d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=j[k]+parseInt(b.dataset.d,10);if(k==='nivel'&&(v<1||v>10))return;j[k]=v;mudou();if(k==='nivel'&&v===10)vitoria(j)});
+    d.querySelector('.tg.l').onclick=()=>{E.luta=j.nome;if(E.ajuda===j.nome)E.ajuda=null;mudou()};
+    d.querySelector('.tg.a').onclick=()=>{if(E.luta===j.nome)return;E.ajuda=E.ajuda===j.nome?null:j.nome;mudou()};
+    d.querySelector('.morreu').onclick=()=>{if(confirma(`${j.nome} morreu? Os equipamentos vão a 0; nível fica.`)){j.equip=0;mudou()}};
+    d.querySelector('.tirar').onclick=()=>{if(confirma(`Remover ${j.nome}?`)){E.jog.splice(i,1);mudou()}};
     box.append(d);
   });
+  // combate
+  const L=acha(E.luta),A=acha(E.ajuda);
+  const tj=(L?forca(L):0)+(A?forca(A):0)+E.bj,tm=E.nm+E.bm;
+  $('#nm').textContent=E.nm;$('#bm').textContent=E.bm;$('#bj').textContent=E.bj;$('#tj').textContent=tj;$('#tm').textContent=tm;$('#emp').checked=E.emp;
+  const r=$('#res');
+  if(!L){r.className='res nada';r.textContent='Adicione jogadores e marque quem luta.';return}
+  const quem=L.nome+(A?' + '+A.nome:'');
+  if(tj>tm||(E.emp&&tj===tm)){r.className='res win';r.innerHTML='';r.append('Jogadores vencem!');const s=document.createElement('small');s.textContent=`${quem}: ${tj} contra ${tm}.`;r.append(s)}
+  else{r.className='res lose';r.innerHTML='';r.append('Monstro vence!');const s=document.createElement('small');s.textContent=`${quem}: faltam ${tm-tj+(E.emp?0:1)} de força. Peça ajuda ou fuja: dado 5 ou 6 escapa.`;r.append(s)}
 }
-// confirmação sem diálogo do navegador: segundo toque confirma
-let pend=null;function confirmar(msg){if(pend===msg){pend=null;return true}pend=msg;$('#erroAdd').textContent=msg+' Toque de novo para confirmar.';setTimeout(()=>{if(pend===msg){pend=null;$('#erroAdd').textContent=''}},4000);return false}
-
-function mudou(){salvar();lista();if(!$('#t-combate').hidden)combate()}
-
+let pend=null;function confirma(m){if(pend===m){pend=null;$('#erro').textContent='';return true}pend=m;$('#erro').textContent=m+' Toque de novo para confirmar.';setTimeout(()=>{if(pend===m){pend=null;$('#erro').textContent=''}},4000);return false}
+function mudou(){salvar();render()}
 $('#formAdd').onsubmit=e=>{e.preventDefault();const n=$('#novoNome').value.trim();
-  if(!n){$('#erroAdd').textContent='Escreva um nome.';return}
-  if(E.jog.some(j=>j.nome.toLowerCase()===n.toLowerCase())){$('#erroAdd').textContent='Já tem alguém com esse nome.';return}
-  E.jog.push({nome:n,nivel:1,equip:0,sexo:'♀'});$('#novoNome').value='';$('#erroAdd').textContent='';mudou()};
-$('#novoNome').oninput=()=>$('#erroAdd').textContent='';
-$('#novaPartida').onclick=()=>{if(confirmar('Começar nova partida? Todos voltam ao nível 1 e sem equipamento.')){E.jog.forEach(j=>{j.nivel=1;j.equip=0});E.c={l:null,a:'',bj:0,nm:1,bm:0,emp:false};mudou()}};
-
-function combate(){
-  const opts=E.jog.map(j=>j.nome);
-  if(!E.c.l||!opts.includes(E.c.l))E.c.l=opts[0]||null;
-  const sl=$('#lutador'),sa=$('#ajudante');
-  sl.innerHTML='';sa.innerHTML='<option value="">Ninguém</option>';
-  opts.forEach(n=>{sl.add(new Option(n,n,false,n===E.c.l));if(n!==E.c.l)sa.add(new Option(n,n,false,n===E.c.a))});
-  if(E.c.a===E.c.l)E.c.a='';
-  const L=E.jog.find(j=>j.nome===E.c.l),A=E.jog.find(j=>j.nome===E.c.a);
-  const tj=(L?forca(L):0)+(A?forca(A):0)+E.c.bj,tm=E.c.nm+E.c.bm;
-  $('#bj').textContent=E.c.bj;$('#nm').textContent=E.c.nm;$('#bm').textContent=E.c.bm;
-  $('#totJ').textContent=tj;$('#totM').textContent=tm;$('#empate').checked=E.c.emp;
-  const ganha=tj>tm||(E.c.emp&&tj===tm);const p=$('#placar');
-  if(!L){p.className='placar';p.textContent='Adicione jogadores primeiro.';return}
-  p.className='placar '+(ganha?'ganha':'perde');
-  const dif=ganha?'':` Faltam ${tm-tj+(E.c.emp?0:1)} de força.`;
-  p.innerHTML=(ganha?'Os jogadores vencem!':'O monstro vence!')+`<small>${tj} contra ${tm}.${dif}${ganha?'':' Peça ajuda ou fuja: role o dado, 5 ou 6 escapa.'}</small>`;
-}
-$('#lutador').onchange=e=>{E.c.l=e.target.value;salvar();combate()};
-$('#ajudante').onchange=e=>{E.c.a=e.target.value;salvar();combate()};
-$('#empate').onchange=e=>{E.c.emp=e.target.checked;salvar();combate()};
-document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;let v=E.c[k]+parseInt(b.dataset.d,10);if(k==='nm'&&v<1)v=1;E.c[k]=v;salvar();combate()});
-$('#limpar').onclick=()=>{E.c={...E.c,a:'',bj:0,nm:1,bm:0};salvar();combate()};
-$('#venceu').onclick=()=>{const L=E.jog.find(j=>j.nome===E.c.l);if(!L)return;if(L.nivel<10)L.nivel++;E.c={...E.c,a:'',bj:0,nm:1,bm:0};mudou();combate();
-  $('#placar').className='placar ganha';$('#placar').innerHTML=`${L.nome} subiu para o nível ${L.nivel}!<small>Pegue os tesouros do monstro.</small>`;if(L.nivel===10)vitoria(L)};
-
-// dado
-$('#dado').onclick=()=>{const b=$('#dado');b.classList.remove('rola');void b.offsetWidth;b.classList.add('rola');
-  let n=0;const t=setInterval(()=>{b.firstChild.textContent=1+Math.floor(Math.random()*6);if(++n>8){clearInterval(t);const r=1+Math.floor(Math.random()*6);b.firstChild.textContent=r;b.setAttribute('aria-label','Dado: saiu '+r+'. Toque para rolar de novo')}},60)};
-
-function vitoria(j){$('#vitTxt').textContent=`${j.nome} venceu!`;$('#vitoria').hidden=false;$('#fecharVit').focus()}
-$('#fecharVit').onclick=()=>$('#vitoria').hidden=true;
-
-lista();
+  if(!n){$('#erro').textContent='Escreva um nome.';return}
+  if(acha(n)||E.jog.some(j=>j.nome.toLowerCase()===n.toLowerCase())){$('#erro').textContent='Já tem alguém com esse nome.';return}
+  E.jog.push({nome:n,nivel:1,equip:0,sexo:'♀'});$('#novoNome').value='';$('#erro').textContent='';mudou()};
+$('#novoNome').oninput=()=>$('#erro').textContent='';
+$('#novaPartida').onclick=()=>{if(confirma('Nova partida? Todos voltam ao nível 1, sem equipamentos.')){E.jog.forEach(j=>{j.nivel=1;j.equip=0});Object.assign(E,{ajuda:null,bj:0,nm:1,bm:0});mudou()}};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;let v=E[k]+parseInt(b.dataset.d,10);if(k==='nm'&&v<1)v=1;E[k]=v;mudou()});
+$('#emp').onchange=e=>{E.emp=e.target.checked;mudou()};
+$('#limpar').onclick=()=>{Object.assign(E,{ajuda:null,bj:0,nm:1,bm:0});mudou()};
+$('#venceu').onclick=()=>{const L=acha(E.luta);if(!L)return;if(L.nivel<10)L.nivel++;Object.assign(E,{ajuda:null,bj:0,nm:1,bm:0});mudou();
+  const r=$('#res');r.className='res win';r.textContent=`${L.nome} subiu para o nível ${L.nivel}!`;if(L.nivel===10)vitoria(L)};
+$('#dado').onclick=()=>{const b=$('#dado');b.classList.remove('rola');void b.offsetWidth;b.classList.add('rola');let n=0;
+  const t=setInterval(()=>{b.textContent=1+Math.floor(Math.random()*6);if(++n>8){clearInterval(t);const v=1+Math.floor(Math.random()*6);b.textContent=v;b.setAttribute('aria-label','Dado: saiu '+v+'. Toque para rolar de novo')}},60)};
+function vitoria(j){$('#vitTxt').textContent=`${j.nome} venceu!`;$('#vit').hidden=false;$('#fechaVit').focus()}
+$('#fechaVit').onclick=()=>$('#vit').hidden=true;
+render();
 </script>
 </body>
 </html>
