@@ -8,4 +8,4 @@ Site pessoal da Marília Giraudon: o lugar onde as obsessões do momento viram s
 - `vercel.json`: direciona cada subdomínio para a pasta certa
 
 Hospedado no Vercel, site estático (sem build). Outros subdomínios apontam para projetos próprios no Vercel:
-tv.giraudon.com.br → mazzuka-tv · karaoke.giraudon.com.br → mazzukaraoke.
+tv.giraudon.com.br → mazzuka-tv · mazzukoke.giraudon.com.br → mazzukaraoke.
