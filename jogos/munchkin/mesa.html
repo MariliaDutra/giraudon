@@ -62,6 +62,8 @@
 .mon .acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
 .mon .acts .bt{flex:1}
 .bonusj{margin-bottom:.8rem}
+.perde{background:var(--red)}
+.lnk{background:none;border:0;color:var(--parchment-dark);text-decoration:underline;font:600 .85rem 'Nunito';cursor:pointer}
 .passa{width:100%;margin-top:.6rem;background:var(--gold);border-color:#8a5a12;color:#2c2013;font-size:1.1rem}
 .vezde{display:inline-block;margin-left:.2rem;font:800 .75rem 'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:var(--ink);border-radius:999px;padding:.15rem .6rem}
 .vezbar{background:rgba(201,138,44,.15);border:1.5px solid var(--gold);color:var(--gold-light);border-radius:12px;padding:.6rem .9rem;margin-bottom:.8rem;font-family:'Baloo 2';font-size:1.2rem}
@@ -127,8 +129,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold-light);out
     <div class="duelo" aria-hidden="true"><div><b id="tj">0</b><small>Quem luta</small></div><span class="x">×</span><div><b id="tm">1</b><small>Monstro</small></div></div>
     <div class="res nada" id="res" aria-live="polite"></div>
     <label class="chk"><input type="checkbox" id="emp"> Empate é vitória (Guerreiro)</label>
-    <div class="acts"><button class="bt ok" id="venceu" type="button">Venceu: +1 nível</button><button class="bt sec" id="limpar" type="button">Zerar monstro</button></div>
+    <div class="acts"><button class="bt ok" id="venceu" type="button">Venceu: +1 nível</button><button class="bt perde" id="perdeu" type="button">Perdeu ou fugiu</button></div>
     <button class="bt passa" id="passa" type="button"></button>
+    <p style="text-align:center;margin:.5rem 0 0"><button class="lnk" id="limpar" type="button">Zerar monstro sem passar a vez</button></p>
   </section>
 </div>
 
@@ -150,7 +153,7 @@ function render(){
   if(!E.luta&&E.vez)E.luta=E.vez;
   const iv=E.jog.findIndex(j=>j.nome===E.vez),prox=E.jog.length?E.jog[(iv+1)%E.jog.length]:null;
   $('#vezbar').hidden=!E.vez;$('#vezbar').textContent=E.vez?`Vez de ${E.vez}`:'';
-  $('#passa').hidden=!prox||E.jog.length<2;if(prox)$('#passa').textContent=`Fim da vez: passar para ${prox.nome} →`;
+  $('#passa').hidden=!prox||E.jog.length<2;if(prox)$('#passa').textContent=`Sem monstro: passar para ${prox.nome} →`;
   const box=$('#lista');box.innerHTML='';
   if(!E.jog.length){const p=document.createElement('p');p.className='vazio';p.textContent='Adicione quem vai jogar.';box.append(p)}
   const max=Math.max(1,...E.jog.map(j=>j.nivel));
@@ -193,13 +196,15 @@ $('#novaPartida').onclick=()=>{if(confirma('Nova partida? Todos voltam ao nível
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;let v=E[k]+parseInt(b.dataset.d,10);if(k==='nm'&&v<1)v=1;E[k]=v;mudou()});
 $('#emp').onchange=e=>{E.emp=e.target.checked;mudou()};
 $('#limpar').onclick=()=>{Object.assign(E,{ajuda:null,bj:0,nm:1,bm:0});mudou()};
-$('#venceu').onclick=()=>{const L=acha(E.luta);if(!L)return;if(L.nivel<10)L.nivel++;Object.assign(E,{ajuda:null,bj:0,nm:1,bm:0});mudou();
-  const r=$('#res');r.className='res win';r.textContent=`${L.nome} subiu para o nível ${L.nivel}!`;if(L.nivel===10)vitoria(L)};
+$('#venceu').onclick=()=>{const L=acha(E.luta);if(!L)return;if(L.nivel<10)L.nivel++;if(L.nivel===10){mudou();vitoria(L);return}passarVez(`${L.nome} venceu e subiu para o nível ${L.nivel}!`)};
 $('#dado').onclick=()=>{const b=$('#dado');b.classList.remove('rola');void b.offsetWidth;b.classList.add('rola');let n=0;
   const t=setInterval(()=>{b.textContent=1+Math.floor(Math.random()*6);if(++n>8){clearInterval(t);const v=1+Math.floor(Math.random()*6);b.textContent=v;b.setAttribute('aria-label','Dado: saiu '+v+'. Toque para rolar de novo')}},60)};
 function vitoria(j){$('#vitTxt').textContent=`${j.nome} venceu!`;$('#vit').hidden=false;$('#fechaVit').focus()}
 $('#fechaVit').onclick=()=>$('#vit').hidden=true;
-$('#passa').onclick=()=>{const iv=E.jog.findIndex(j=>j.nome===E.vez);const p=E.jog[(iv+1)%E.jog.length];E.vez=p.nome;E.luta=p.nome;Object.assign(E,{ajuda:null,bj:0,nm:1,bm:0});mudou();window.scrollTo({top:0,behavior:'smooth'})};
+function passarVez(msg){const iv=E.jog.findIndex(j=>j.nome===E.vez);const p=E.jog[(iv+1)%E.jog.length];if(!p)return;E.vez=p.nome;E.luta=p.nome;Object.assign(E,{ajuda:null,bj:0,nm:1,bm:0});mudou();aviso=msg?msg+` Agora é a vez de ${p.nome}.`:`Vez de ${p.nome}.`;$('#vezbar').textContent=aviso;window.scrollTo({top:0,behavior:'smooth'})}
+let aviso='';
+$('#passa').onclick=()=>passarVez('');
+$('#perdeu').onclick=()=>{const L=acha(E.luta);if(!L)return;passarVez(`${L.nome} perdeu ou fugiu (se morreu, toque em Morreu no card).`)};
 render();
 </script>
 </body>
