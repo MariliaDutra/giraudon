@@ -117,13 +117,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold-light);out
     <h2 class="col-h" id="hM"><svg class="ic"><use href="#icon-skull"/></svg>Monstro</h2>
     <div class="cts">
       <div class="ct"><span>Nível do monstro</span><div><button class="mm" data-c="nm" data-d="-1" type="button" aria-label="Diminuir nível do monstro">−</button><b id="nm">1</b><button class="mm mais" data-c="nm" data-d="1" type="button" aria-label="Aumentar nível do monstro">+</button></div></div>
-      <div class="ct"><span>Bônus do monstro</span><div><button class="mm" data-c="bm" data-d="-1" type="button" aria-label="Menos bônus do monstro">−</button><b id="bm">0</b><button class="mm mais" data-c="bm" data-d="1" type="button" aria-label="Mais bônus do monstro">+</button></div></div>
-      <div class="ct"><span>Bônus dos jogadores neste combate</span><div><button class="mm" data-c="bj" data-d="-1" type="button" aria-label="Menos bônus dos jogadores">−</button><b id="bj">0</b><button class="mm mais" data-c="bj" data-d="1" type="button" aria-label="Mais bônus dos jogadores">+</button></div></div>
+      <div class="ct"><span>Cartas a favor do monstro</span><div><button class="mm" data-c="bm" data-d="-1" type="button" aria-label="Menos bônus do monstro">−</button><b id="bm">0</b><button class="mm mais" data-c="bm" data-d="1" type="button" aria-label="Mais bônus do monstro">+</button></div></div>
+      <div class="ct"><span>Cartas a favor dos jogadores (poções etc.)</span><div><button class="mm" data-c="bj" data-d="-1" type="button" aria-label="Menos bônus dos jogadores">−</button><b id="bj">0</b><button class="mm mais" data-c="bj" data-d="1" type="button" aria-label="Mais bônus dos jogadores">+</button></div></div>
     </div>
-    <div class="duelo" aria-hidden="true"><div><b id="tj">0</b><small>Jogadores</small></div><span class="x">×</span><div><b id="tm">1</b><small>Monstro</small></div></div>
+    <div class="duelo" aria-hidden="true"><div><b id="tj">0</b><small>Quem luta</small></div><span class="x">×</span><div><b id="tm">1</b><small>Monstro</small></div></div>
     <div class="res nada" id="res" aria-live="polite"></div>
     <label class="chk"><input type="checkbox" id="emp"> Empate é vitória (Guerreiro)</label>
-    <div class="acts"><button class="bt ok" id="venceu" type="button">Venceu: +1 nível</button><button class="bt sec" id="limpar" type="button">Novo combate</button></div>
+    <div class="acts"><button class="bt ok" id="venceu" type="button">Venceu: +1 nível</button><button class="bt sec" id="limpar" type="button">Zerar monstro</button></div>
   </section>
 </div>
 
@@ -170,8 +170,8 @@ function render(){
   const r=$('#res');
   if(!L){r.className='res nada';r.textContent='Adicione jogadores e marque quem luta.';return}
   const quem=L.nome+(A?' + '+A.nome:'');
-  if(tj>tm||(E.emp&&tj===tm)){r.className='res win';r.innerHTML='';r.append('Jogadores vencem!');const s=document.createElement('small');s.textContent=`${quem}: ${tj} contra ${tm}.`;r.append(s)}
-  else{r.className='res lose';r.innerHTML='';r.append('Monstro vence!');const s=document.createElement('small');s.textContent=`${quem}: faltam ${tm-tj+(E.emp?0:1)} de força. Peça ajuda ou fuja: dado 5 ou 6 escapa.`;r.append(s)}
+  if(tj>tm||(E.emp&&tj===tm)){r.className='res win';r.innerHTML='';r.append(`${quem} vence!`);const s=document.createElement('small');s.textContent=`Força ${tj} contra ${tm} do monstro. Se ninguém jogar mais cartas, toque em Venceu.`;r.append(s)}
+  else{r.className='res lose';r.innerHTML='';r.append('O monstro vence!');const s=document.createElement('small');s.textContent=`${quem} tem força ${tj} e o monstro ${tm}: faltam ${tm-tj+(E.emp?0:1)}. Peça ajuda, use cartas ou fuja (dado 5 ou 6).`;r.append(s)}
 }
 let pend=null;function confirma(m){if(pend===m){pend=null;$('#erro').textContent='';return true}pend=m;$('#erro').textContent=m+' Toque de novo para confirmar.';setTimeout(()=>{if(pend===m){pend=null;$('#erro').textContent=''}},4000);return false}
 function mudou(){salvar();render()}
