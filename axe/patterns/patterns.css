@@ -1,0 +1,78 @@
+/* ============================================================
+   Axé Design System — Padrões Geométricos Afro-diaspóricos
+   Os padrões são gerados via SVG inline no HTML.
+   Este arquivo contém utilitários de container e variações.
+   ============================================================ */
+
+/* ── Container de padrão ── */
+.pattern-container {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: var(--border-light);
+}
+
+.pattern-container svg {
+  display: block;
+  width: 100%;
+}
+
+/* ── Variações de altura ── */
+.pattern-sm  { height: 60px; }
+.pattern-md  { height: 110px; }
+.pattern-lg  { height: 180px; }
+.pattern-xl  { height: 240px; }
+.pattern-banner { height: 80px; }
+
+/* ── Padrão como fundo de seção ── */
+.section-pattern {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-pattern-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+/* ── Divider com padrão ── */
+.pattern-divider {
+  width: 100%;
+  height: 40px;
+  overflow: hidden;
+  margin: var(--space-8) 0;
+}
+
+.pattern-divider svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Label de padrão ── */
+.pattern-label {
+  font-size: var(--text-xs);
+  color: var(--terra-600);
+  text-align: center;
+  margin-top: var(--space-2);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+/* ── Grid de padrões para documentação ── */
+.pattern-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+@media (max-width: 600px) {
+  .pattern-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.pattern-item {
+  display: flex;
+  flex-direction: column;
+}

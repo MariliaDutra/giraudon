@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "apresentacoes.giraudon.com.br" }], "destination": "/apresentacoes/:path*" },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "axe.giraudon.com.br" }], "destination": "/axe/:path*" }
+  ]
+}
