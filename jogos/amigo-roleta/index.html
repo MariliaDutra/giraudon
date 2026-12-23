@@ -154,7 +154,8 @@ h2 .ic{color:var(--gold);margin-right:.25em}
         <li><b>Pé de vento:</b> passa uma vez, sem aviso. Cada presente perde 1 prendedor, e os travados voltam ao jogo.</li></ul>
         <p style="margin-top:10px">Só <b>roubar</b> e <b>proteger</b> dão prendedor. Aprontar, trocar e passar não dão.</p></div>
       <div class="holly sec wide"><h3><b>6</b>Grande Roubo</h3>
-        <p>No fim, a TV chama os nomes em grupos. Cada um pode fazer <b>um último roubo</b>, de alguém de fora do grupo.</p>
+        <p>No fim, a TV chama os nomes em grupos. Cada um pode fazer <b>um último roubo</b>, de alguém de fora do grupo. Gosta do seu presente? Não precisa roubar ninguém.</p>
+        <p>Os 2 prendedores continuam travando: quem está travado não rouba nem é roubado.</p>
         <p>Depois do último grupo, cada um leva o que está segurando.</p></div>
       <div class="holly sec wide faq"><h3><b>?</b>Dúvidas comuns</h3><dl>
         <dt>A pessoa sorteada está travada.</dt><dd>Ela escolhe alguém destravado para jogar no lugar dela.</dd>
@@ -205,7 +206,8 @@ textarea{width:100%;min-height:120px;font:16px/1.5 Nunito,sans-serif;border-radi
         <div class="field"><span>Quantas vezes cada pessoa joga</span>
           <div class="seg" id="voltas"><button data-v="1" aria-pressed="true">1 vez</button><button data-v="2" aria-pressed="false">2 vezes</button><button data-v="3" aria-pressed="false">3 vezes</button></div>
           <div class="hint">Além disso, todos têm direito ao Grande Roubo no final.</div></div>
-        <p class="est">Tempo estimado: <b id="est"></b></p>
+        <p class="est" style="margin-bottom:4px">Tempo estimado: <b id="est"></b></p>
+        <p class="hint" id="rod" style="margin:0 0 18px"></p>
         <button class="cta big" id="start">Começar o jogo</button>
         <div class="hint">Os nomes ficam guardados só neste aparelho. Deixe o volume alto. Se a TV apagar a tela sozinha, desligue o descanso de tela.</div>
       </div>
@@ -344,11 +346,11 @@ function plan(n,v){
 const secsOf=st=>st.reduce((t,x)=>t+x.secs+(x.t==='vez'?SPINT/1000:0)+(x.t==='roll'?x.rolls.length*ROLL/1000:0),0);
 function renderSetup(){
   const{names,over,dup}=ler(),n=names.length;
-  if(!mexeu)voltas=n&&n<16?2:1;
+  if(!mexeu)voltas=n<=20?2:1;
   for(const b of $('voltas').children)b.setAttribute('aria-pressed',+b.dataset.v===voltas);
   $('start').disabled=n<4;$('start').style.opacity=n<4?.45:1;
   $('aviso').textContent=(n<4?`${n===1?'1 nome':n+' nomes'}. Precisa de pelo menos 4.`:`${n} pessoas.`)+(over?` Só os 40 primeiros entram; ${over} ficou de fora.`.replace(/^( .*; )(\d+) ficou/,(m,a,b)=>a+b+(b==='1'?' ficou':' ficaram')):'')+(dup.length?` Nome repetido (${dup.join(', ')}) aparece com número. Se preferir, use a inicial do sobrenome.`:'');
-  $('est').textContent=n<4?'–':`cerca de ${Math.round(secsOf(plan(n,voltas))/60)} min`;
+  $('est').textContent=n<4?'–':`cerca de ${Math.round(secsOf(plan(n,voltas))/60)} min`;$('rod').textContent=n<4?'':`${n*voltas} rodadas de roleta, mais o Grande Roubo.`;
 }
 $('nomes').oninput=()=>{try{localStorage.setItem(KN,$('nomes').value)}catch(e){}renderSetup()};
 $('voltas').onclick=e=>{const b=e.target.closest('button');if(!b)return;mexeu=true;voltas=+b.dataset.v;renderSetup()};
@@ -411,7 +413,7 @@ function face(x){
     case'pilha':return['Para a pilha!',`${G(x.g)}<small>Peguem um presente. Não vale o que você trouxe, e ainda não pode abrir.</small>`];
     case'open':return['Vitrine','Abram os presentes!<small>Todo mundo junto. Depois mostre o seu e escolha o que você quer roubar.</small>','i-gift'];
     case'vento':return['Pé de vento!','Tirem <b style="color:var(--gold)">1 prendedor</b> de cada presente<small>Quem estava travado voltou para o jogo. Presente sem prendedor fica como está.</small>','i-star'];
-    case'final':return['Grande Roubo!',`${G(x.g)}<small>Última chance: cada um pode roubar 1 vez, de alguém de fora do grupo. Já foi roubado por este grupo? Diga "já fui!".</small>`,,1];
+    case'final':return['Grande Roubo!',`${G(x.g)}<small><b style="color:var(--gold)">Gosta do seu presente? Não precisa roubar ninguém.</b><br>Cada um pode roubar 1 vez, de alguém de fora do grupo. Com 2 prendedores, está travado: não rouba nem é roubado. Já foi roubado por este grupo? Diga "já fui!".</small>`,,1];
     case'vez':switch(x.a){
       case'roubar':return['Roubar!',`${N(x.w)}, roube de quem quiser!<small>Já gosta do seu? Pode ficar com ele.${TRAV}</small>`,,1];
       case'escolher':return['Você escolhe!',`${N(x.w)}: roubar ou aprontar?<small>Aprontar é apontar duas pessoas para trocarem de presente entre si.${TRAV}</small>`,,1];

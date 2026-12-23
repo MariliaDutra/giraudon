@@ -473,7 +473,7 @@ function face(x){
     case'roda':return['Passa!',`Todo mundo passa o presente para a ${x.lado.toUpperCase()}<small>Só 1 pessoa para o lado. Quem está travado é pulado. Ninguém ganha prendedor.</small>`];
     case'vento':return['Pé de vento!','Tirem <b style="color:var(--gold)">1 prendedor</b> de cada presente<small>Quem estava travado voltou para o jogo. Presente sem prendedor fica como está.</small>','i-star'];
     case'x':return['Ordem da família!',esc(x.x),,1];
-    case'final':return[`Grande Roubo · ${x.k+1} de 4`,`${pill(c,c.p)}: última chance!<small>Cada um pode roubar 1 vez, de qualquer outra cor. Já gosta do seu? Fique sentado.</small>`,,1];
+    case'final':return[`Grande Roubo · ${x.k+1} de 4`,`${pill(c,c.p)}: última chance!<small><b style="color:var(--gold)">Gosta do seu presente? Não precisa roubar ninguém.</b><br>Cada um pode roubar 1 vez, de qualquer outra cor. Com 2 prendedores, está travado: não rouba nem é roubado.</small>`,,1];
   }
 }
 const ring=s=>`<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="#ffffff22"/><circle id="arc" cx="50" cy="50" r="44" stroke="#f5c518" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><span id="sec">${s}</span></div>`;
