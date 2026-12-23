@@ -63,7 +63,7 @@ h2 .ic{color:var(--gold);margin-right:.25em}
   <div class="wrap">
     <div>
       <h1 class="xmas">Amigo Ladrão das Cores</h1>
-      <p>Cada um pega uma fita colorida e começa com um presente na mão. A TV gira a roleta e solta os ladrões, uma cor contra a outra. Presente roubado ganha prendedor; com 2, trava, pelo menos até o Pé de vento passar. É só dar play e se divertir até o Grande Roubo.</p>
+      <p>Cada um tem uma fita colorida e pega um presente da pilha. A TV gira a roleta e solta os ladrões, uma cor contra a outra. Presente roubado ganha prendedor; com 2, trava, pelo menos até o Pé de vento passar. É só dar play e se divertir até o Grande Roubo.</p>
       <button class="cta" id="goPlay">Montar o jogo</button>
     </div>
     <div class="scene" aria-hidden="true"><svg viewBox="0 0 400 440">
@@ -154,7 +154,7 @@ svg .h{fill:#f5c518;font:800 18px "Baloo 2",Nunito,sans-serif}
 <section class="how tabp" id="como" hidden>
   <div class="wrap">
     <h2><svg class="ic"><use href="#i-tree"/></svg>Manual do jogo</h2>
-    <p class="lead">De 8 a 40 jogadores, a partir de 6 anos. Partidas de cerca de 10, 13 ou 16 minutos. O objetivo: chegar ao fim segurando o presente que você mais quer.</p>
+    <p class="lead">De 8 a 40 jogadores, a partir de 6 anos. Partidas de cerca de 11, 15 ou 18 minutos. O objetivo: chegar ao fim segurando o presente que você mais quer.</p>
     <div class="book">
 
       <div class="holly sec"><h3><b>1</b>O que precisa</h3>
@@ -169,7 +169,7 @@ svg .h{fill:#f5c518;font:800 18px "Baloo 2",Nunito,sans-serif}
       <div class="holly sec"><h3><b>2</b>Preparação</h3>
         <ol>
           <li>Separe as fitas. A aba Jogar calcula quantas de cada cor.</li>
-          <li>Cada jogador sorteia uma fita e escolhe um presente fechado.</li>
+          <li>Todos põem o presente fechado na pilha, e cada um sorteia uma fita.</li>
           <li>Todo mundo senta em roda, de preferência misturando as cores.</li>
           <li>Deixe os prendedores em um pote no centro.</li>
           <li>Aperte <b>Começar o jogo</b>. A TV conduz até o fim.</li>
@@ -177,17 +177,19 @@ svg .h{fill:#f5c518;font:800 18px "Baloo 2",Nunito,sans-serif}
       </div>
 
       <div class="holly sec"><h3><b>3</b>Atos 1 e 2</h3>
-        <p><b>Embaralha:</b> só 2 rodadas, com os presentes fechados. Uma é de passar na roda, a outra é de troca entre cores. Ninguém rouba nem ganha prendedor.</p>
-        <p><b>Vitrine:</b> todo mundo rasga o embrulho ao mesmo tempo e levanta o presente. Olhe em volta e escolha o que você quer roubar.</p>
+        <p><b>A pilha:</b> a TV chama uma cor por vez, e cada pessoa pega um presente. Não vale o que você trouxe, e ainda não pode abrir.</p>
+        <p><b>Vitrine:</b> todo mundo rasga o embrulho ao mesmo tempo e mostra o presente. Olhe em volta e escolha o que você quer roubar.</p>
       </div>
 
       <div class="holly sec wide"><h3><b>4</b>Ato 3: Ladrões à solta</h3>
-        <p><b>Roubar</b> é pegar o presente de alguém e deixar o seu no lugar. Ninguém fica sem presente.</p>
+        <p><b>Roubar é trocar na marra.</b> Ninguém fica sem presente:</p>
+        <div class="tres" style="max-width:none"><div><i>1</i>Leve o seu presente até a pessoa.</div><div><i>2</i>Entregue o seu e pegue o dela.</div><div><i>3</i>Ponha 1 prendedor no que você pegou.</div></div>
         <ul>
-          <li><b>Arrastão:</b> uma cor inteira rouba de outra. Todas as cores atacam e são atacadas o mesmo número de vezes.</li>
-          <li><b>Destino:</b> a TV escolhe uma pessoa de cada cor, como quem é mais alto, e chama uma por vez para roubar de quem quiser.</li>
-          <li><b>Duelo no dado:</b> cada cor manda um campeão. A TV rola 4 dados, e o maior número rouba de quem quiser.</li>
-          <li><b>Roda:</b> os presentes destravados andam uma casa para a direita. Ninguém ganha prendedor.</li>
+          <li><b>Arrastão:</b> uma cor inteira rouba de outra. Só a cor chamada levanta. Todas as cores atacam e são atacadas o mesmo número de vezes.</li>
+          <li><b>Destino:</b> a TV escolhe uma pessoa de cada cor, como quem é mais alto, e chama uma por vez para roubar ou aprontar.</li>
+          <li><b>Duelo no dado:</b> cada cor manda um campeão. A TV rola 4 dados, e o maior número escolhe entre roubar e aprontar.</li>
+          <li><b>Aprontar:</b> apontar duas pessoas destravadas, que trocam de presente entre si. Ninguém ganha prendedor.</li>
+          <li><b>Passa:</b> todo mundo passa o presente para a direita ou para a esquerda, como a TV mandar. Ninguém ganha prendedor.</li>
           <li><b>Pé de vento:</b> passa uma vez, sem aviso. Cada presente perde 1 prendedor, e os travados voltam ao jogo.</li>
         </ul>
         <div class="ex"><p>Cada <span class="pill b" style="background:var(--r)">vermelho</span> rouba de um <span class="pill" style="background:var(--g)">verde</span></p></div>
@@ -199,7 +201,7 @@ svg .h{fill:#f5c518;font:800 18px "Baloo 2",Nunito,sans-serif}
         <div class="pins">
           <div class="pin"><div class="gift"></div><strong>Nenhum prendedor</strong><span>Livre para circular.</span></div>
           <div class="pin"><div class="gift"><i></i></div><strong>1 prendedor</strong><span>No próximo roubo, trava.</span></div>
-          <div class="pin lockd"><div class="gift"><i></i><i></i></div><strong>2 prendedores: TRAVADO</strong><span>Quem está com ele não rouba nem é roubado, até o Pé de vento.</span></div>
+          <div class="pin lockd"><div class="gift"><i></i><i></i></div><strong>2 prendedores: TRAVADO</strong><span>Não pode ser roubado, trocado nem passado, até o Pé de vento.</span></div>
         </div>
       </div>
 
@@ -219,11 +221,12 @@ svg .h{fill:#f5c518;font:800 18px "Baloo 2",Nunito,sans-serif}
           <dt>Dois querem o mesmo presente.</dt><dd>Toque em <b>Desempate no dado</b>. O jogo pausa e a TV rola um dado para quem está à esquerda e outro para quem está à direita. O maior leva; quem perdeu pode roubar outro.</dd>
           <dt>Três ou mais querem o mesmo.</dt><dd>Dois disputam, e quem vencer disputa com o próximo.</dd>
           <dt>Sobrou ladrão sem alvo no Arrastão.</dt><dd>Rouba de qualquer outra cor, menos da própria.</dd>
-          <dt>Não quero roubar.</dt><dd>Tudo bem, fique com o seu.</dd>
+          <dt>Já tenho o presente que eu queria.</dt><dd>Não precisa roubar: fique sentado com o seu. Só lembre que ele ainda pode ser roubado.</dd>
+          <dt>Só sobrou na pilha o presente que eu trouxe.</dt><dd>Troque com alguém antes de abrir.</dd>
           <dt>No Destino, a pessoa escolhida está travada.</dt><dd>Vai a próxima da mesma cor. Se a cor inteira travou, passa a vez.</dd>
           <dt>No Duelo, a cor que venceu está toda travada.</dt><dd>Vale o segundo maior número.</dd>
           <dt>Quem foi roubado fica sem nada?</dt><dd>Nunca. O ladrão sempre deixa o próprio presente.</dd>
-          <dt>Na Roda, o vizinho está travado.</dt><dd>O presente pula essa pessoa e vai para a próxima.</dd>
+          <dt>Na hora de passar, o vizinho está travado.</dt><dd>O presente pula essa pessoa e vai para a próxima.</dd>
           <dt>O tempo acabou no meio do roubo.</dt><dd>Quem já encostou no presente conclui. Os outros perdem a vez.</dd>
           <dt>A página fechou ou recarregou.</dt><dd>Abra de novo no mesmo aparelho e toque em <b>Continuar a partida</b>.</dd>
         </dl>
@@ -314,6 +317,11 @@ textarea{width:100%;min-height:120px;font:16px/1.5 Nunito,sans-serif;border-radi
 .ring span{position:absolute;inset:0;display:grid;place-items:center;font:800 calc(var(--k)*clamp(30px,5vw,44px)) "Baloo 2",sans-serif}
 .gbot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .gbot button{border:2px solid #2a6b55;background:#0f4433;color:var(--ink);border-radius:12px;padding:10px 18px;min-height:48px;font-weight:800}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:left;margin:0 auto calc(var(--k,1)*16px);max-width:900px}
+.tres div{background:#072a1e;border-radius:14px;padding:10px 14px;font-weight:700;font-size:max(13px,calc(var(--k,1)*clamp(14px,1.7vw,20px)));line-height:1.3}
+.tres i{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--gold);color:#1a1300;font-style:normal;font-weight:800;margin-right:.5em}
+@media(max-width:560px){.tres div{padding:8px;text-align:center}.tres i{display:grid;margin:0 auto 4px}}
+@media(max-height:460px){#game .tres{display:none}}
 .dice{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2.5vw,28px);margin:calc(var(--k,1)*16px) 0}
 .dice figure{margin:0;font-weight:800;text-align:center;transition:opacity .3s}
 .dice figure.out{opacity:.35}
@@ -357,8 +365,8 @@ const C=[
  {k:'b',s:'azul',p:'azuis',f:'azuis',c:'#2f7de1',w:1},
  {k:'g',s:'verde',p:'verdes',f:'verdes',c:'#2fb36b',w:0},
  {k:'y',s:'amarelo',p:'amarelos',f:'amarelas',c:'#f5c518',w:0}];
-/* Duração: arr = voltas de Arrastão (4 rodadas cada), dest = rodadas de Destino, s = segundos por Arrastão */
-const DUR={curta:{arr:1,dest:1,s:45},normal:{arr:2,dest:2,s:35},longa:{arr:3,dest:3,s:31}};
+/* Duração: arr = voltas de Arrastão (4 rodadas cada), dest = rodadas de Destino, roda = vezes de passar para o lado, s = segundos por Arrastão */
+const DUR={curta:{arr:1,dest:1,roda:2,s:45},normal:{arr:2,dest:2,roda:3,s:33},longa:{arr:3,dest:3,roda:4,s:28}};
 const SPIN=4,ROLL=2000,KEY='amigo-ladrao-partida',MAX_X=4;
 const TRACOS=['quem é mais alto','quem tem o cabelo mais comprido','quem veio de mais longe','quem acordou mais cedo hoje','quem é mais novo','quem é mais velho','quem calça o maior número','quem faz aniversário mais perto do Natal','quem chegou por último na festa'];
 let dur='normal';
@@ -389,16 +397,15 @@ function plan(n,d0,extras){
   }
   const other=[],tr=shuf(TRACOS);
   for(let i=0;i<d.dest;i++){const q=tr[i];
-    other.push([{t:'destq',q,secs:15,spin:1},...shuf([0,1,2,3]).map((c,k)=>({t:'dest',q,c,k,secs:12,steal:k===3?1:0}))]);}
+    other.push([{t:'destq',q,secs:15,spin:1},...shuf([0,1,2,3]).map((c,k)=>({t:'dest',q,c,k,secs:15,steal:k===3?1:0}))]);}
   other.push([{t:'duel',secs:20,spin:1},{t:'roll',...duelRolls(),secs:25,steal:1}]);
-  other.push([{t:'roda',secs:30,spin:1}]);
+  for(let i=0;i<d.roda;i++)other.push([{t:'roda',lado:rnd(['direita','esquerda']),secs:30,spin:1}]);
   for(const x of extras)other.push([{t:'x',x,secs:35,spin:1}]);
-  const seq=blocks.slice();
-  for(const o of shuf(other))seq.splice(1+Math.floor(Math.random()*seq.length),0,o);
+  let seq; /* duas passadas seguidas poderiam se anular */
+  do{seq=blocks.slice();for(const o of shuf(other))seq.splice(1+Math.floor(Math.random()*seq.length),0,o)}while(seq.some((x,i)=>i&&x[0].t==='roda'&&seq[i-1][0].t==='roda'));
   seq.splice(Math.ceil(seq.length*.65),0,[{t:'vento',secs:25}]);
-  const p=shuf([0,1,2,3]);
   const acts=[
-    [[{t:'passa',lado:rnd(['direita','esquerda']),casas:rnd([1,2,3]),secs:30,spin:1}],[{t:'troca',p,secs:30,spin:1}]],
+    shuf([0,1,2,3]).map(c=>[{t:'pilha',c,secs:20,spin:1}]),
     [[{t:'open',secs:40}]],seq,
     shuf([0,1,2,3]).map((c,k)=>[{t:'final',c,k,secs:30,spin:1,steal:1}])];
   const steps=[];
@@ -435,10 +442,10 @@ const whoosh=()=>{if(!ctx)return;const t=ctx.currentTime,b=ctx.createBuffer(1,ct
 let lock=null;
 async function awake(){try{if(S&&!document.hidden&&navigator.wakeLock&&(!lock||lock.released))lock=await navigator.wakeLock.request('screen')}catch(e){}}
 const sleepOk=()=>{try{lock&&lock.release()}catch(e){}lock=null};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:2,at:Date.now(),i:S.i,steps:S.steps}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:3,at:Date.now(),i:S.i,steps:S.steps}))}catch(e){}};
 const forget=()=>{try{localStorage.removeItem(KEY)}catch(e){}$('resume').hidden=true};
-function saved(){try{const g=JSON.parse(localStorage.getItem(KEY));return g&&g.v===2&&g.steps[g.i]&&Date.now()-g.at<12*36e5?g:null}catch(e){return null}}
-const ATOS=['','Embaralha','Vitrine','Ladrões à solta','Grande Roubo'];
+function saved(){try{const g=JSON.parse(localStorage.getItem(KEY));return g&&g.v===3&&g.steps[g.i]&&Date.now()-g.at<12*36e5?g:null}catch(e){return null}}
+const ATOS=['','A pilha','Vitrine','Ladrões à solta','Grande Roubo'];
 function offerResume(){const g=saved();$('resume').hidden=!g;if(g){const x=g.steps[g.i];$('resTxt').textContent=`Há uma partida em andamento: Ato ${x.act}, rodada ${x.r} de ${x.of}.`}}
 
 /* ---------- dado ---------- */
@@ -447,27 +454,26 @@ const die=(v,bg,ink)=>`<svg viewBox="0 0 100 100" role="img" aria-label="${v}"><
 
 /* ---------- jogo ---------- */
 let S=null,timer=null,lastT=0,lastSkip=0;
-const TIP='<ul class="tip"><li><b>Roubar</b> = pegar o presente de alguém e deixar o seu no lugar.</li><li>Só o <b>presente roubado</b> ganha 1 prendedor. Com <b>2</b>, trava.</li><li>Cada pessoa só é roubada <b>1 vez por rodada</b>. Já foi? Diga <b>"já fui!"</b></li></ul>';
+const TIP='<div class="tres"><div><i>1</i>Leve o seu presente até a pessoa.</div><div><i>2</i>Entregue o seu e pegue o dela.</div><div><i>3</i>Ponha 1 prendedor no que você pegou.</div></div>';
 const cur=()=>S.steps[S.i];
 function head(){
   const x=cur(),left=S.steps.slice(S.i).filter(y=>y.steal).length;
-  $('gph').innerHTML=`<b>ATO ${x.act} · ${ATOS[x.act]}</b><small>${x.act===2?'todo mundo abre junto':x.act===4?`cor ${x.r} de 4`:`rodada ${x.r} de ${x.of}`}</small>`;
+  $('gph').innerHTML=`<b>ATO ${x.act} · ${ATOS[x.act]}</b><small>${x.act===2?'todo mundo abre junto':x.act===4||x.act===1?`cor ${x.r} de 4`:`rodada ${x.r} de ${x.of}`}</small>`;
   $('chips').textContent=left===1?'Último roubo!':`Faltam ${left} roubos`;
 }
 function face(x){
   const c=C[x.c],a=C[x.a],b=C[x.b];
   switch(x.t){
-    case'passa':return['Presentes fechados',`Todo mundo passa o presente ${x.casas===1?`para o vizinho da ${x.lado.toUpperCase()}`:`${x.casas} pessoas para a ${x.lado.toUpperCase()}`}${x.casas>1?`<small>${x.casas===2?'Pula o vizinho e entrega para o seguinte.':'Pula 2 pessoas e entrega para a terceira.'}</small>`:''}`];
-    case'troca':{const q=x.p.map(i=>C[i]);return['Presentes fechados',`${pill(q[0],q[0].p)} trocam com ${pill(q[1],q[1].p)}<br>${pill(q[2],q[2].p)} trocam com ${pill(q[3],q[3].p)}<small>Sobrou sem par? Fica com o seu.</small>`]}
-    case'open':return['Vitrine','Abram os presentes!<small>Todo mundo junto. Depois levante o seu e escolha o que você quer roubar.</small>','i-gift'];
-    case'arr':return['Arrastão!',`Cada ${pill(a,a.s)} rouba de um ${pill(b,b.s)}<small>Sobrou sem alvo? Rouba de qualquer outra cor. Não quer roubar? Fica com o seu.</small>`,,1];
+    case'pilha':return['Para a pilha!',`${pill(c,c.p)}, peguem um presente!<small>Não vale o que você trouxe, e ainda não pode abrir.</small>`];
+    case'open':return['Vitrine','Abram os presentes!<small>Todo mundo junto. Depois mostre o seu e escolha o que você quer roubar.</small>','i-gift'];
+    case'arr':return['Arrastão!',`Cada ${pill(a,a.s)} rouba de um ${pill(b,b.s)}<small>Só os ${a.p} levantam. Não quer roubar? Fique sentado com o seu. Sobrou sem alvo? Roube de outra cor. Já foi roubado nesta rodada? Diga "já fui!".</small>`,,1];
     case'destq':return['Destino!',`Em cada cor, ${esc(x.q)}?<small>Uma pessoa por cor, entre quem não está travado. A TV já vai chamar uma por vez.</small>`];
-    case'dest':return[`Destino · ${x.k+1} de 4`,`${pill(c,c.s)}, sua vez!<small>Entre os ${c.p}, ${esc(x.q)} rouba de quem quiser. Não vale roubar de quem acabou de roubar.</small>`,,1];
-    case'duel':return['Duelo no dado!','Cada cor manda um campeão<small>Só vale quem não está travado. O maior número rouba de quem quiser.</small>'];
-    case'roda':return['Roda!','Os presentes destravados andam 1 casa para a DIREITA<small>Quem está travado é pulado. Ninguém ganha prendedor.</small>'];
+    case'dest':return[`Destino · ${x.k+1} de 4`,`${pill(c,c.s)}, sua vez!<small>Entre os ${c.p}, ${esc(x.q)} escolhe: roubar ou aprontar. Aprontar é apontar duas pessoas para trocarem de presente entre si. Não vale mexer com quem já foi roubado nesta rodada.</small>`,,1];
+    case'duel':return['Duelo no dado!','Cada cor manda um campeão<small>Só vale quem não está travado. O maior número escolhe: roubar ou aprontar.</small>'];
+    case'roda':return['Passa!',`Todo mundo passa o presente para a ${x.lado.toUpperCase()}<small>Só 1 pessoa para o lado. Quem está travado é pulado. Ninguém ganha prendedor.</small>`];
     case'vento':return['Pé de vento!','Tirem <b style="color:var(--gold)">1 prendedor</b> de cada presente<small>Quem estava travado voltou para o jogo. Presente sem prendedor fica como está.</small>','i-star'];
     case'x':return['Ordem da família!',esc(x.x),,1];
-    case'final':return[`Grande Roubo · ${x.k+1} de 4`,`${pill(c,c.p)}: última chance!<small>Cada um pode fazer 1 roubo, de qualquer outra cor. Travado continua protegido.</small>`,,1];
+    case'final':return[`Grande Roubo · ${x.k+1} de 4`,`${pill(c,c.p)}: última chance!<small>Cada um pode roubar 1 vez, de qualquer outra cor. Já gosta do seu? Fique sentado.</small>`,,1];
   }
 }
 const ring=s=>`<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="#ffffff22"/><circle id="arc" cx="50" cy="50" r="44" stroke="#f5c518" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><span id="sec">${s}</span></div>`;
@@ -485,7 +491,7 @@ function run(){
 function card(){
   const x=cur();
   S.mode='card';S.total=S.left=x.secs*1000;
-  if(x.t==='roll')return draw(`<div>${duelHtml(x.rolls.length-1,1)}<div class="cmd" style="font-size:calc(var(--k)*clamp(28px,4.6vw,58px))">${pill(C[x.win],C[x.win].s)} venceu!<small>O campeão rouba de quem quiser. O presente roubado ganha 1 prendedor.</small></div>${ring(x.secs)}</div>`,'Pronto, próxima');
+  if(x.t==='roll')return draw(`<div>${duelHtml(x.rolls.length-1,1)}<div class="cmd" style="font-size:calc(var(--k)*clamp(28px,4.6vw,58px))">${pill(C[x.win],C[x.win].s)} venceu!<small>O campeão escolhe: roubar de quem quiser, ou apontar duas pessoas para trocarem de presente entre si.</small></div>${ring(x.secs)}</div>`,'Pronto, próxima');
   const[lbl,html,ic,tip]=face(x);
   if(x.t==='vento')whoosh();else if(x.t==='open'||x.t==='final')bells();
   draw(`<div>${ic?`<svg class="bigic"><use href="#${ic}"/></svg>`:''}<div class="lbl">${lbl}</div><div class="cmd">${html}</div>${tip?TIP:''}${ring(x.secs)}</div>`,'Pronto, próxima');
@@ -616,21 +622,21 @@ const TX=(x,y,s,cls='h')=>`<text x="${x}" y="${y}" text-anchor="middle" class="$
 const DEF=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f5c518"/></marker></defs>`;
 const DD=(x,y,v,c,ink)=>`<svg x="${x}" y="${y}" width="56" height="56" viewBox="0 0 100 100" style="background:none">${die(v,c,ink).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
 const SL=[
- ['Começo','Todo mundo de fita e presente','Cada jogador sorteia uma fita colorida, que é o seu time, e pega um presente embrulhado.',
-  ()=>TX(200,40,'Cada um: 1 fita + 1 presente fechado')+['r','b','g','y'].map((c,i)=>P(60+i*93,c)+G(60+i*93,0,{q:1})).join('')],
- ['Embaralha e Vitrine','Duas trocas e abre tudo','São só 2 rodadas com os presentes fechados. Depois todo mundo abre junto e levanta o seu, para cada um escolher o que quer roubar.',
-  ()=>DEF+TX(200,40,'Passa, troca e... abre!')+['r','b','g','y'].map((c,i)=>P(60+i*93,c)+G(60+i*93,0)).join('')+AR('M72 116 Q106 78 142 112')+AR('M165 116 Q199 78 235 112')+AR('M258 116 Q292 78 328 112')],
- ['Arrastão','Uma cor rouba da outra','Saiu "vermelho rouba de um verde". O vermelho pega o presente do verde e deixa o seu no lugar. Só o presente roubado ganha 1 prendedor.',
+ ['A pilha','Uma cor por vez pega um presente','Todos os presentes começam na pilha. A TV chama uma cor de cada vez, e cada pessoa pega um, sem abrir. Não vale o que você trouxe.',
+  ()=>DEF+TX(200,36,'AMARELOS, peguem um presente!')+P(70,'y')+P(125,'y')+[[250,0],[290,0],[330,0],[270,-32],[310,-32],[290,-64]].map(([x,y])=>`<g transform="translate(0 ${y})">${G(x,0,{q:1})}</g>`).join('')+AR('M145 120 Q190 80 244 118')],
+ ['Vitrine','Todo mundo abre junto','Quando as 4 cores tiverem pegado, todo mundo abre ao mesmo tempo e mostra o seu. É a hora de escolher o que você quer roubar.',
+  ()=>TX(200,40,'Abriu! O que você quer?')+['r','b','g','y'].map((c,i)=>P(60+i*93,c)+`<path d="M${60+i*93} 160l5 10 11 1.500-8 7.500 2 11-10-5.500-10 5.500 2-11-8-7.500 11-1.500z" fill="#fbf7ee"/>`).join('')],
+ ['Arrastão','Uma cor rouba da outra','Saiu "vermelho rouba de um verde". O vermelho entrega o seu, pega o do verde e põe 1 prendedor no que pegou. Já gosta do seu? Fique sentado.',
   ()=>DEF+P(110,'r',{l:'vermelho'})+G(110,1,{hl:1})+P(290,'g',{l:'verde'})+G(290,0)+AR('M268 150 Q200 80 140 146')+AR('M140 120 Q200 40 262 118',{dash:1})+TX(200,30,'+1 prendedor só no roubado')],
  ['Prendedores','2 prendedores = TRAVOU','O azul roubou esse mesmo presente em outra rodada. Ele chegou a 2 prendedores e travou: o azul não rouba nem é roubado.',
   ()=>DEF+P(110,'r',{l:'vermelho'})+G(110,0)+P(290,'b',{l:'azul'})+G(290,2,{lock:1,hl:1})+AR('M132 146 Q200 80 262 146')+TX(200,50,'2 prendedores = TRAVOU')],
- ['Um por rodada','"Já fui!"','Cada pessoa só pode ser roubada uma vez por rodada. Quem já foi avisa, e o ladrão escolhe outro alvo.',
-  ()=>DEF+P(110,'r')+G(110,0)+P(290,'g',{l:'"já fui!"'})+G(290,0)+AR('M132 128 Q200 70 262 124',{dash:1})+`<path d="M186 84 l24 24 M210 84 l-24 24" stroke="#ff4d4d" stroke-width="6" stroke-linecap="round"/>`+TX(200,40,'Uma vez por rodada')],
- ['Dado','O dado decide','No Duelo, a TV rola um dado por cor, e o maior rouba de quem quiser. Dois querem o mesmo presente? Toque em "Desempate no dado".',
-  ()=>TX(200,44,'O maior número leva')+DD(50,78,3,CO.r,'#fff')+DD(131,78,2,CO.b,'#fff')+DD(212,78,6,CO.g,'#1a1a1a')+DD(293,78,4,CO.y,'#1a1a1a')+`<rect x="204" y="70" width="72" height="72" rx="14" fill="none" stroke="#f5c518" stroke-width="3" stroke-dasharray="6 5"/>`+TX(240,170,'verde rouba!','t')],
+ ['Passa','Todo mundo passa para o lado','No meio dos roubos, a TV manda passar para a direita ou para a esquerda. Quem está travado é pulado. Gostava do seu? Já era.',
+  ()=>DEF+TX(200,40,'Passa para a DIREITA!')+['r','b','g','y'].map((c,i)=>P(60+i*93,c,i===2?{l:'travado'}:{})+G(60+i*93,i===2?2:0,i===2?{lock:1}:{})).join('')+AR('M72 116 Q106 78 142 112')+AR('M165 116 Q250 50 328 112')],
+ ['Dado','O dado decide','No Duelo, a TV rola um dado por cor, e o maior escolhe: roubar ou aprontar, que é mandar duas pessoas trocarem entre si. Dois querem o mesmo presente? Toque em "Desempate no dado".',
+  ()=>TX(200,44,'O maior número leva')+DD(50,78,3,CO.r,'#fff')+DD(131,78,2,CO.b,'#fff')+DD(212,78,6,CO.g,'#1a1a1a')+DD(293,78,4,CO.y,'#1a1a1a')+`<rect x="204" y="70" width="72" height="72" rx="14" fill="none" stroke="#f5c518" stroke-width="3" stroke-dasharray="6 5"/>`+TX(240,170,'verde venceu!','t')],
  ['Pé de vento','O travado volta ao jogo','Uma vez na partida, sem aviso, passa o Pé de vento: cada presente perde 1 prendedor. Quem se achava garantido pode ser roubado de novo.',
   ()=>TX(200,40,'-1 prendedor em cada presente')+`<path d="M30 74 H170 a14 14 0 1 0 -14 -14 M60 92 H330 a14 14 0 1 1 -14 14 M20 110 H120" fill="none" stroke="#b9d3c6" stroke-width="4" stroke-linecap="round"/>`+P(90,'y',{l:'tinha 1'})+G(90,0)+P(200,'r',{l:'destravou!'})+G(200,1,{hl:1})+P(310,'b',{l:'tinha 0'})+G(310,0)],
- ['Fim','O Grande Roubo','Uma cor por vez, cada um tem direito a um último roubo. Depois da quarta cor, cada um leva o presente que está segurando.',
+ ['Fim','O Grande Roubo','Uma cor por vez, cada um pode fazer um último roubo. Depois da quarta cor, cada um leva o presente que está segurando.',
   ()=>TX(200,44,'GRANDE ROUBO e... Feliz Natal!')+['r','b','g','y'].map((c,i)=>P(60+i*93,c)+G(60+i*93,i%3,{lock:i%3===2})).join('')]];
 $('car').innerHTML=SL.map((s,i)=>`<article class="slide" aria-label="Passo ${i+1} de ${SL.length}"><svg viewBox="0 0 400 230" role="img" aria-label="${s[1]}">${s[3]()}</svg><div><div class="k">Passo ${i+1} · ${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div></article>`).join('');
 const car=$('car'),idx=()=>Math.round(car.scrollLeft/car.clientWidth);
