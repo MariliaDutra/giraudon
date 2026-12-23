@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amigo Ladrão das Cores</title>
-<meta name="claude:search" content="Jogo de amigo ladrão (amigo secreto com roubo) para festa de Natal em família, comandado pela TV ou celular. Cada pessoa tem uma fita colorida; uma roleta sorteia ordens de troca e roubo por cor; prendedores travam os presentes até o roubo final. Página verde natalina com regras explicadas e o jogo pronto para jogar.">
+<meta name="description" content="Amigo secreto com roubo, comandado pela TV: arrastões por cor, duelo no dado, Pé de vento e o Grande Roubo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ h2 .ic{color:var(--gold);margin-right:.25em}
   <div class="wrap">
     <div>
       <h1 class="xmas">Amigo Ladrão das Cores</h1>
-      <p>Cada um pega uma fita colorida e já começa com um presente na mão. A TV gira a roleta e dita o ritmo da brincadeira, sorteando as ordens da rodada. Juntou 2 prendedores no presente? Ele trava e ninguém rouba mais. Ninguém precisa apresentar o jogo: é só dar play e se divertir até o Roubo final.</p>
+      <p>Cada um pega uma fita colorida e começa com um presente na mão. A TV gira a roleta e solta os ladrões, uma cor contra a outra. Presente roubado ganha prendedor; com 2, trava, pelo menos até o Pé de vento passar. É só dar play e se divertir até o Grande Roubo.</p>
       <button class="cta" id="goPlay">Montar o jogo</button>
     </div>
     <div class="scene" aria-hidden="true"><svg viewBox="0 0 400 440">
@@ -87,6 +87,8 @@ h2 .ic{color:var(--gold);margin-right:.25em}
 .tabs{border-top:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px 16px;background:var(--deep);position:sticky;top:0;z-index:5;border-bottom:1px solid #1f5a46}
 .tabs button{border:2px solid #2a6b55;background:#0f4433;color:var(--ink);border-radius:12px;padding:10px 18px;min-height:46px;font-weight:800}
 .tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1a1300}
+.resume{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:14px 16px;background:#155a42;font-weight:800}
+.resume #resNo{border:2px solid #b9d3c6;background:none;color:var(--ink);border-radius:12px;min-height:48px;padding:0 18px;font-weight:800}
 .tut{padding:36px 0 52px}
 .tut h2{font-size:clamp(30px,4.5vw,42px);margin-bottom:6px}
 .tut .lead{color:var(--mute);margin:0 0 20px}
@@ -105,6 +107,7 @@ h2 .ic{color:var(--gold);margin-right:.25em}
 svg .t{fill:#fbf7ee;font:700 13px Nunito,sans-serif}
 svg .h{fill:#f5c518;font:800 18px "Baloo 2",Nunito,sans-serif}
 </style>
+<div class="resume" id="resume" hidden><span id="resTxt"></span><button class="cta" id="resGo">Continuar a partida</button><button id="resNo">Descartar</button></div>
 <nav class="tabs" aria-label="Abas">
   <button data-tab="tutorial" aria-selected="true">Tutorial desenhado</button>
   <button data-tab="como" aria-selected="false">Manual</button>
@@ -151,98 +154,85 @@ svg .h{fill:#f5c518;font:800 18px "Baloo 2",Nunito,sans-serif}
 <section class="how tabp" id="como" hidden>
   <div class="wrap">
     <h2><svg class="ic"><use href="#i-tree"/></svg>Manual do jogo</h2>
-    <p class="lead">De 8 a 40 jogadores, a partir de 6 anos. Partidas de 15 a 40 minutos. O objetivo é simples: chegar ao fim do jogo segurando o presente que você mais quer.</p>
+    <p class="lead">De 8 a 40 jogadores, a partir de 6 anos. Partidas de cerca de 10, 13 ou 16 minutos. O objetivo: chegar ao fim segurando o presente que você mais quer.</p>
     <div class="book">
 
-      <div class="holly sec"><h3><b>1</b>Componentes</h3>
+      <div class="holly sec"><h3><b>1</b>O que precisa</h3>
         <ul>
           <li>1 presente embrulhado por jogador</li>
           <li>Fitas, pulseiras ou adesivos em 4 cores: vermelho, azul, verde e amarelo (1 por jogador)</li>
-          <li>Prendedores de roupa (cerca de 2 por jogador) e alguns laços adesivos para usar em presentes delicados ou difíceis de prender</li>
-          <li>Esta página aberta na TV ou no celular</li>
+          <li>Prendedores de roupa (cerca de 2 por jogador) e alguns laços adesivos para presentes delicados</li>
+          <li>Esta página aberta na TV ou no celular, com som</li>
         </ul>
       </div>
 
       <div class="holly sec"><h3><b>2</b>Preparação</h3>
         <ol>
-          <li>Separe as fitas (na aba Jogar, o sistema calcula a quantidade exata de cada cor).</li>
-          <li>Cada jogador sorteia uma fita, coloca no pulso e escolhe um presente fechado.</li>
-          <li>Todo mundo senta em roda, de preferência intercalando as cores.</li>
-          <li>Deixe os prendedores em um pote no centro da roda, ao alcance de todos.</li>
-          <li>Aperte em <b>Começar o jogo</b>.</li>
+          <li>Separe as fitas. A aba Jogar calcula quantas de cada cor.</li>
+          <li>Cada jogador sorteia uma fita e escolhe um presente fechado.</li>
+          <li>Todo mundo senta em roda, de preferência misturando as cores.</li>
+          <li>Deixe os prendedores em um pote no centro.</li>
+          <li>Aperte <b>Começar o jogo</b>. A TV conduz até o fim.</li>
         </ol>
       </div>
 
-      <div class="holly sec"><h3><b>3</b>Como é uma rodada</h3>
-        <ol>
-          <li>A roleta gira na tela.</li>
-          <li>Surge uma <b>ordem</b> para uma cor específica ou para todo mundo.</li>
-          <li>Os jogadores têm até o cronômetro zerar para cumprir. Tempo esgotado, ordem encerrada.</li>
-          <li>A próxima rodada começa automaticamente.</li>
-        </ol>
-        <div class="ex">
-          <p>Cada <span class="pill b" style="background:var(--r)">vermelho</span> rouba o presente de um <span class="pill" style="background:var(--g)">verde</span></p>
-        </div>
+      <div class="holly sec"><h3><b>3</b>Atos 1 e 2</h3>
+        <p><b>Embaralha:</b> só 2 rodadas, com os presentes fechados. Uma é de passar na roda, a outra é de troca entre cores. Ninguém rouba nem ganha prendedor.</p>
+        <p><b>Vitrine:</b> todo mundo rasga o embrulho ao mesmo tempo e levanta o presente. Olhe em volta e escolha o que você quer roubar.</p>
       </div>
 
-      <div class="holly sec"><h3><b>4</b>Fase 1: Embaralhar</h3>
-        <p>Os presentes ainda estão <b>fechados</b>. As ordens servem apenas para passar e trocar os pacotes, até ninguém saber mais o que é de quem.</p>
-        <p><b>Presente fechado não ganha prendedor</b> e ninguém trava nessa fase.</p>
-        <p>Quando a fase acaba, a TV avisa e <b>todo mundo rasga o embrulho ao mesmo tempo</b>.</p>
+      <div class="holly sec wide"><h3><b>4</b>Ato 3: Ladrões à solta</h3>
+        <p><b>Roubar</b> é pegar o presente de alguém e deixar o seu no lugar. Ninguém fica sem presente.</p>
+        <ul>
+          <li><b>Arrastão:</b> uma cor inteira rouba de outra. Todas as cores atacam e são atacadas o mesmo número de vezes.</li>
+          <li><b>Destino:</b> a TV escolhe uma pessoa de cada cor, como quem é mais alto, e chama uma por vez para roubar de quem quiser.</li>
+          <li><b>Duelo no dado:</b> cada cor manda um campeão. A TV rola 4 dados, e o maior número rouba de quem quiser.</li>
+          <li><b>Roda:</b> os presentes destravados andam uma casa para a direita. Ninguém ganha prendedor.</li>
+          <li><b>Pé de vento:</b> passa uma vez, sem aviso. Cada presente perde 1 prendedor, e os travados voltam ao jogo.</li>
+        </ul>
+        <div class="ex"><p>Cada <span class="pill b" style="background:var(--r)">vermelho</span> rouba de um <span class="pill" style="background:var(--g)">verde</span></p></div>
       </div>
 
-      <div class="holly sec"><h3><b>5</b>Fase 2: Vale roubar</h3>
-        <p>Com os presentes abertos, começam os <b>roubos</b> e as <b>trocas</b>.</p>
-        <p><b>Como funciona o roubo:</b> você vai até a pessoa escolhida, pega o presente dela e deixa o seu. Ninguém fica sem presente.</p>
-        <p>Exemplo: saiu "Cada VERMELHO rouba de um VERDE". Cada vermelho escolhe um verde que ainda esteja jogando e faz a troca. Cada verde só pode ser alvo uma vez por rodada; se faltarem verdes disponíveis, os vermelhos que sobrarem perdem a vez.</p>
-        <p>Como os dois presentes mudaram de dono, <b>ambos ganham 1 prendedor</b> (veja a regra abaixo).</p>
-      </div>
-
-      <div class="holly sec"><h3><b>6</b>Fim do jogo</h3>
-        <p>A Fase 2 tem um <b>número fixo de rodadas</b>, e a TV mostra a contagem no topo.</p>
-        <p>Na última rodada vem o <b>Roubo final</b>: 60 segundos para quem quiser fazer uma última troca com um presente que ainda não travou. Depois disso, fim: cada participante fica com o presente que estiver segurando.</p>
-        <p>O ritmo é garantido: a TV controla o número de rodadas para o jogo não se arrastar.</p>
-      </div>
-
-      <div class="holly sec wide"><h3><b>7</b>Prendedores: bloqueio do presente</h3>
-        <p>Na Fase 2, toda vez que um presente <b>muda de mão</b> (por roubo, troca ou passe), quem o recebe coloca <b>1 prendedor</b> nele. Os prendedores acompanham o presente por onde ele for.</p>
-        <p><b>Não dá para prender?</b> Se o item for frágil ou não tiver borda, cole ou amarre um <b>laço</b> no lugar: 1 laço equivale a 1 prendedor.</p>
+      <div class="holly sec wide"><h3><b>5</b>Prendedores</h3>
+        <p><b>Só o presente roubado ganha 1 prendedor.</b> O que ficou no lugar dele não ganha. Os prendedores acompanham o presente.</p>
+        <p>O item é frágil ou não tem borda? Cole um <b>laço</b>: 1 laço vale 1 prendedor.</p>
         <div class="pins">
-          <div class="pin"><div class="gift"></div><strong>Nenhum prendedor</strong><span>Livre e pronto para circular.</span></div>
-          <div class="pin"><div class="gift"><i></i></div><strong>1 prendedor</strong><span>Ainda está em jogo, mas aguenta só mais uma troca ou roubo.</span></div>
-          <div class="pin lockd"><div class="gift"><i></i><i></i></div><strong>2 prendedores: TRAVADO</strong><span>Bloqueado! Ninguém rouba, troca ou passa. Quem está com ele garantiu o prêmio e sai da rodada.</span></div>
+          <div class="pin"><div class="gift"></div><strong>Nenhum prendedor</strong><span>Livre para circular.</span></div>
+          <div class="pin"><div class="gift"><i></i></div><strong>1 prendedor</strong><span>No próximo roubo, trava.</span></div>
+          <div class="pin lockd"><div class="gift"><i></i><i></i></div><strong>2 prendedores: TRAVADO</strong><span>Quem está com ele não rouba nem é roubado, até o Pé de vento.</span></div>
         </div>
       </div>
 
-      <div class="holly sec"><h3><b>8</b>Chuva de prendedores</h3>
-        <p>No meio da Fase 2, a TV anuncia a <b>Chuva de prendedores</b>: todo mundo coloca <b>+1 prendedor</b> no presente que está segurando.</p>
-        <p>Quem já tinha 1 chega a 2 e trava. Quem tinha 0 fica com 1 e ainda pode ser roubado uma vez. A partir daí, cada roubo pesa mais.</p>
+      <div class="holly sec"><h3><b>6</b>Ato 4: Grande Roubo</h3>
+        <p>Uma cor por vez, em ordem sorteada. Cada pessoa da cor pode fazer <b>um último roubo</b>, de qualquer outra cor.</p>
+        <p>Presente travado continua protegido. Depois da quarta cor, acabou: cada um fica com o que está segurando.</p>
       </div>
 
-      <div class="holly sec"><h3><b>9</b>Quem já terminou</h3>
-        <p>Você <b>sai da disputa</b> assim que o presente na sua mão atingir <b>2 prendedores</b>, seja por roubo, troca, passe ou pela Chuva de prendedores.</p>
-        <p>A partir daí, é só relaxar e torcer: <b>seu presente está salvo</b> e nenhuma ordem vale mais para você. Se mandarem passar os presentes na roda, o fluxo pula você.</p>
-        <p>Dúvidas na prática? O <b>Tutorial desenhado</b> ilustra tudo isso passo a passo.</p>
+      <div class="holly sec"><h3><b>7</b>Um roubo por rodada</h3>
+        <p>Cada pessoa só pode ser roubada <b>uma vez por rodada</b>. Já foi? Diga <b>"já fui!"</b>.</p>
+        <p>O presente que acabou de ser roubado também fica protegido até a rodada seguinte.</p>
+        <p>No Grande Roubo, a vez de cada cor conta como uma rodada.</p>
       </div>
 
       <div class="holly sec wide faq"><h3><b>?</b>Dúvidas comuns</h3>
         <dl>
-          <dt>Presente fechado ganha prendedor?</dt><dd>Não. Os prendedores só entram na Fase 2, depois que os pacotes forem abertos.</dd>
-          <dt>Na Chuva de prendedores, meu presente estava com 0.</dt><dd>Fica com 1 e ainda pode ser roubado mais uma vez.</dd>
-          <dt>Quem foi roubado fica sem nada?</dt><dd>Nunca. Quem rouba sempre entrega o próprio presente em troca.</dd>
-          <dt>Saiu ordem de roubo, mas todos os alvos já travaram.</dt><dd>A ordem passa em branco e o jogo segue.</dd>
-          <dt>Na troca, um dos dois presentes já tem 2 prendedores.</dt><dd>Troca proibida. Escolha outro alvo que ainda esteja no jogo ou perca a vez.</dd>
-          <dt>A ordem manda "trocar de PULSEIRA".</dt><dd>Os dois jogadores trocam de fita e mudam de time. Os presentes e os prendedores continuam com quem já estava segurando.</dd>
-          <dt>"Passa para a direita" com gente já travada na roda.</dt><dd>O presente pula quem já terminou e vai para o próximo jogador ativo.</dd>
-          <dt>A ordem diz "PODE trocar".</dt><dd>É opcional. Quem quiser, troca, e os presentes ganham prendedor normalmente.</dd>
-          <dt>Par ou ímpar.</dt><dd>Vale uma única disputa na mão, sem melhor de três.</dd>
-          <dt>O tempo acabou no meio da ação.</dt><dd>Ordem encerrada. Sem choro nem vela: ordem é ordem.</dd>
+          <dt>Dois querem o mesmo presente.</dt><dd>Toque em <b>Desempate no dado</b>. O jogo pausa e a TV rola um dado para quem está à esquerda e outro para quem está à direita. O maior leva; quem perdeu pode roubar outro.</dd>
+          <dt>Três ou mais querem o mesmo.</dt><dd>Dois disputam, e quem vencer disputa com o próximo.</dd>
+          <dt>Sobrou ladrão sem alvo no Arrastão.</dt><dd>Rouba de qualquer outra cor, menos da própria.</dd>
+          <dt>Não quero roubar.</dt><dd>Tudo bem, fique com o seu.</dd>
+          <dt>No Destino, a pessoa escolhida está travada.</dt><dd>Vai a próxima da mesma cor. Se a cor inteira travou, passa a vez.</dd>
+          <dt>No Duelo, a cor que venceu está toda travada.</dt><dd>Vale o segundo maior número.</dd>
+          <dt>Quem foi roubado fica sem nada?</dt><dd>Nunca. O ladrão sempre deixa o próprio presente.</dd>
+          <dt>Na Roda, o vizinho está travado.</dt><dd>O presente pula essa pessoa e vai para a próxima.</dd>
+          <dt>O tempo acabou no meio do roubo.</dt><dd>Quem já encostou no presente conclui. Os outros perdem a vez.</dd>
+          <dt>A página fechou ou recarregou.</dt><dd>Abra de novo no mesmo aparelho e toque em <b>Continuar a partida</b>.</dd>
         </dl>
       </div>
 
     </div>
   </div>
 </section>
+
 
 <style>
 .setup{padding:44px 0 60px}
@@ -281,15 +271,16 @@ textarea{width:100%;min-height:120px;font:16px/1.5 Nunito,sans-serif;border-radi
         </div>
         <div class="field"><label for="extra">Ordens extras da família (opcional)</label>
           <textarea id="extra" placeholder="Escreva uma por linha. Ex.: Quem já esqueceu a chave do carro este ano rouba de alguém"></textarea>
-          <div class="hint">Elas entram no sorteio substituindo algumas ordens da Fase 2, sem aumentar o tempo da partida, e aparecem exatamente como você digitou. Limite de <b id="cap"></b>; o que passar disso não entra no jogo.</div>
+          <div class="hint">Até 4 ordens. Cada uma vira uma rodada a mais no Ato 3 e aparece como você digitou.</div>
         </div>
       </div>
       <div>
         <span style="font-weight:800;display:block;margin-bottom:8px">Fitas para separar</span>
         <div class="dist" id="dist"></div>
         <p class="est">Tempo estimado: <b id="est"></b></p>
+        <p class="hint" id="resumo" style="margin:-8px 0 18px"></p>
         <button class="cta big" id="start">Começar o jogo</button>
-        <div class="hint">Deixe o volume alto para ouvir a roleta e o apito do cronômetro. Você pode pausar a partida a qualquer momento.</div>
+        <div class="hint">Deixe o volume alto. O jogo tenta manter a tela acesa, mas algumas TVs não permitem: nesse caso, desligue o descanso de tela.</div>
       </div>
     </div>
   </div>
@@ -304,37 +295,59 @@ textarea{width:100%;min-height:120px;font:16px/1.5 Nunito,sans-serif;border-radi
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{padding:4px 12px;border-radius:99px;font-weight:800;font-size:14px;text-transform:uppercase}
 .chip.off{opacity:.35;text-decoration:line-through}
-.gmid{flex:1;display:grid;place-items:center;text-align:center}
+.gmid{flex:1;min-height:0;display:grid;place-items:center;text-align:center;--k:1}
 .gmid>div{max-width:1000px;width:100%}
-.tip{list-style:none;padding:12px 18px;margin:0 auto 18px;display:inline-grid;gap:4px;text-align:left;background:#072a1e;border-radius:14px;font-size:clamp(16px,1.8vw,20px);color:var(--mute)}
+.tip{list-style:none;padding:12px 18px;margin:0 auto 18px;display:inline-grid;gap:4px;text-align:left;background:#072a1e;border-radius:14px;font-size:max(13px,calc(var(--k)*clamp(16px,1.8vw,20px)));color:var(--mute)}
 .tip b{color:var(--ink)}
-.wheel{width:clamp(150px,26vw,240px);margin:10px auto 6px;animation:spin .7s linear infinite}
+.wheel{display:block;width:calc(var(--k)*clamp(150px,26vw,240px));margin:10px auto 6px;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .paused .wheel{animation-play-state:paused}
-.bigic{width:clamp(56px,9vw,90px);height:clamp(56px,9vw,90px);fill:var(--gold);display:block;margin:0 auto 8px}
+.bigic{width:calc(var(--k)*clamp(56px,9vw,90px));height:calc(var(--k)*clamp(56px,9vw,90px));fill:var(--gold);display:block;margin:0 auto 8px}
 .lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(20px,3vw,30px);color:var(--gold);letter-spacing:.5px}
-.cmd{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(34px,6.2vw,76px);line-height:1.1;margin:12px 0 18px}
+.cmd{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:calc(var(--k)*clamp(34px,6.2vw,76px));line-height:1.1;margin:calc(var(--k)*12px) 0 calc(var(--k)*18px)}
+.cmd small{display:block;font-size:max(15px,.42em);line-height:1.25;margin-top:.5em;color:var(--mute)}
 .cmd .pill{padding:0 .25em}
 .lock .lbl{color:#fff;background:var(--r);display:inline-block;padding:4px 18px;border-radius:12px}
-.ring{width:clamp(90px,14vw,130px);height:clamp(90px,14vw,130px);margin:0 auto;position:relative}
+.ring{width:calc(var(--k)*clamp(90px,14vw,130px));height:calc(var(--k)*clamp(90px,14vw,130px));margin:0 auto;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:9}
-.ring span{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(30px,5vw,44px) "Baloo 2",sans-serif}
-.eq{display:flex;gap:10px;justify-content:center;align-items:flex-end;height:120px;margin:10px 0 20px}
-.eq i{width:22px;border-radius:6px;animation:eq .5s ease-in-out infinite alternate}
-.eq i:nth-child(1){background:var(--r);animation-delay:-.2s}.eq i:nth-child(2){background:var(--b);animation-delay:-.4s}.eq i:nth-child(3){background:var(--g);animation-delay:-.1s}.eq i:nth-child(4){background:var(--y);animation-delay:-.3s}.eq i:nth-child(5){background:var(--r);animation-delay:-.5s}
-@keyframes eq{from{height:18%}to{height:100%}}
-.paused .eq i{animation-play-state:paused}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:800 calc(var(--k)*clamp(30px,5vw,44px)) "Baloo 2",sans-serif}
 .gbot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .gbot button{border:2px solid #2a6b55;background:#0f4433;color:var(--ink);border-radius:12px;padding:10px 18px;min-height:48px;font-weight:800}
+.dice{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2.5vw,28px);margin:calc(var(--k,1)*16px) 0}
+.dice figure{margin:0;font-weight:800;text-align:center;transition:opacity .3s}
+.dice figure.out{opacity:.35}
+.dice svg{display:block;width:calc(var(--k,1)*clamp(64px,13vw,130px));height:auto;margin:0 auto 6px}
+.dice .rolling svg{animation:shake .18s linear infinite alternate}
+@keyframes shake{from{transform:rotate(-9deg) translateY(-4px)}to{transform:rotate(9deg) translateY(4px)}}
+.left{font-weight:800;color:var(--gold);font-size:clamp(15px,1.8vw,20px)}
+.dlg{position:fixed;inset:0;z-index:40;background:#04190fe6;display:grid;place-items:center;padding:16px;overflow:auto;text-align:center}
+.dlg>div{background:#0f4433;border:2px solid #2a6b55;border-radius:20px;padding:26px clamp(16px,4vw,44px);max-width:640px;width:100%}
+.dlg h3{font-size:clamp(26px,4vw,40px)}
+.dlg p{margin:10px 0 0;font-size:18px;color:var(--mute)}
+.dlg .res{font:800 clamp(24px,4vw,38px)/1.15 "Baloo 2",sans-serif;color:var(--gold);min-height:1.3em}
+.dlg .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.dlg .row button{border:2px solid #2a6b55;background:var(--deep);color:var(--ink);border-radius:12px;min-height:50px;padding:8px 20px;font-weight:800}
+.dlg .row .go{background:var(--gold);border-color:var(--gold);color:#1a1300}
+@media(max-height:560px){#game .garland{display:none}#game{padding-top:8px;padding-bottom:8px}.gbot button{padding:6px 14px;min-height:44px}.tip{margin-bottom:8px}}
+@media(max-height:460px){.tip{display:none}}
 .gbot .go{background:var(--gold);border-color:var(--gold);color:#1a1300}
 </style>
-<div id="game" role="dialog" aria-label="Jogo em andamento">
+<div id="game" role="dialog" aria-label="Jogo em andamento" tabindex="-1">
 <svg class="garland" style="margin:-16px -40px 6px;width:calc(100% + 80px)" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="gp2" width="240" height="56" patternUnits="userSpaceOnUse"><path d="M0 6 Q60 26 120 6 T240 6" fill="none" stroke="#f5c518" stroke-width="2.5"/><path d="M14 12 L46 17 L30 46Z" fill="#e23b3b"/><path d="M74 17 L106 12 L90 44Z" fill="#fbf7ee"/><path d="M134 12 L166 17 L150 46Z" fill="#2fb36b"/><path d="M194 17 L226 12 L210 44Z" fill="#2f7de1"/></pattern></defs><rect width="100%" height="56" fill="url(#gp2)"/></svg>
-  <div class="gtop"><div class="gph" id="gph"></div><div class="chips" id="chips"></div></div>
+  <div class="gtop"><div class="gph" id="gph"></div><div class="left" id="chips"></div></div>
   <div class="gmid"><div id="view"></div></div>
-  <div class="gbot"><button id="pause">Pausar</button><button class="go" id="skip">Pronto, próxima</button><button id="quit">Sair</button></div>
+  <div class="gbot"><button id="pause">Pausar</button><button id="dado">Desempate no dado</button><button class="go" id="skip">Pronto, próxima</button><button id="quit">Encerrar</button></div>
 </div>
+<div class="dlg" id="dlgDado" role="dialog" aria-modal="true" aria-labelledby="dT" hidden><div>
+  <h3 id="dT">Dois querem o mesmo?</h3><p>Cada um fica de um lado da TV. O maior número leva.</p>
+  <div class="dice" id="dDice"></div><div class="res" id="dRes" aria-live="polite"></div>
+  <div class="row"><button id="dAgain">Rolar de novo</button><button class="go" id="dBack">Voltar ao jogo</button></div>
+</div></div>
+<div class="dlg" id="dlgFim" role="dialog" aria-modal="true" aria-labelledby="fT" hidden><div>
+  <h3 id="fT">Encerrar a partida?</h3><p>O jogo está pausado. Se encerrar, não dá para voltar.</p>
+  <div class="row"><button id="fSim">Sim, encerrar</button><button class="go" id="fNao">Não, continuar jogando</button></div>
+</div></div>
 
 <script>
 {
@@ -344,197 +357,235 @@ const C=[
  {k:'b',s:'azul',p:'azuis',f:'azuis',c:'#2f7de1',w:1},
  {k:'g',s:'verde',p:'verdes',f:'verdes',c:'#2fb36b',w:0},
  {k:'y',s:'amarelo',p:'amarelos',f:'amarelas',c:'#f5c518',w:0}];
-const DUR={curta:{p1:5,n2:10,m:[10,16]},normal:{p1:8,n2:16,m:[12,22]},longa:{p1:12,n2:22,m:[14,26]}};
-const T_CMD=25,T_OPEN=40,T_LOCK=15;
-let dur='normal',som='roleta';
-const SPIN=4;
-
-const P1=[
- ['Todo mundo passa o presente {pD}'],
- ['Todo mundo passa o presente {pE}'],
- ['{A} trocam de presente entre si'],
- ['Cada {a} troca de presente com um {b}',1],
- ['{A}: passem o presente para o {b} mais próximo',1],
- ['Um {a} e um {b} trocam de PULSEIRA',1],
- ['{A}: troquem de presente com quem está à sua frente'],
- ['{A} e {B}: cada um troca com alguém da outra cor',1]];
-const P2=[
- ['Cada {a} rouba o presente de um {b}',1],
- ['O {a} mais velho rouba de quem quiser (apenas de quem ainda joga)'],
- ['O {a} mais novo rouba de quem quiser (apenas de quem ainda joga)'],
- ['{A} trocam de presente entre si'],
- ['Cada {a} PODE trocar com um {b}, se quiser',1],
- ['Quem ainda está jogando passa o presente 1 para a direita (quem já travou é pulado)'],
- ['Par ou ímpar: um {a} desafia um {b}. Quem vencer escolhe se troca',1],
- ['Um {a} e um {b} trocam de PULSEIRA',1],
- ['{A}: cada um pode roubar de alguém de outra cor que ainda esteja jogando',1]];
-const SOLO=[
- ['{A} trocam de presente entre si'],
- ['O {a} mais velho rouba de outro {a}'],
- ['O {a} mais novo rouba de outro {a}'],
- ['Par ou ímpar entre dois {A}: quem vencer escolhe se troca']];
+/* Duração: arr = voltas de Arrastão (4 rodadas cada), dest = rodadas de Destino, s = segundos por Arrastão */
+const DUR={curta:{arr:1,dest:1,s:45},normal:{arr:2,dest:2,s:35},longa:{arr:3,dest:3,s:31}};
+const SPIN=4,ROLL=2000,KEY='amigo-ladrao-partida',MAX_X=4;
+const TRACOS=['quem é mais alto','quem tem o cabelo mais comprido','quem veio de mais longe','quem acordou mais cedo hoje','quem é mais novo','quem é mais velho','quem calça o maior número','quem faz aniversário mais perto do Natal','quem chegou por último na festa'];
+let dur='normal';
 
 const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pill=(c,w)=>`<span class="pill${c.w?' b':''}" style="background:${c.c}">${w}</span>`;
+const d6=()=>1+Math.floor(Math.random()*6);
+const people=()=>Math.max(8,Math.min(40,parseInt($('np').value)||22));
+const extrasOf=()=>$('extra').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,MAX_X);
 
-function plan(n){
-  const d=DUR[dur],steps=[];
-  for(let i=0;i<d.p1;i++)steps.push('c1');
-  steps.push('open');
-  const k=d.n2-2;
-  for(let i=0;i<k;i++){if(i===Math.floor(k/2))steps.push('rain');steps.push('c2')}
-  steps.push('final');
+/* dados do duelo: em empate no maior número, só os empatados rolam de novo */
+function duelRolls(){
+  const out=[];let who=[0,1,2,3];
+  for(;;){const r={};for(const i of who)r[i]=d6();out.push(r);
+    const m=Math.max(...who.map(i=>r[i]));who=who.filter(i=>r[i]===m);
+    if(who.length===1)return{rolls:out,win:who[0]}}
+}
+/* a partida inteira é sorteada antes de começar; por isso dá para retomar depois de recarregar */
+function plan(n,d0,extras){
+  const d=DUR[d0],arr=n<=12?Math.max(1,d.arr-1):d.arr;
+  let blocks=[],prev=[];
+  for(let v=0;v<arr;v++){
+    let c,p;do{c=shuf([0,1,2,3]);p=c.map((a,i)=>[a,c[(i+1)%4]])}while(p.some(x=>prev.includes(x.join())));
+    prev=p.map(x=>x.join());
+    blocks.push(...shuf(p).map(([a,b])=>[{t:'arr',a,b,secs:d.s,spin:1,steal:1}]));
+  }
+  const other=[],tr=shuf(TRACOS);
+  for(let i=0;i<d.dest;i++){const q=tr[i];
+    other.push([{t:'destq',q,secs:15,spin:1},...shuf([0,1,2,3]).map((c,k)=>({t:'dest',q,c,k,secs:12,steal:k===3?1:0}))]);}
+  other.push([{t:'duel',secs:20,spin:1},{t:'roll',...duelRolls(),secs:25,steal:1}]);
+  other.push([{t:'roda',secs:30,spin:1}]);
+  for(const x of extras)other.push([{t:'x',x,secs:35,spin:1}]);
+  const seq=blocks.slice();
+  for(const o of shuf(other))seq.splice(1+Math.floor(Math.random()*seq.length),0,o);
+  seq.splice(Math.ceil(seq.length*.65),0,[{t:'vento',secs:25}]);
+  const p=shuf([0,1,2,3]);
+  const acts=[
+    [[{t:'passa',lado:rnd(['direita','esquerda']),casas:rnd([1,2,3]),secs:30,spin:1}],[{t:'troca',p,secs:30,spin:1}]],
+    [[{t:'open',secs:40}]],seq,
+    shuf([0,1,2,3]).map((c,k)=>[{t:'final',c,k,secs:30,spin:1,steal:1}])];
+  const steps=[];
+  acts.forEach((rs,a)=>rs.forEach((r,i)=>r.forEach(st=>steps.push({...st,act:a+1,r:i+1,of:rs.length}))));
   return steps;
 }
+const secsOf=st=>st.reduce((t,x)=>t+x.secs+(x.spin?SPIN:0)+(x.t==='roll'?x.rolls.length*ROLL/1000:0),0);
 function renderSetup(){
-  let n=Math.max(8,Math.min(40,parseInt($('np').value)||22));
-  const base=Math.floor(n/4),rem=n%4;
+  const n=people(),base=Math.floor(n/4),rem=n%4;
   $('dist').innerHTML=C.map((c,i)=>`<div style="background:${c.c};color:${c.w?'#fff':'#1a1a1a'}"><b>${base+(i<rem?1:0)}</b>${c.f}</div>`).join('');
-  const d=DUR[dur],m=som==='roleta'?SPIN:(d.m[0]+d.m[1])/2,s=plan(n);
-  let sec=0;for(const t of s)sec+=(t==='open'?0:m)+(t==='open'?T_OPEN:t==='final'?60:T_CMD);
-  $('est').textContent=`cerca de ${Math.round(sec/60)} min`;
-  $('cap').textContent=s.filter(t=>t==='c2').length+' ordens';
+  const p=plan(n,dur,extrasOf());
+  $('est').textContent=`cerca de ${Math.round(secsOf(p)/60)} min`;
+  $('resumo').textContent=`${p.filter(x=>x.steal).length} rodadas de roubo, contando o Grande Roubo.`;
 }
-$('minus').onclick=()=>{$('np').value=Math.max(8,(parseInt($('np').value)||22)-1);renderSetup()};
-$('plus').onclick=()=>{$('np').value=Math.min(40,(parseInt($('np').value)||22)+1);renderSetup()};
-$('np').oninput=renderSetup;
+$('minus').onclick=()=>{$('np').value=Math.max(8,people()-1);renderSetup()};
+$('plus').onclick=()=>{$('np').value=Math.min(40,people()+1);renderSetup()};
+$('np').oninput=renderSetup;$('np').onchange=()=>{$('np').value=people();renderSetup()};
+$('extra').oninput=renderSetup;
 $('dur').onclick=e=>{const b=e.target.closest('button');if(!b)return;dur=b.dataset.d;for(const x of $('dur').children)x.setAttribute('aria-pressed',x===b);renderSetup()};
 renderSetup();
 
-/* ---------- audio ---------- */
-let ctx=null,mGain=null,schedT=null,nt=0,mi=0,pos=0;
-const NF={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99};
-const MEL='E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2 E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1 F1 F1 E1 E1 E.5 E.5 G1 G1 F1 D1 C4'.split(' ').map(t=>[t[0],parseFloat(t.slice(1))]);
-const BEAT=0.26;
-function tone(f,t,d,type,v,dest){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g).connect(dest||ctx.destination);o.start(t);o.stop(t+d+0.05)}
-function musicOn(){
-  if(!ctx)return;musicOff(true);
-  mGain=ctx.createGain();mGain.gain.value=1;mGain.connect(ctx.destination);
-  nt=ctx.currentTime+0.05;mi=Math.floor(Math.random()*4)*13%MEL.length;pos=0;
-  schedT=setInterval(()=>{while(nt<ctx.currentTime+0.2){const[n,b]=MEL[mi];tone(NF[n],nt,b*BEAT*0.9,'square',0.05,mGain);tone(NF[n]*2,nt,0.08,'triangle',0.02,mGain);
-    if(Number.isInteger(pos)){tone(pos%2?98:130.81,nt,BEAT*0.8,'triangle',0.16,mGain);tone(4000+Math.random()*2000,nt+BEAT/2,0.03,'square',0.006,mGain)}
-    pos+=b;nt+=b*BEAT;mi=(mi+1)%MEL.length}},30);
-}
-function musicOff(quiet){
-  if(schedT){clearInterval(schedT);schedT=null}
-  if(mGain){try{mGain.gain.setValueAtTime(0,ctx.currentTime);mGain.disconnect()}catch(e){}mGain=null;
-    if(!quiet){const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='sawtooth';o.frequency.setValueAtTime(700,t);o.frequency.exponentialRampToValueAtTime(60,t+0.4);g.gain.setValueAtTime(0.12,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.45);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+0.5)}}
-}
+/* ---------- som ---------- */
+let ctx=null;
+function audioOn(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){ctx=null}}
+function tone(f,t,d,type,v){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d+0.05)}
 const beep=f=>{if(ctx)tone(f,ctx.currentTime,0.18,'sine',0.25)};
+const tick1=()=>{if(ctx)tone(1200,ctx.currentTime,0.04,'square',0.08)};
 const bells=()=>{if(!ctx)return;const t=ctx.currentTime;[784,988,1175,1568].forEach((f,i)=>tone(f,t+i*0.12,0.9,'sine',0.18))};
+const whoosh=()=>{if(!ctx)return;const t=ctx.currentTime,b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+  const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(250,t);f.frequency.linearRampToValueAtTime(1400,t+.9);f.frequency.linearRampToValueAtTime(200,t+2);
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(.5,t+.8);g.gain.linearRampToValueAtTime(0.0001,t+2);s.connect(f).connect(g).connect(ctx.destination);s.start(t)};
 
-/* ---------- game ---------- */
-let S=null,tick=null;
-function active(){return C.filter(c=>!S.locked.has(c.k))}
-function chips(){
-  $('chips').innerHTML=C.map(c=>`<span class="chip${S.locked.has(c.k)?' off':''}" style="background:${c.c};color:${c.w?'#fff':'#1a1a1a'}">${c.s}${S.locked.has(c.k)?' · travado':''}</span>`).join('');
-  const n1=S.openAt-1,n2=S.steps.length-S.openAt;
-  $('gph').innerHTML=S.i<S.openAt?`<b>FASE 1 · Rodada ${S.i}/${n1}</b><small>presentes fechados</small>`
-    :S.i===S.openAt?'<b>FASE 2 · Abram os presentes!</b><small>a seguir: rodadas de roubo</small>'
-    :`<b>FASE 2 · Rodada ${S.i-S.openAt}/${n2}</b><small>vale roubar · no fim tem Roubo final</small>`;
+/* ---------- tela acesa e partida salva ---------- */
+let lock=null;
+async function awake(){try{if(S&&!document.hidden&&navigator.wakeLock&&(!lock||lock.released))lock=await navigator.wakeLock.request('screen')}catch(e){}}
+const sleepOk=()=>{try{lock&&lock.release()}catch(e){}lock=null};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:2,at:Date.now(),i:S.i,steps:S.steps}))}catch(e){}};
+const forget=()=>{try{localStorage.removeItem(KEY)}catch(e){}$('resume').hidden=true};
+function saved(){try{const g=JSON.parse(localStorage.getItem(KEY));return g&&g.v===2&&g.steps[g.i]&&Date.now()-g.at<12*36e5?g:null}catch(e){return null}}
+const ATOS=['','Embaralha','Vitrine','Ladrões à solta','Grande Roubo'];
+function offerResume(){const g=saved();$('resume').hidden=!g;if(g){const x=g.steps[g.i];$('resTxt').textContent=`Há uma partida em andamento: Ato ${x.act}, rodada ${x.r} de ${x.of}.`}}
+
+/* ---------- dado ---------- */
+const PIPS={1:[[50,50]],2:[[28,28],[72,72]],3:[[28,28],[50,50],[72,72]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[28,28],[72,28],[50,50],[28,72],[72,72]],6:[[28,25],[72,25],[28,50],[72,50],[28,75],[72,75]]};
+const die=(v,bg,ink)=>`<svg viewBox="0 0 100 100" role="img" aria-label="${v}"><rect x="4" y="4" width="92" height="92" rx="20" fill="${bg}" stroke="#fbf7ee" stroke-width="4"/>${PIPS[v].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${ink}"/>`).join('')}</svg>`;
+
+/* ---------- jogo ---------- */
+let S=null,timer=null,lastT=0,lastSkip=0;
+const TIP='<ul class="tip"><li><b>Roubar</b> = pegar o presente de alguém e deixar o seu no lugar.</li><li>Só o <b>presente roubado</b> ganha 1 prendedor. Com <b>2</b>, trava.</li><li>Cada pessoa só é roubada <b>1 vez por rodada</b>. Já foi? Diga <b>"já fui!"</b></li></ul>';
+const cur=()=>S.steps[S.i];
+function head(){
+  const x=cur(),left=S.steps.slice(S.i).filter(y=>y.steal).length;
+  $('gph').innerHTML=`<b>ATO ${x.act} · ${ATOS[x.act]}</b><small>${x.act===2?'todo mundo abre junto':x.act===4?`cor ${x.r} de 4`:`rodada ${x.r} de ${x.of}`}</small>`;
+  $('chips').textContent=left===1?'Último roubo!':`Faltam ${left} roubos`;
 }
-function fill(tpl){
-  const act=active(),A=rnd(act),rest=act.filter(c=>c!==A),B=rest.length?rnd(rest):A;
-  const pass=d=>rnd([`para o vizinho da ${d}`,`2 pessoas para a ${d}<br><small style="font-size:.5em">(pula o vizinho e entrega para o seguinte)</small>`,`3 pessoas para a ${d}<br><small style="font-size:.5em">(pula 2 pessoas)</small>`]);
-  return esc(tpl).replace('{pD}',pass('DIREITA')).replace('{pE}',pass('ESQUERDA'))
-   .replace(/\{A\}/g,pill(A,A.p)).replace(/\{a\}/g,pill(A,A.s))
-   .replace(/\{B\}/g,pill(B,B.p)).replace(/\{b\}/g,pill(B,B.s));
+function face(x){
+  const c=C[x.c],a=C[x.a],b=C[x.b];
+  switch(x.t){
+    case'passa':return['Presentes fechados',`Todo mundo passa o presente ${x.casas===1?`para o vizinho da ${x.lado.toUpperCase()}`:`${x.casas} pessoas para a ${x.lado.toUpperCase()}`}${x.casas>1?`<small>${x.casas===2?'Pula o vizinho e entrega para o seguinte.':'Pula 2 pessoas e entrega para a terceira.'}</small>`:''}`];
+    case'troca':{const q=x.p.map(i=>C[i]);return['Presentes fechados',`${pill(q[0],q[0].p)} trocam com ${pill(q[1],q[1].p)}<br>${pill(q[2],q[2].p)} trocam com ${pill(q[3],q[3].p)}<small>Sobrou sem par? Fica com o seu.</small>`]}
+    case'open':return['Vitrine','Abram os presentes!<small>Todo mundo junto. Depois levante o seu e escolha o que você quer roubar.</small>','i-gift'];
+    case'arr':return['Arrastão!',`Cada ${pill(a,a.s)} rouba de um ${pill(b,b.s)}<small>Sobrou sem alvo? Rouba de qualquer outra cor. Não quer roubar? Fica com o seu.</small>`,,1];
+    case'destq':return['Destino!',`Em cada cor, ${esc(x.q)}?<small>Uma pessoa por cor, entre quem não está travado. A TV já vai chamar uma por vez.</small>`];
+    case'dest':return[`Destino · ${x.k+1} de 4`,`${pill(c,c.s)}, sua vez!<small>Entre os ${c.p}, ${esc(x.q)} rouba de quem quiser. Não vale roubar de quem acabou de roubar.</small>`,,1];
+    case'duel':return['Duelo no dado!','Cada cor manda um campeão<small>Só vale quem não está travado. O maior número rouba de quem quiser.</small>'];
+    case'roda':return['Roda!','Os presentes destravados andam 1 casa para a DIREITA<small>Quem está travado é pulado. Ninguém ganha prendedor.</small>'];
+    case'vento':return['Pé de vento!','Tirem <b style="color:var(--gold)">1 prendedor</b> de cada presente<small>Quem estava travado voltou para o jogo. Presente sem prendedor fica como está.</small>','i-star'];
+    case'x':return['Ordem da família!',esc(x.x),,1];
+    case'final':return[`Grande Roubo · ${x.k+1} de 4`,`${pill(c,c.p)}: última chance!<small>Cada um pode fazer 1 roubo, de qualquer outra cor. Travado continua protegido.</small>`,,1];
+  }
 }
-function pick(list){
-  const ok=list.filter(t=>(!t[1]||active().length>1)&&t[0]!==S.last);
-  const t=rnd(ok);S.last=t[0];return fill(t[0]);
+const ring=s=>`<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="#ffffff22"/><circle id="arc" cx="50" cy="50" r="44" stroke="#f5c518" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><span id="sec">${s}</span></div>`;
+/* encolhe o conteúdo até caber entre o topo e os botões */
+function fit(){
+  if(!S)return;const m=document.querySelector('.gmid'),v=$('view');
+  for(let k=1;k>=.3;k-=.05){m.style.setProperty('--k',k);if(v.offsetHeight<=m.clientHeight-8&&v.scrollWidth<=v.clientWidth+1)break}
+}
+window.addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+function draw(html,btn){$('view').innerHTML=html;$('skip').textContent=btn;fit()}
+function run(){
+  save();head();const x=cur();
+  if(x.spin)spin();else if(x.t==='roll')roll();else card();
 }
 function card(){
-  const st=S.steps[S.i-1];let lbl='Ordem!',html,secs=T_CMD,cls='';
-  if(st==='c1')html=pick(P1);
-  else if(st==='open'){lbl='Atenção, pessoal!';html='<span class="xmas" style="font-size:1.5em;color:var(--gold)">FASE 2</span><br>Abram os presentes!<br><small style="font-size:.45em">Todo mundo ao mesmo tempo. A partir de agora, vale roubar!</small>';secs=T_OPEN}
-  else if(st==='x'){html=esc(S.extras.shift()||'Ninguém troca! Segura firme o que tem')}
-  else if(st==='c2')html=pick(active().length>1?P2:SOLO);
-  else if(st==='rain'){bells();lbl='Chuva de prendedores!';html='Todo mundo coloca <b style="color:var(--gold)">+1 prendedor</b> no presente que está segurando<br><small style="font-size:.45em">Quem já tinha 1 chegou a 2 e travou. A partir de agora, cada roubo pesa mais!</small>'}
-  else if(st==='final'){bells();lbl='Roubo final!';html='Quem quiser pode fazer <b style="color:var(--gold)">UMA</b> última troca com um presente que ainda não travou<br><small style="font-size:.45em">Acabou o tempo, acabou o jogo.</small>';secs=60}
-  else if(st==='last'){const A=active()[0];lbl='Última chance!';html=`${pill(A,A.p)}: cada um pode fazer UMA troca com outro ${pill(A,A.s)}`;secs=30}
-  else if(st==='lock'){
-    const k=S.order[S.locks++],c=C.find(x=>x.k===k);S.locked.add(k);bells();cls='lock';secs=T_LOCK;lbl='Cadeado!';
-    const fim=S.locked.size===4;
-    html=`Todos os ${pill(c,c.p)} TRAVAM o presente que estão segurando.<br><small style="font-size:.5em">${fim?'Todo mundo travou. Fim de jogo!':'Podem comemorar: o presente é de vocês e vocês saíram do jogo.'}</small>`;
-  }
-  chips();
-  S.mode='card';S.total=secs*1000;S.left=S.total;
-  const tip=(st==='c2'||st==='x'||st==='final')?'<ul class="tip"><li><b>Roubar</b> = pegar o presente de alguém e entregar o seu no lugar.</li><li>Presente que mudou de mão ganha <b>1 prendedor</b>.</li><li>Presente com <b>2 prendedores</b> está travado e não pode mais ser roubado.</li></ul>':'';
-  $('view').innerHTML=`<div class="${cls}">${cls?'<svg class="bigic"><use href="#i-lock"/></svg>':st==='open'?'<svg class="bigic"><use href="#i-gift"/></svg>':''}<div class="lbl">${lbl}</div><div class="cmd">${html}</div>${tip}<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="#ffffff22"/><circle id="arc" cx="50" cy="50" r="44" stroke="#f5c518" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><span id="sec">${secs}</span></div></div>`;
-  $('skip').textContent='Pronto, próxima';
+  const x=cur();
+  S.mode='card';S.total=S.left=x.secs*1000;
+  if(x.t==='roll')return draw(`<div>${duelHtml(x.rolls.length-1,1)}<div class="cmd" style="font-size:calc(var(--k)*clamp(28px,4.6vw,58px))">${pill(C[x.win],C[x.win].s)} venceu!<small>O campeão rouba de quem quiser. O presente roubado ganha 1 prendedor.</small></div>${ring(x.secs)}</div>`,'Pronto, próxima');
+  const[lbl,html,ic,tip]=face(x);
+  if(x.t==='vento')whoosh();else if(x.t==='open'||x.t==='final')bells();
+  draw(`<div>${ic?`<svg class="bigic"><use href="#${ic}"/></svg>`:''}<div class="lbl">${lbl}</div><div class="cmd">${html}</div>${tip?TIP:''}${ring(x.secs)}</div>`,'Pronto, próxima');
 }
-function music(){
-  if(S.som==='roleta'){
-    S.mode='spin';S.left=SPIN*1000;S.sp=0;chips();
-    $('view').innerHTML=`<div><div class="lbl">Girando a roleta…</div><svg class="wheel" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50V2A48 48 0 0 1 98 50z" fill="#e23b3b"/><path d="M50 50h48A48 48 0 0 1 50 98z" fill="#2f7de1"/><path d="M50 50v48A48 48 0 0 1 2 50z" fill="#2fb36b"/><path d="M50 50H2A48 48 0 0 1 50 2z" fill="#f5c518"/><circle cx="50" cy="50" r="48" fill="none" stroke="#fbf7ee" stroke-width="3"/><circle cx="50" cy="50" r="12" fill="#fbf7ee"/><path d="M50 41l2.6 5.5 6 .7-4.4 4.1 1.1 5.9L50 54.3l-5.3 2.9 1.1-5.9-4.4-4.1 6-.7z" fill="#e23b3b"/></svg><div class="cmd" id="spinc" style="font-size:clamp(40px,8vw,96px);margin-top:4px"></div></div>`;
-    $('skip').textContent='Parar a roleta';spinStep();return;
-  }
-  const d=DUR[S.dur];S.mode='music';S.left=(d.m[0]+Math.random()*(d.m[1]-d.m[0]))*1000;
-  chips();
-  $('view').innerHTML=`<div><div class="lbl">Música!</div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="cmd" style="font-size:clamp(24px,4vw,40px)">Dança aí. Quando parar, vem a ordem.</div></div>`;
-  $('skip').textContent='Parar a música';
-  if(!S.paused)musicOn();
+function spin(){
+  S.mode='spin';S.left=SPIN*1000;S.sp=0;S.nextSp=0;
+  draw(`<div><div class="lbl">Girando a roleta…</div><svg class="wheel" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50V2A48 48 0 0 1 98 50z" fill="#e23b3b"/><path d="M50 50h48A48 48 0 0 1 50 98z" fill="#2f7de1"/><path d="M50 50v48A48 48 0 0 1 2 50z" fill="#2fb36b"/><path d="M50 50H2A48 48 0 0 1 50 2z" fill="#f5c518"/><circle cx="50" cy="50" r="48" fill="none" stroke="#fbf7ee" stroke-width="3"/><circle cx="50" cy="50" r="12" fill="#fbf7ee"/><path d="M50 41l2.6 5.5 6 .7-4.4 4.1 1.1 5.9L50 54.3l-5.3 2.9 1.1-5.9-4.4-4.1 6-.7z" fill="#e23b3b"/></svg><div class="cmd" id="spinc">${pill(C[0],C[0].p)}</div></div>`,'Parar a roleta');
 }
-function spinStep(){
-  const c=C[S.sp++%4],el=$('spinc');
-  if(el)el.innerHTML=pill(c,S.sp%3===0?'todo mundo':c.p);
-  if(ctx)tone(1200,ctx.currentTime,0.04,'square',0.08);
+function spinStep(){const c=C[S.sp++%4],el=$('spinc');if(el)el.innerHTML=pill(c,c.p);tick1()}
+/* mostra a rolagem k; cor que já caiu fica apagada com o último número */
+function duelHtml(k,done){
+  const x=cur(),now=x.rolls[k];
+  return`<div class="lbl">${done?'Duelo no dado!':k?'Empate! Rola de novo…':'Rolando os dados…'}</div><div class="dice">${C.map((c,i)=>{const inn=i in now;let v=now[i];for(let j=k;v===undefined;j--)v=x.rolls[j][i];
+    return`<figure class="${done?(i===x.win?'':'out'):inn?'rolling':'out'}" data-i="${i}">${die(inn&&!done?d6():v,c.c,c.w?'#fff':'#1a1a1a')}<figcaption>${c.s}</figcaption></figure>`}).join('')}</div>`;
 }
-function next(){
-  if(S.i>=S.steps.length)return end();
-  S.i++;if(S.steps[S.i-1]==='open'){bells();card()}else music();
+function roll(){S.mode='roll';S.k=-1;S.fr=0;S.left=cur().rolls.length*ROLL;S.total=S.left;rollStep()}
+function rollStep(){
+  const x=cur(),el=S.total-S.left,k=Math.min(x.rolls.length-1,Math.floor(el/ROLL)),t=el-k*ROLL;
+  if(k!==S.k){S.k=k;S.stop=false;draw(`<div>${duelHtml(k)}</div>`,'Ver resultado')}
+  if(S.stop)return;const stop=t>=1300;if(!stop&&el-S.fr<120&&el)return;S.fr=el;S.stop=stop;
+  for(const f of $('view').querySelectorAll('.rolling')){const c=C[f.dataset.i];f.querySelector('svg').outerHTML=die(stop?x.rolls[k][f.dataset.i]:d6(),c.c,c.w?'#fff':'#1a1a1a');if(stop)f.classList.remove('rolling')}
+  stop?beep(660):tick1();
 }
+function next(){if(S.i>=S.steps.length-1)return end();S.i++;run()}
 function end(){
-  musicOff(true);S.mode='end';bells();
-  $('gph').textContent='Fim de jogo';
-  $('view').innerHTML=`<div><svg class="bigic" style="width:120px;height:120px"><use href="#i-tree"/></svg><div class="lbl">Fim de jogo</div><div class="cmd"><span class="xmas" style="font-size:1.3em">Feliz Natal!</span><br>Cada um leva o presente que está segurando.</div></div>`;
-  $('skip').textContent='Fechar';
+  S.mode='end';forget();sleepOk();bells();
+  $('gph').innerHTML='<b>Fim de jogo</b>';$('chips').textContent='';$('pause').hidden=$('dado').hidden=$('quit').hidden=true;
+  draw('<div><svg class="bigic"><use href="#i-tree"/></svg><div class="cmd"><span class="xmas" style="font-size:1.3em">Feliz Natal!</span><small>Cada um leva o presente que está segurando.</small></div></div>','Fechar');
 }
 function loop(){
-  if(!S||S.paused||S.mode==='end')return;
-  S.left-=100;
+  const now=performance.now(),dt=Math.min(1000,now-lastT);lastT=now;
+  if(!S||S.paused||S.hold||S.mode==='end')return;
+  const before=S.left;S.left-=dt;
   if(S.mode==='card'){
-    const s=Math.ceil(S.left/1000),el=$('sec'),arc=$('arc');
-    if(el)el.textContent=Math.max(0,s);
+    const s=Math.max(0,Math.ceil(S.left/1000)),el=$('sec'),arc=$('arc');
+    if(el)el.textContent=s;
     if(arc)arc.setAttribute('stroke-dashoffset',276.5*(1-Math.max(0,S.left)/S.total));
-    if(S.left>0&&S.left<=3000&&S.left%1000===0)beep(880);
-    if(S.left<=0){beep(440);if(S.locked.size===4)end();else next()}
+    if(s>0&&s<=3&&s!==Math.ceil(before/1000))beep(880);
+    if(S.left<=0){beep(440);next()}
   }else if(S.mode==='spin'){
-    const el=SPIN*1000-S.left,gap=el<1800?100:el<3000?200:400;
-    if(el%gap===0)spinStep();
+    const el=SPIN*1000-S.left;
+    if(el>=S.nextSp){spinStep();S.nextSp=el+(el<1800?100:el<3000?200:400)}
     if(S.left<=0)card();
-  }else if(S.left<=0){musicOff();card()}
+  }else if(S.mode==='roll'){if(S.left<=0)card();else rollStep()}
 }
-$('start').onclick=()=>{
-  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){ctx=null}
-  const n=parseInt($('np').value)||22,steps=plan(n);
-  const extras=shuf($('extra').value.split('\n').map(s=>s.trim()).filter(Boolean));
-  const c2=steps.map((t,i)=>t==='c2'?i:-1).filter(i=>i>=0);
-  shuf(c2).slice(0,extras.length).forEach(i=>steps[i]='x');
-  S={steps,i:0,openAt:steps.indexOf('open')+1,order:shuf(C.map(c=>c.k)),locks:0,locked:new Set(),extras,dur,som,paused:false,mode:'',last:''};
-  $('game').classList.add('on');$('pause').textContent='Pausar';$('game').classList.remove('paused');
-  try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}
-  clearInterval(tick);tick=setInterval(loop,100);
-  next();
-};
-$('pause').onclick=()=>{
-  if(!S||S.mode==='end')return;S.paused=!S.paused;
-  $('pause').textContent=S.paused?'Continuar':'Pausar';$('game').classList.toggle('paused',S.paused);
-  if(S.mode==='music'){S.paused?musicOff(true):musicOn()}
-};
+const BEHIND=()=>document.querySelectorAll('header.hero,.tabs,.tabp,.resume');
+function play(steps,i){
+  audioOn();S={steps,i,paused:false,hold:false,mode:''};
+  $('game').classList.add('on');setPause(false);
+  $('pause').hidden=$('dado').hidden=$('quit').hidden=false;
+  BEHIND().forEach(e=>e.inert=true);document.body.style.overflow='hidden';
+  if(document.activeElement)document.activeElement.blur();$('game').focus({preventScroll:true});
+  try{document.documentElement.requestFullscreen?.().then(fit).catch(()=>{})}catch(e){}
+  awake();clearInterval(timer);lastT=performance.now();lastSkip=lastT;timer=setInterval(loop,100);
+  run();
+}
+$('start').onclick=()=>{if(!S)play(plan(people(),dur,extrasOf()),0)};
+$('resGo').onclick=()=>{const g=saved();if(g&&!S)play(g.steps,g.i)};
+$('resNo').onclick=forget;
+function setPause(p){S.paused=p;$('pause').textContent=p?'Continuar':'Pausar';$('game').classList.toggle('paused',p)}
+$('pause').onclick=()=>{if(S&&S.mode!=='end')setPause(!S.paused)};
 $('skip').onclick=()=>{
-  if(!S)return;
+  if(!S)return;const t=performance.now();if(t-lastSkip<500)return;lastSkip=t; /* toque duplo não pula ordem */
   if(S.mode==='end')return quit();
-  if(S.mode==='music'){musicOff();card()}
-  else if(S.mode==='spin')card();
-  else{if(S.locked.size===4)end();else next()}
+  if(S.paused)setPause(false);
+  if(S.mode==='card')next();else card();
 };
-function quit(){musicOff(true);clearInterval(tick);S=null;$('game').classList.remove('on');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
-$('quit').onclick=quit;
-document.addEventListener('keydown',e=>{if(!S)return;if(e.key===' '){e.preventDefault();$('pause').click()}else if(e.key==='Enter'||e.key==='ArrowRight')$('skip').click();else if(e.key==='Escape')quit()});
+function quit(){clearInterval(timer);S=null;sleepOk();forget();$('game').classList.remove('on');BEHIND().forEach(e=>e.inert=false);document.body.style.overflow='';try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+
+/* ---------- janelas: encerrar e desempate ---------- */
+let dlg=null,dt1=null;
+function openDlg(id,foco){if(!S||dlg||S.mode==='end')return false;dlg=id;S.hold=true;$(id).hidden=false;$('game').inert=true;$(foco).focus();return true}
+function closeDlg(){if(!dlg)return;clearInterval(dt1);$(dlg).hidden=true;dlg=null;$('game').inert=false;if(S){S.hold=false;lastSkip=performance.now();$('game').focus({preventScroll:true})}}
+$('quit').onclick=()=>openDlg('dlgFim','fNao');
+$('fNao').onclick=closeDlg;
+$('fSim').onclick=()=>{closeDlg();quit()};
+function dispute(){
+  clearInterval(dt1);let k=0;$('dAgain').disabled=true;$('dRes').textContent='Rolando…';
+  const show=(a,b,cls='',w=-1)=>$('dDice').innerHTML=[a,b].map((v,i)=>`<figure class="${cls}${w>=0&&w!==i?' out':''}">${die(v,'#fbf7ee','#0d3b2c')}<figcaption>${i?'Direita':'Esquerda'}</figcaption></figure>`).join('');
+  dt1=setInterval(()=>{
+    const a=d6(),b=d6();
+    if(++k<13){show(a,b,'rolling');tick1();return}
+    if(a===b){show(a,b);$('dRes').textContent='Empate! Rolando de novo…';k=-8;return}
+    clearInterval(dt1);show(a,b,'',a>b?0:1);$('dRes').textContent=a>b?'Esquerda leva!':'Direita leva!';$('dAgain').disabled=false;beep(880);
+  },110);
+}
+$('dado').onclick=()=>{if(openDlg('dlgDado','dBack'))dispute()};
+$('dAgain').onclick=dispute;$('dBack').onclick=closeDlg;
+
+document.addEventListener('visibilitychange',()=>{if(!S||S.mode==='end')return;if(document.hidden)setPause(true);else awake()});
+/* clique com mouse ou toque não deixa o foco preso no botão, para o Enter do controle sempre avançar */
+document.querySelector('.gbot').addEventListener('click',e=>{if(e.detail&&S&&!dlg)$('game').focus({preventScroll:true})});
+document.addEventListener('keydown',e=>{
+  if(!S)return;
+  if(dlg){if(e.key==='Escape'){e.preventDefault();closeDlg()}return}
+  const onBtn=e.target.closest&&e.target.closest('.gbot button');
+  if(e.key==='Escape'){e.preventDefault();if(S.mode==='end')quit();else $('quit').click()}
+  else if(e.key==='ArrowRight'){e.preventDefault();if(!e.repeat)$('skip').click()}
+  else if((e.key==='Enter'||e.key===' ')&&!onBtn){e.preventDefault();if(!e.repeat)$(e.key==='Enter'?'skip':'pause').click()}
+});
 /* ---------- tabs ---------- */
 const TABS=['tutorial','como','jogar'];
 function showTab(id){
@@ -547,7 +598,7 @@ document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');i
 $('goPlay').onclick=()=>{showTab('jogar');$('jogar').scrollIntoView({behavior:'smooth'})};
 window.addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
 let h0='';try{h0=location.hash.slice(1)}catch(e){}
-showTab(h0);
+showTab(h0);offerResume();
 
 /* ---------- tutorial drawings ---------- */
 const CO={r:'#e23b3b',b:'#2f7de1',g:'#2fb36b',y:'#f5c518'};
@@ -563,23 +614,24 @@ const G=(x,pins,o={})=>{let s=`<g><rect x="${x-17}" y="166" width="34" height="2
 const AR=(d,o={})=>`<path d="${d}" fill="none" stroke="${o.c||'#f5c518'}" stroke-width="3"${o.dash?' stroke-dasharray="7 6"':''} marker-end="url(#ah)"/>`;
 const TX=(x,y,s,cls='h')=>`<text x="${x}" y="${y}" text-anchor="middle" class="${cls}">${s}</text>`;
 const DEF=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f5c518"/></marker></defs>`;
+const DD=(x,y,v,c,ink)=>`<svg x="${x}" y="${y}" width="56" height="56" viewBox="0 0 100 100" style="background:none">${die(v,c,ink).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
 const SL=[
- ['Começo','Todo mundo de fita e presente','Cada jogador sorteia uma fita colorida, que será o seu time, e pega um presente embrulhado.',
+ ['Começo','Todo mundo de fita e presente','Cada jogador sorteia uma fita colorida, que é o seu time, e pega um presente embrulhado.',
   ()=>TX(200,40,'Cada um: 1 fita + 1 presente fechado')+['r','b','g','y'].map((c,i)=>P(60+i*93,c)+G(60+i*93,0,{q:1})).join('')],
- ['Rodada','A roleta dita a ordem','A TV gira a roleta e lança um desafio. Quem for da cor sorteada precisa cumprir antes de o tempo acabar.',
-  ()=>`<rect x="50" y="34" width="300" height="150" rx="16" fill="#0f4433" stroke="#f5c518" stroke-width="2"/>`+TX(200,70,'ORDEM!')+`<text x="200" y="112" text-anchor="middle" style="font:800 21px Nunito,sans-serif;fill:#fbf7ee">Cada <tspan fill="#ff6b6b">VERMELHO</tspan> rouba</text><text x="200" y="140" text-anchor="middle" style="font:800 21px Nunito,sans-serif;fill:#fbf7ee">de um <tspan fill="#4fd38a">VERDE</tspan></text><circle cx="200" cy="200" r="18" fill="none" stroke="#f5c518" stroke-width="4"/>`+TX(200,206,'25','t')],
- ['Fase 2','Roubar é trocar na marra','Na Fase 2, saiu "vermelho rouba de um verde". O vermelho pega o presente do verde e entrega o seu no lugar. Ninguém fica de mãos vazias, e os dois presentes ganham 1 prendedor.',
-  ()=>DEF+P(110,'r',{l:'vermelho'})+G(110,1,{hl:1})+P(290,'g',{l:'verde'})+G(290,1,{hl:1})+AR('M268 150 Q200 80 140 146')+AR('M140 120 Q200 40 262 118')+TX(200,30,'+1 prendedor em cada')],
- ['Fase 2','2 prendedores = TRAVOU','Na rodada seguinte, o azul roubou esse mesmo presente do vermelho e deu o dele em troca. O presente roubado chegou a 2 prendedores e travou: agora é do azul para sempre.',
-  ()=>DEF+P(110,'r',{l:'vermelho'})+G(110,1)+P(290,'b',{l:'azul'})+G(290,2,{lock:1,hl:1})+AR('M132 146 Q200 80 262 146')+TX(200,50,'2 prendedores = TRAVOU')],
- ['Terminou','Quem travou vira plateia','Garantiu um presente travado? Você já fechou o jogo. Ninguém pode mais roubar de você e as ordens não te afetam mais.',
-  ()=>DEF+P(90,'r')+P(190,'g')+P(320,'b',{l:'terminou'})+G(320,2,{lock:1})+AR('M105 128 Q200 60 290 124',{dash:1})+`<path d="M186 76 l24 24 M210 76 l-24 24" stroke="#ff4d4d" stroke-width="6" stroke-linecap="round"/>`+TX(200,40,'Não pode roubar!')],
- ['Chuva','Chuva de prendedores','No meio da Fase 2, a TV manda todo mundo colocar +1 prendedor no presente. Quem tinha 1 chega a 2 e trava; quem tinha 0 fica com 1 e ainda pode ser roubado uma vez.',
-  ()=>TX(200,40,'+1 prendedor para todo mundo!')+P(90,'y',{l:'tinha 0'})+G(90,1,{hl:1})+P(200,'r',{l:'tinha 1: travou'})+G(200,2,{lock:1,hl:1})+P(310,'b',{l:'tinha 0'})+G(310,1,{hl:1})],
- ['Passar','O presente pula quem já saiu','Quando a ordem mandar passar o presente para o lado, ele pula quem já terminou o jogo e vai direto para o próximo participante ativo.',
-  ()=>DEF+P(45,'r')+G(45,1)+P(125,'b',{out:1,l:'terminou'})+P(205,'g')+P(285,'y',{out:1,l:'terminou'})+P(365,'r')+AR('M60 140 Q125 60 188 134')+TX(125,72,'pula!','t')],
- ['Fim','Roubo final e fim','Na última rodada vem o Roubo final: quem quiser faz uma última troca com um presente que ainda não travou. Depois disso, cada um vai para casa com o presente que está segurando.',
-  ()=>TX(200,44,'ROUBO FINAL e... Feliz Natal!')+['r','b','g','y'].map((c,i)=>P(60+i*93,c)+G(60+i*93,i%3,{lock:i%3===2})).join('')]];
+ ['Embaralha e Vitrine','Duas trocas e abre tudo','São só 2 rodadas com os presentes fechados. Depois todo mundo abre junto e levanta o seu, para cada um escolher o que quer roubar.',
+  ()=>DEF+TX(200,40,'Passa, troca e... abre!')+['r','b','g','y'].map((c,i)=>P(60+i*93,c)+G(60+i*93,0)).join('')+AR('M72 116 Q106 78 142 112')+AR('M165 116 Q199 78 235 112')+AR('M258 116 Q292 78 328 112')],
+ ['Arrastão','Uma cor rouba da outra','Saiu "vermelho rouba de um verde". O vermelho pega o presente do verde e deixa o seu no lugar. Só o presente roubado ganha 1 prendedor.',
+  ()=>DEF+P(110,'r',{l:'vermelho'})+G(110,1,{hl:1})+P(290,'g',{l:'verde'})+G(290,0)+AR('M268 150 Q200 80 140 146')+AR('M140 120 Q200 40 262 118',{dash:1})+TX(200,30,'+1 prendedor só no roubado')],
+ ['Prendedores','2 prendedores = TRAVOU','O azul roubou esse mesmo presente em outra rodada. Ele chegou a 2 prendedores e travou: o azul não rouba nem é roubado.',
+  ()=>DEF+P(110,'r',{l:'vermelho'})+G(110,0)+P(290,'b',{l:'azul'})+G(290,2,{lock:1,hl:1})+AR('M132 146 Q200 80 262 146')+TX(200,50,'2 prendedores = TRAVOU')],
+ ['Um por rodada','"Já fui!"','Cada pessoa só pode ser roubada uma vez por rodada. Quem já foi avisa, e o ladrão escolhe outro alvo.',
+  ()=>DEF+P(110,'r')+G(110,0)+P(290,'g',{l:'"já fui!"'})+G(290,0)+AR('M132 128 Q200 70 262 124',{dash:1})+`<path d="M186 84 l24 24 M210 84 l-24 24" stroke="#ff4d4d" stroke-width="6" stroke-linecap="round"/>`+TX(200,40,'Uma vez por rodada')],
+ ['Dado','O dado decide','No Duelo, a TV rola um dado por cor, e o maior rouba de quem quiser. Dois querem o mesmo presente? Toque em "Desempate no dado".',
+  ()=>TX(200,44,'O maior número leva')+DD(50,78,3,CO.r,'#fff')+DD(131,78,2,CO.b,'#fff')+DD(212,78,6,CO.g,'#1a1a1a')+DD(293,78,4,CO.y,'#1a1a1a')+`<rect x="204" y="70" width="72" height="72" rx="14" fill="none" stroke="#f5c518" stroke-width="3" stroke-dasharray="6 5"/>`+TX(240,170,'verde rouba!','t')],
+ ['Pé de vento','O travado volta ao jogo','Uma vez na partida, sem aviso, passa o Pé de vento: cada presente perde 1 prendedor. Quem se achava garantido pode ser roubado de novo.',
+  ()=>TX(200,40,'-1 prendedor em cada presente')+`<path d="M30 74 H170 a14 14 0 1 0 -14 -14 M60 92 H330 a14 14 0 1 1 -14 14 M20 110 H120" fill="none" stroke="#b9d3c6" stroke-width="4" stroke-linecap="round"/>`+P(90,'y',{l:'tinha 1'})+G(90,0)+P(200,'r',{l:'destravou!'})+G(200,1,{hl:1})+P(310,'b',{l:'tinha 0'})+G(310,0)],
+ ['Fim','O Grande Roubo','Uma cor por vez, cada um tem direito a um último roubo. Depois da quarta cor, cada um leva o presente que está segurando.',
+  ()=>TX(200,44,'GRANDE ROUBO e... Feliz Natal!')+['r','b','g','y'].map((c,i)=>P(60+i*93,c)+G(60+i*93,i%3,{lock:i%3===2})).join('')]];
 $('car').innerHTML=SL.map((s,i)=>`<article class="slide" aria-label="Passo ${i+1} de ${SL.length}"><svg viewBox="0 0 400 230" role="img" aria-label="${s[1]}">${s[3]()}</svg><div><div class="k">Passo ${i+1} · ${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div></article>`).join('');
 const car=$('car'),idx=()=>Math.round(car.scrollLeft/car.clientWidth);
 const go=i=>{i=Math.max(0,Math.min(SL.length-1,i));car.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
